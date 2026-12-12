@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="telephone=no" name="format-detection"/>
+<meta content="#edf0f5" name="theme-color"/>
+<meta content="noindex,nofollow,noarchive,nosnippet,noimageindex,notranslate" name="robots"/>
+<title></title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+html{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+body{margin:0;background:#edf0f5;color:#171b21;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:6px}
+.card,.acc{background:#fff;border:1px solid #ccd4e0;border-radius:4px;margin-bottom:6px}
+.card{padding:8px 10px}
+.hd{display:-webkit-flex;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;margin-bottom:5px}
+h1{margin:0;font-size:16px;font-weight:700;color:#12161c;border-left:3px solid #2f6bdc;padding-left:6px;line-height:1.3}
+.clock{font-size:12px;color:#FF3300;font-family:Consolas,Menlo,monospace;white-space:nowrap}
+.clock-time{font-size:15px;font-weight:700;letter-spacing:.4px;margin-left:3px}
+.acc-hd .clock{margin-left:auto;margin-right:8px}
+.guide{margin:0;font-size:13px;color:#414a56;line-height:1.6}
+.guide b{color:#12161c;font-weight:600}
+.gintro{margin:0 0 3px;font-size:12.5px;color:#5b636e;line-height:1.45}
+.glist{border-top:1px dashed #e2e7ef}
+.gi{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;font-size:13px;line-height:1.45;color:#2b323b;padding:2px 0;border-bottom:1px dashed #edf1f7}
+.gi:last-child{border-bottom:0}
+.gk{-webkit-flex:none;flex:none;width:44px;font-size:12.5px;font-weight:700;line-height:1.45}
+.gk.p{color:#b81b1b}
+.gk.n{color:#046c4a}
+.legend{margin:4px 0 0;padding-top:4px;border-top:1px dashed #e2e7ef;font-size:12px;color:#5f6773;line-height:1.6}
+.acc-hd{display:-webkit-flex;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;padding:8px 10px;min-height:42px;cursor:pointer;background:#f6f9fe;border-radius:4px;touch-action:manipulation}
+.acc-hd:hover{background:#eef4fd}
+.acc.open .acc-hd{background:#e8f0fd;border-bottom:1px solid #c6d8f6;border-radius:4px 4px 0 0}
+.acc-t{font-size:14px;font-weight:700;color:#12161c;border-left:3px solid #2f6bdc;padding-left:6px;line-height:1.35}
+.acc-h{font-size:11.5px;font-weight:500;color:#2f6bdc;background:#fff;border:1px solid #cfdcf3;border-radius:2px;padding:1px 6px;white-space:nowrap;line-height:1.6}
+.acc.open .acc-h{color:#5f6773;border-color:#dde3ec;background:#fbfcfe}
+.acc-b{display:none;padding:7px 9px 8px}
+.acc.open .acc-b{display:block}
+.field{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;padding:1px 0 5px}
+.field label{font-size:13.5px;font-weight:600;color:#12161c;margin-right:7px;white-space:nowrap;line-height:1.4}
+.field input{-webkit-flex:1;flex:1;min-width:130px}
+input,select{width:100%;height:34px;padding:0 8px;border:1px solid #c9d2df;border-radius:3px;background:#fff;color:#171b21;font-size:16px;font-family:inherit;line-height:32px;outline:0;-webkit-appearance:none;appearance:none}
+input:focus,select:focus{border-color:#2f6bdc;background:#fbfdff}
+input::-webkit-input-placeholder{color:#9aa3af}
+input::placeholder{color:#9aa3af}
+.r{display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;padding:3px 0;border-top:1px solid #edf1f6;font-size:13.5px}
+.r:first-child{border-top:0}
+.r.sep{border-top:1px solid #dbe3ee;margin-top:2px}
+.r .lb{-webkit-flex:1;flex:1;padding-right:8px;color:#2b323b;font-weight:400;line-height:1.35}
+.r .lb b{font-size:14.5px;font-weight:600}
+.r .v{white-space:nowrap;font-weight:600;font-size:14.5px}
+.r .v.w{white-space:normal;text-align:right;max-width:62%;font-weight:400;font-size:13px;line-height:1.55}
+.r.avg{background:#e9f1fd;border:1px solid #c4d8f7;border-radius:3px;padding:5px 7px;margin:3px 0}
+.r.avg .lb{color:#0d2a5c}
+.num{display:inline-block;min-width:66px;text-align:center;padding:0 4px;border:1px solid #dce1e9;border-radius:2px;background:#f6f7f9;font-family:Consolas,Menlo,monospace;font-size:15px;font-weight:600;line-height:1.45}
+.c-b{color:#1d4ed8}
+.num.c-b{background:#eef4ff;border-color:#c6d8f8}
+.c-r{color:#c81e1e}
+.num.c-r{background:#fdeeee;border-color:#f6cbcb}
+.c-g{color:#05724f}
+.num.c-g{background:#e9f8f1;border-color:#bfe6d5}
+.c-n{color:#111827}
+.num.c-n{background:#f6f7f9;border-color:#dfe3ea}
+.c-m{color:#8a929e}
+.sub{margin-top:6px;border:1px solid #d9e1ec;border-radius:4px;padding:7px 8px;background:#f9fbfe}
+.sub-t{font-size:12.5px;font-weight:700;color:#12161c;padding-left:6px;border-left:2px solid #2f6bdc;margin-bottom:4px;line-height:1.45}
+.sub-collapse{margin-top:7px;border:1px solid #d9e1ec;border-radius:4px;background:#fbfcfe;overflow:hidden}
+.sub-collapse-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;cursor:pointer;background:#f4f5f7;border-radius:4px;touch-action:manipulation;user-select:none}
+.sub-collapse-hd:hover{background:#eceff3}
+.sub-collapse-t{font-size:12.5px;font-weight:400;color:#7a828c;line-height:1.4}
+.sub-collapse-h{font-size:11px;font-weight:500;color:#7a828c;background:#fff;border:1px solid #d8dde4;border-radius:2px;padding:1px 6px;white-space:nowrap}
+.sub-collapse-b{display:none;padding:5px 8px 7px}
+.sub-collapse.open .sub-collapse-b{display:block}
+.sub-collapse.open .sub-collapse-hd{border-bottom:1px solid #e2e7ef;border-radius:4px 4px 0 0}
+.sub-collapse .r{border-top-color:#edf1f6}
+.sub-collapse .m{margin-top:4px}
+.six{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -2px}
+.six input{width:calc(33.333% - 4px);margin:2px;-webkit-flex:none;flex:none;height:34px;line-height:32px;font-size:16px}
+.fg{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -2px}
+.fg .fi{width:calc(33.333% - 4px);margin:2px}
+.fg .fi.w2{width:calc(50% - 4px)}
+.fg .fi span{display:block;font-size:12px;color:#5b636e;margin-bottom:2px;line-height:1.35;font-weight:500}
+.fg .fi input{height:34px;line-height:32px;font-size:16px}
+.m{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;margin-top:5px;font-size:13.5px;color:#2b323b}
+.m .k{font-weight:600;margin-right:6px;white-space:nowrap}
+.m input{width:92px;-webkit-flex:none;flex:none;margin-right:6px;height:34px;line-height:32px;font-size:16px;text-align:center}
+.m .out{-webkit-flex:1;flex:1;min-width:170px;line-height:1.75}
+.it{display:inline-block;white-space:nowrap;margin-right:7px}
+.it:last-child{margin-right:0}
+.sub .m .out{font-size:13px}
+.sub .m .out .num{font-size:13.5px;min-width:58px;padding:0 4px}
+.h2{font-size:14px;margin:0 0 5px;font-weight:700;color:#12161c;border-left:3px solid #2f6bdc;padding-left:6px;line-height:1.35}
+.tips{margin:0 0 5px;font-size:12.5px;color:#5b636e;line-height:1.6}
+.tips:last-child{margin-bottom:0}
+.tips.chk{background:#f6f8fa;border:1px solid #d9e1ec;border-left:3px solid #9aa6b4;border-radius:4px;padding:5px 7px;color:#5b636e}
+.tips.amt{color:#2b323b}
+.tips.be{color:#5b636e}
+.bold{font-weight:700;color:#12161c}
+.tred{color:#c81e1e;font-weight:700}
+.lk{color:#2f6bdc;cursor:pointer;font-weight:600}
+.lk:hover{text-decoration:underline}
+.m.act{-webkit-flex-wrap:nowrap;flex-wrap:nowrap;white-space:nowrap;background:#fff9ee;border:1px solid #f0dfb8;border-radius:3px;padding:5px 7px;margin-top:6px}
+.act-block{margin:0 0 8px}
+.act-note{margin:0 0 6px;font-size:14px;line-height:1.55;color:#2b323b}
+.act-note b{color:#c81e1e;font-weight:700}
+.m.act-result{margin-top:5px}
+.act-block .m.act{background:#fff9ee;border:1px solid #f0dfb8;border-radius:3px;padding:6px 7px}
+.act-block .act-r{margin-top:6px}
+.m.act .k{margin-right:5px;color:#7a4a00}
+.m.act input{width:92px;height:32px;line-height:30px;margin-right:6px;border-color:#e3c98d}
+.m.act .out{-webkit-flex:1;flex:1;min-width:0;line-height:1.7;white-space:nowrap;font-size:13px}
+@media (max-width:520px){.m .out{min-width:0}
+.m .it{white-space:normal;word-break:break-word}
+.m.act .out{font-size:12.5px}
+.six input,.fg .fi{width:calc(50% - 4px)}
+.field label{width:100%;margin:0 0 2px}
+h1{font-size:15px}
+.clock{font-size:11.5px;letter-spacing:0}
+.clock-time{font-size:13.5px;letter-spacing:.2px}
+.acc-hd{-webkit-flex-wrap:nowrap;flex-wrap:nowrap;column-gap:6px}
+.acc-hd .acc-t{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-hd .clock{-webkit-flex:0 0 auto;flex:0 0 auto;margin-left:auto;margin-right:0;text-align:right;white-space:nowrap}
+.acc-hd .acc-h{-webkit-flex:0 0 auto;flex:0 0 auto;margin-left:0}
+.hd{-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.r .lb{font-size:13px}
+.m.act{-webkit-flex-wrap:wrap;flex-wrap:wrap;white-space:normal}
+.m.act .out{-webkit-flex-basis:100%;flex-basis:100%;white-space:normal;margin-top:5px}
+.m.act-explain .out{margin-top:0}
+.ai-cmd .ai-text{font-size:12.5px}
+.rec .tl-table{font-size:13px}
+.rec .tl-table td{padding:5px 8px;font-size:13px}
+.rec .tl-table .tt{min-width:82px;font-size:13px}
+.rec .rh .ps2{display:block;margin-left:0;line-height:1.45}
+}
+@media (max-width:400px){.sub .m .out{-webkit-flex-basis:100%;flex-basis:100%}
+.acc-hd .clock-lb{display:none}
+.acc-hd .clock-time{font-size:13px}
+}
+.ai-cmd .ai-box{margin-top:6px;border:1px solid #d9e1ec;border-radius:4px;background:#f9fbfe;padding:8px 9px}
+.ai-cmd .ai-copy{display:block;width:100%;min-height:34px;height:auto;margin:0 0 7px;padding:6px 10px;border:1px solid #c6d8f6;border-radius:3px;background:#eef4fd;color:#1d4ed8;font-size:13px;font-weight:700;line-height:1.45;cursor:pointer}
+.ai-cmd .ai-copy:hover{background:#e5eefc}
+.ai-cmd .ai-text{margin:0;padding:8px 9px;border:1px solid #e3e9f2;border-radius:3px;background:#fff;color:#1f2933;font-size:13px;line-height:1.45;white-space:pre-wrap;word-break:break-word;font-family:inherit;outline:none}
+.ai-cmd .ai-text[contenteditable="true"]{cursor:text}
+.ai-cmd .ai-text[contenteditable="true"]:focus{border-color:#2f6bdc;box-shadow:0 0 0 2px rgba(47,107,220,.12)}
+.ai-cmd .ai-text b{font-weight:700;color:#12161c}
+.ai-cmd .ai-text .ai-ref{display:block;color:#9aa4b1;font-size:12.5px;line-height:1.35;margin:0 0 6px;user-select:none;-webkit-user-select:none;pointer-events:none}
+.ai-cmd .ai-text .ai-sep{display:block;height:1px;background:#e2e7ee;margin:6px 0 8px;user-select:none;-webkit-user-select:none;pointer-events:none}
+.ai-cmd .ai-text .ai-rule{display:block;margin:2px 0 1px}
+/* 自定义填写区：会保存在本机，刷新或重开都还在 */
+.ai-text .ai-user{min-height:34px;border:1px dashed #c9d5e5;border-radius:4px;background:#f7f9fc;padding:6px 8px;margin:0 0 7px;white-space:pre-wrap;word-break:break-word;cursor:text}
+.ai-text .ai-user:empty:before{content:"点这里输入，例：159338 中证A500ETF，持仓 89100 股，做T 30000 股";color:#9aa4b1;pointer-events:none}
+.ai-text .ai-user:focus{border-color:#2f6bdc;background:#fff;outline:none}
+.ai-cmd .ai-sub{font-size:12.5px;font-weight:700;color:#12161c;margin:7px 0 3px}
+.ai-cmd .ai-guide{margin:0 0 8px;padding:7px 9px;border:1px solid #d9e1ec;border-left:3px solid #2f6bdc;border-radius:3px;background:#f6f9fe;font-size:12.5px;line-height:1.6;color:#334050}
+.ai-cmd .ai-guide b{color:#12161c;font-weight:700}
+.ai-cmd .ai-copy{margin-bottom:6px}
+/* AI分析股票/基金：交易状态条（纯前端，按北京时间判断，离线可用） */
+.mkt-bar{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px;padding:9px 11px;border-radius:6px;border:1px solid #d4dce6;border-left-width:4px;background:#f1f5f9;color:#475569;font-size:12.5px;line-height:1.55}
+.mkt-bar .mkt-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;margin-top:5px;background:currentColor}
+.mkt-bar .mkt-main{flex:1;min-width:0}
+.mkt-bar .mkt-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:13.5px;font-weight:700}
+.mkt-bar .mkt-time{font-family:Consolas,Menlo,monospace;font-size:12px;font-weight:600;opacity:.85}
+.mkt-bar .mkt-msg{margin-top:3px;color:#334050}
+.mkt-bar .mkt-note{margin-top:3px;font-size:11.5px;color:#8a94a3;line-height:1.5}
+.mkt-open{color:#b91c1c;background:#fef2f2;border-color:#fecaca}
+.mkt-pre{color:#92400e;background:#fdf6e3;border-color:#eed9a6}
+.mkt-lunch{color:#c2410c;background:#fdf0e8;border-color:#f3cdb4}
+.mkt-after{color:#6d28d9;background:#f4f0fc;border-color:#ddd0f5}
+.mkt-weekend{color:#FF3300;background:#fffdf9;border-color:#efd6a2}
+@media (max-width:520px){.mkt-bar{padding:8px 9px;font-size:12px}
+.mkt-bar .mkt-title{font-size:13px}
+}
+@media (min-width:521px){input,select{height:32px;line-height:30px;font-size:14.5px}
+.six input,.fg .fi input,.m input{height:32px;line-height:30px}
+.m.act input{height:30px;line-height:28px}
+}
+/* ===== 做T记录：原则·依据·时点·铁律 ===== */
+.rec .rh .ps2{font-size:11.5px;font-weight:400;color:#5f6773;margin-left:2px}
+.rec .rs{margin-top:10px}
+.rec .rs:first-of-type{margin-top:0}
+.rec .rs + .rs{padding-top:8px;border-top:1px solid #edf1f7}
+.rec .rh{font-size:13px;font-weight:700;color:#12161c;border-left:2px solid #2f6bdc;padding-left:6px;line-height:1.45;margin:0 0 5px}
+.rec .rl{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;font-size:13.5px;line-height:1.6;color:#2b323b;background:#f8fafd;border:1px solid #e3e9f2;border-radius:3px;padding:5px 8px;margin-bottom:4px}
+.rec .rl.p{border-left:3px solid #b81b1b}
+.rec .rl.n{border-left:3px solid #046c4a}
+.rec .rl:last-child{margin-bottom:0}
+.rec .rl .tg{-webkit-flex:none;flex:none;font-size:12.5px;font-weight:700;line-height:1.5;padding:1px 6px;margin-right:6px;border-radius:2px}
+.rec .rl .tg.p{color:#b81b1b;background:#fdeeee;border:1px solid #f6cbcb}
+.rec .rl .tg.n{color:#046c4a;background:#e9f8f1;border:1px solid #bfe6d5}
+.rec .grid{display:grid;grid-template-columns:1fr;gap:5px}
+.rec .cell{background:#f8fafd;border:1px solid #e3e9f2;border-radius:3px;padding:7px 8px}
+.rec .cell .ct{font-size:13px;font-weight:700;color:#12161c;line-height:1.4;margin-bottom:3px}
+.rec .cell .cp,.rec .cell .cn{font-size:13px;line-height:1.6;margin:0;color:#2b323b}
+.rec .cell .cn{margin-top:3px}
+.rec .cell .cp b,.rec .cell .cn b{font-weight:700}
+.rec .cell .cp b.lab{color:#b81b1b}
+.rec .cell .cn b.lab{color:#046c4a}
+.rec .tk{margin-bottom:6px;background:#fff;border:1px solid #e3e9f2;border-left:3px solid #d3dae3;border-radius:3px;padding:6px 9px 5px}
+.rec .tk-p{border-left-color:#b81b1b}
+.rec .tk-n{border-left-color:#046c4a}
+.rec .tk-h{font-size:13px;line-height:1.55;margin-bottom:3px;color:#2b323b}
+.rec .tk-h .lab{font-weight:700}
+.rec .tk-p .tk-h .lab{color:#b81b1b}
+.rec .tk-n .tk-h .lab{color:#046c4a}
+.rec .tk-cond{margin:0 0 3px;padding-left:0;list-style:none}
+.rec .tk-cond li{font-size:12.5px;line-height:1.55;color:#2b323b;margin-bottom:2px;padding-left:1.6em;text-indent:-1.6em}
+.rec .tk-cond li b{color:#12161c;font-weight:700}
+.rec .tk-act,.rec .tk-note{font-size:12.5px;line-height:1.55;color:#414a56;margin:2px 0 0}
+.rec .tk-act b,.rec .tk-note b{color:#12161c;font-weight:700}
+.rec .gloss{margin-top:7px;padding:7px 9px;background:#fff;border:1px solid #e3e9f2;border-left:3px solid #2f6bdc;border-radius:3px}
+.rec .gloss .gt{font-size:12.5px;font-weight:700;color:#2f6bdc;line-height:1.4;margin-bottom:3px}
+.rec .gloss p{font-size:12.5px;line-height:1.6;margin:0 0 4px;color:#414a56}
+.rec .gloss p:last-child{margin-bottom:0}
+.rec .gloss b{color:#12161c;font-weight:700}
+.rec .tl-table{width:100%;border-collapse:collapse;table-layout:auto;background:#fff;border:1px solid #e3e9f2;border-radius:4px;overflow:hidden;font-size:13.5px}
+.rec .tl-table td{border:1px solid #e8edf4;padding:6px 10px;vertical-align:top;line-height:1.55;font-size:13.5px}
+.rec .tl-table .tt{white-space:nowrap;width:1%;min-width:96px;font-family:Consolas,Menlo,monospace;font-size:13.5px;font-weight:700;color:#ff3c3c;background:#f8fafd}
+.rec .tl-table .tx{color:#414a56;font-size:13.5px}
+.rec .law{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;font-size:13.5px;line-height:1.6;color:#2b323b;padding:5px 0;border-top:1px dashed #e8edf4}
+.rec .rh + .law{border-top:0;padding-top:0}
+.rec .law .dt{-webkit-flex:none;flex:none;width:5px;height:5px;border-radius:50%;background:#b81b1b;margin:8px 8px 0 2px}
+.rec .law b{color:#12161c;font-weight:700}
+.rec .law .kill{color:#b81b1b;font-weight:700}
+/* H5 自适应加固：仅处理小屏溢出、触控尺寸与长文本，不改变桌面布局 */
+@media (max-width:520px){.wrap{padding:8px 8px 28px}
+.card,.acc-b,.sub,.ai-cmd,.rec{padding-left:9px;padding-right:9px}
+.r,.m,.six,.fg,.field{min-width:0}
+.r .v,.r .num,.m .out,.m input,.six input,.fg .fi input{min-width:0;max-width:100%}
+.r{gap:6px}
+.r .lb{flex:1 1 auto;min-width:0;word-break:break-word}
+.r .v,.r .num{flex:0 0 auto;max-width:46vw}
+.m.act .out{max-width:100%}
+.six{gap:6px}
+.six input,.fg .fi{width:calc(50% - 3px)}
+.sub-collapse-hd{padding:7px 8px;gap:6px}
+.sub-collapse-h{font-size:12px;line-height:1.35}
+.sub-collapse-hd .acc-h{flex:0 0 auto;padding:2px 7px}
+.ai-cmd .ai-text{padding:7px 8px;word-break:break-word;overflow-wrap:anywhere}
+.rec .tl-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rec .tl-table table{min-width:520px}
+.ai-copy,.sub-collapse-hd .acc-h,.acc-hd{touch-action:manipulation}
+}
+@media (max-width:360px){.six input,.fg .fi{width:100%}
+.r .v,.r .num{max-width:52vw}
+.acc-hd .acc-t{font-size:13.5px}
+}
+@media (orientation:landscape) and (max-height:520px){.wrap{padding-top:6px}
+.acc-b{max-height:72vh;overflow-y:auto}
+}
+/* 品种一键切换（股票／ETF）：只改印花税、过户费、经手费三项法定费种 */
+.type-sw{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;margin:2px 0 7px}
+.type-sw .ts-lb{font-size:12.5px;font-weight:700;color:#12161c;margin-right:7px}
+.type-sw .ts-b{-webkit-appearance:none;appearance:none;font:inherit;font-size:12.5px;font-weight:600;line-height:1;padding:7px 12px;margin:0 6px 0 0;border:1px solid #d9e1ec;background:#fff;color:#414a56;border-radius:6px;cursor:pointer}
+.type-sw .ts-b.on{background:#2f6bdc;border-color:#2f6bdc;color:#fff}
+.type-sw .ts-hint{-webkit-flex:1 1 100%;flex:1 1 100%;width:100%;font-size:11.5px;color:#5b636e;line-height:1.45;margin-top:5px}
+/* 首页隐藏卡片右侧“展开▼／收起▲”文字与边框标识，下拉功能不受影响 */
+.acc-h,.sub-collapse-h{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== 视图：正T ===== -->
+
+<!-- ===== 视图：反T ===== -->
+
+<!-- ===== 视图：成本 ===== -->
+
+<!-- ===== 做T记录：原则·依据·时点·铁律 ===== -->
+<!-- 做T执行方案 -->
+
+<!-- 做T纪律 -->
+<section class="acc ai-cmd">
+<div class="acc-hd" id="ah7" role="button" tabindex="0">
+<span class="acc-t" style="border-left-color:#046c4a">AI分析股票/基金</span>
+<div class="clock" id="clock"><span class="clock-lb">北京时间</span> <span class="clock-time">--:--:--</span></div>
+<span class="acc-h">展开 ▼</span>
+</div>
+<div class="acc-b">
+<div class="mkt-bar" id="mktBar" role="status" aria-live="polite">
+<span class="mkt-dot"></span>
+<div class="mkt-main">
+<div class="mkt-title"><span id="mktState">交易状态检测中…</span><span class="mkt-time" id="mktTime"></span></div>
+<div class="mkt-msg" id="mktMsg"></div>
+<div class="mkt-note" id="mktNote"></div>
+</div>
+</div>
+<div class="ai-guide">
+<style>#anUserBox:empty:before,#anUserBox:has(>br:only-child):before{content:"每行一只，格式：名称(代码)，持仓__份，成本价__元；例：159338 中证A500ETF，持仓 89100 份，成本价 1.234 元。可随时增删改，内容只保存在本机浏览器，下次打开还在";color:#9aa4b1;pointer-events:none}
+</style>
+<b>让AI分析股票/基金：操作说明</b><br/>
+1.在下方虚线框内依次填写：名称（代码），持仓：数量（股数或份额）、持仓：成本价。有多只时，依次填写即可。<br/>
+2.点击下方的「复制下方分析命令」按钮，把复制的内容发给任意联网 AI 即可。数据仅供参考。<br/>
+</div>
+<button class="ai-copy" id="anCopyBtn" type="button">复制下方分析命令</button>
+<pre class="ai-text" id="anCmdText" contenteditable="true" spellcheck="false"><span class="ai-ref" contenteditable="false">下面虚线框里填，股票/基金名称(代码)、持仓股数/份额、持仓成本价（可选），多个依次填写；最后点击上面复制内容发给AI即可 </span>
+<div class="ai-user" id="anUserBox" contenteditable="true"></div>
+<span class="ai-ref" id="anStoreTip">在上面框里每行填一只（名称代码、持仓、成本价），改动自动保存到本机，下次打开还在；换电脑、清缓存或浏览器禁止本地存储时会丢失，请用 Edge/Chrome 直接打开本文件。</span>
+<span class="ai-sep"></span>
+<b>上面是我提供的股票/基金（代码）、持仓与成本价。请按下面规则逐条执行，输出及时分析；本分析与做T无关，不输出做T挂单和三档止盈。</b>
+硬性要求：逐条执行，不摘要、不跳条；与你习惯冲突时以本条为准。所有行情与消息必须来自本次刚发出的请求、即时最新同步，严禁用昨天、几天前、上一轮对话、训练记忆或臆造的任何数字与消息冒充最新；取不到数据只回“现在拿不到行情，判断不了。”；拿不准一律给“观望”，不硬凑买卖点。取数不区分内网、外网、公司网、代理或防火墙，只要能访问公网 https（有互联网）即按第 2 条执行。
+1. 标的与输入：以虚线框内我填写的为准，格式“名称(代码)，持仓__股/份，成本价__元”。成本价可缺：缺了就不算盈亏、不写盈亏百分比，其余照常。多只按我给的顺序，每只一块、编号①②③。我没填的字段不许追问、不许因此不判，也不许编造持仓、份额、成本。代码补市场前缀：沪 sh、深 sz（如 sh600000、sz159915）；港股如 hk00700、美股如 usAAPL.OQ，后缀以接口支持为准。股票最小报价单位 0.01 元，ETF/LOF 0.001 元；品种分不清按股票或场内基金口径并注明。
+2. 取数必须自己来，只走 https，按下列顺序逐个尝试，每个超时 5 秒、失败重试 1 次；快照按主源→备源1→备源2 全部试到，分时按下方主源与备源试到，日K 主源失败再试东财备源。
+① 快照：主源 https://qt.gtimg.cn/q=sh600000 （GBK，多只逗号连写，含五档与时间戳）；备源1 https://hq.sinajs.cn/list=sh600000 （须带 Referer: https://finance.sina.com.cn，必要时带浏览器 UA，GBK）；备源2 https://push2.eastmoney.com/api/qt/stock/get?secid=1.600000&fields=f43,f44,f45,f46,f47,f48,f51,f52,f59,f60,f86 （沪市前缀 1.、深市 0.，无需 Referer）。
+② 分时：主源 https://web.ifzq.gtimg.cn/appstock/app/minute/query?code=sh600000 ；备源 https://push2his.eastmoney.com/api/qt/stock/trends2/get?secid=1.600000&fields1=f1,f2,f3,f4,f5,f6,f7,f8&fields2=f51,f52,f53,f54,f55,f56,f57,f58&iscr=0&ndays=1 （每项：时间,开,收,高,低,当分钟量(手),当分钟额(元),均价）。
+③ 日K（至少近 250 个交易日、前复权，用于近一年位置与均线）：主源 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600000,day,,,250,qfq ；备源 https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.600000&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61&klt=101&fqt=1&end=20500101&lmt=250 （日期,开,收,高,低,成交量,成交额,振幅,涨跌幅,涨跌额,换手率）。
+④ 失败处理：全部源都失败才许说“取不到”，并一句话写清各源报了什么（如“腾讯超时、新浪 403、东财 502”），只写“取不到”视同违规；没真正发请求就回“取不到”按撒谎处理。用了哪个源、试了几次是内部动作，不写进输出。示例代码是占位，换成我的代码。取数是强制项、无例外：不区分内网、外网、公司网、代理或防火墙，只要设备能访问公网 https（有互联网）就按本条执行，什么客户端、有无插件都一样；不许以“内网/外网/无联网权限/工具不支持/需授权/网络受限”为由跳过或降级，这些都是公网普通 https，能打开网页就能取。本次请求失败或返回旧时间戳时按本条重试与失败处理，绝不用记忆、上一轮或历史数字顶替。全部源失败才许找我要，且只给一条路：优先“请截行情图，一只一张共__张，要看清代码、昨收、今开、现价、均价线、日K 与截图时间”；我要精确数据时才给网址“https://qt.gtimg.cn/q=实际代码，把 v_第一只= 到 v_最后一只= 整段复制给我”。同一对话第二次还要我复制或截图，就说“我这侧没有联网取数能力，换一个能联网的工具”并停止。我不给就只回“现在拿不到行情，判断不了。”，禁说“请提供行情数据”。只许用上述源，不许另找第四家。某只缺现价/昨收/今开/最高/最低/成交量任一项，只作废这只，不影响其他只。
+3. 解析字段（腾讯按“~”分割、第 1 项起算）：4 现价、5 昨收、6 今开、7/37 均为成交量(手)、10–19 买一至买五（价、量交替）、20–29 卖一至卖五（价、量交替）、31 数据时间、34 最高、35 最低、38 成交额(万元)、48 涨停价、49 跌停价。均价＝第38项(万元)×10000÷[第37项(手)×100]。腾讯分时每条为“HHMM 现价 累计量(手) 累计额(元)”，分时均价＝累计额÷(累计量×100)（若接口另返均价列以原文为准）。新浪按逗号分割（第 0 项是名称）：1 今开、2 昨收、3 现价、4 最高、5 最低、8 成交量(股)、9 成交额(元)、30 日期、31 时间。东财：f43 现价、f44 最高、f45 最低、f46 今开、f47 量(手)、f48 额(元)、f51 涨停、f52 跌停、f59 小数位、f60 昨收、f86 秒级时间戳；f43/f44/f45/f46/f51/f52/f60 等价格字段按 f59 还原（f43÷10^f59，如 f43=1031、f59=3 → 1.031）。日K 取返回的 qfqday（无则 day），每行 [日期,开,收,高,低,量(手)]，成交额接口返回才用；自行计算 MA5/MA10/MA20/MA60、近 20/60 日高低、近一年高低与均量，涨跌幅＝(现价−昨收)÷昨收×100%。数字要能指到原文，但原文不贴进输出；只有我怀疑某只时，才在末尾单起一行贴原始字段。
+4. 数据时效：输出的每个价格、涨跌幅、成交额、时间与消息都必须是本次请求刚返回的最新值，严禁使用昨天、几天前、上一轮对话、训练记忆或臆造的行情与消息，严禁把历史或静态数据说成即时最新。只认“就在这一刻取到”的当日盘中数据。数据时间取腾讯第 31 项原文（如 20261211103112 → 10:31）；交易时段（9:30–11:30、13:00–15:00）内与当前真实时间相差 ≤2 分钟才算同步，超 2 分钟带 &_r=__当前秒级时间戳__ 破缓存重取，仍旧停在旧时间就按第 2 条处理，不许拿旧时间配新价。午休、盘前、收盘后、周末与节假日休市时，只能用接口返回的最近交易日真实收盘或最后成交数据，日期行写清该数据日期并标“静态，__:__止（最近交易日）”，不许当盘中现价、不许编造盘中变化；用户要盘中即时价而市场未开时，明确说明当前休市、只给最近收盘静态参考。模板里的时间、示例、上一轮或我消息里出现过的任何时间与价格一律不许搬用，也不许以“模板过期”为由拒答。可缺项只有分时均价、量比、五档、IOPV、日K；缺了在该只日期行注“数据有缺，只能参考”。最新价等于昨收而当日有波动（高≠低）时注“数据可能非实时，请核对”。
+5. 消息面与国际动向（必须是本次实时检索或请求得到的当日及最新消息，严禁用记忆中的旧新闻、过期公告冒充最新；每只只挑能传导到它的 1–3 条，不铺列表）：① 国际：隔夜美股三大指数与中概、港股/恒生科技、纳斯达克中国金龙、美元兑人民币与离岸人民币、黄金、原油、美债收益率、主要央行与地缘事件；每条写事件、时间、来源、对该标的利好还是利空、影响大小，以及是否已反映在现价里。跨境 ETF（恒生/纳斯达克/日经/中概互联等）必须结合标的市场最新收盘、汇率与海外夜盘。② 国内政策：证监会、交易所、央行、财政部、发改委、工信部等当日及最近发布的政策、会议、表态与行业板块政策；来源只认官网和主流财经媒体（证券时报、上海证券报、中国证券报、财联社、第一财经、新华社、人民网、央视财经）正文页，须 https、不带 utm/spm/os/sv 参数；不许用搜狐号、百家号、网易号、公众号、头条号、雪球、股吧。③ 公司/基金：个股只认交易所公告、巨潮资讯 www.cninfo.com.cn、公司官网/投资者关系页与主流媒体；基金只认基金公司公告、交易所与中证指数 www.csindex.com.cn；核对停牌、分红除权、业绩、减持/回购、重大合同、成分股与权重调整。查不到写“未核实”，不贴无关链接凑数；预告（“收盘后生效”“下周实施”）须写明是预告。政策只做加权与否决：明确重大利空显著降低加仓意愿，明确重大利好不构成追高理由，最终仍以价位与位置为准。
+6. 走势与位置（结合分时与日K，落到具体价位，不许只写“走势良好”）：① 分时：现价相对均价线、当日高低点、开盘缺口、量价配合、早盘/午后强弱、放量突破或缩量回踩。② 日K/趋势：现价相对 MA5/MA10/MA20/MA60 的上下关系与均线多空排列、近 20/60 日及近一年高低点、当前处于高位/低位/上升/下降/震荡/突破/破位哪一段、距近一年高点与低点百分比、近 20 日振幅与量能变化、有无缺口/平台/形态（只描述可验证结构，不预测）。③ 相对成本：我填了成本价就算现价相对成本的盈亏百分比与套牢/获利状态，没填不写。④ 折溢价：场内基金（ETF/LOF）只认接口原文或基金公司/交易所页面明确标注的 IOPV/净值与现价，取到才算 溢价率＝(现价−IOPV)÷IOPV×100%，写“溢价 X%/折价 X%”；跨境 ETF 溢价 >1% 明确提示追高风险、>2% 不建议加仓。取不到 IOPV 就一个字都不写，不许写“溢价未知/无法判断/约 X%”，不许估算、不许用昨净值冒充盘中 IOPV、不许注在日期行、不许因此降级。⑤ 联动：个股看所属板块/指数与龙头，基金看跟踪指数、成分权重与相关市场，写明联动方向。
+7. 关键买卖要素（逐条核对作为结论依据，分析过程不进输出）：趋势与均线、量能（放量/缩量/背离）、支撑压力（具体价位，写到分/厘）、缺口与平台、涨跌停与流动性（成交额、换手率）、波动率与振幅、折溢价、分红除权、停牌与重大公告、外围与政策催化/利空、仓位与成本。任一关键项缺失或相互矛盾，降低结论确定性并注明。
+8. 结论必须三选一且明确：加仓/减仓/观望，不许用“可关注”“逢低留意”等空话替代。① 加仓：仅当趋势、位置、量能、消息面综合支持且价位合理时给出；写明加仓价位区间（下限~上限，到分/厘）、加仓成数（以我当前持仓市值为 10 成，“加 X 成”指新增资金约为当前持仓市值的 X/10，单次不超过 2 成、累计不超过我既定仓位上限；我另给总仓位口径以我为准）、分批触发条件（如回踩支撑企稳、放量突破确认）、失效/止损参考价。高位、溢价过大、利空未消化、流动性差时不给加仓，改观望或减仓。② 减仓：破位、放量下跌、溢价过高、重大利空、趋势转弱或到达目标位时给出；写明减仓价位区间（下限~上限）、减仓成数（“减 X 成”指卖出当前持仓的 X/10，分笔执行）、减后保留仓位与回补条件；不要求一次清仓，除非重大利空或停牌风险。③ 观望：条件不满足时给“观望”，写清等待什么信号、到什么价位区间再考虑加仓或减仓、需要回避的情形；不许为给建议硬凑买卖点。价位区间须在涨跌停内且符合最小报价单位；挂单价与最新价偏离 >3% 写明原因，>5% 视为数据串号或取错标的，重取，取不到按第 2 条。
+9. 时段与数据口径：任何时间都要回应。9:30 前（含集合竞价）只给基于昨收、隔夜国际与政策的简要研判和“开盘后用当时数据复核”，不给当日加仓/减仓价位区间；9:30–9:45 可报昨收、今开、最新、均价、量能与消息面，结论标注“开盘初期，待确认”；9:45–11:30、13:00–15:00 给完整结论与价位区间；11:30–13:00 只报静态数据（注明“静态，11:30 止”）与消息面，不给新价位区间；15:00 后只做收盘复盘与次日观察位，不给当日下单建议。盘前、午休、盘后数据按最后成交时点，不许当实时价。
+10. 风险与红线（冲突以本条为准）：① 不要账号、密码、验证码、资金账号、身份证、银行卡，也不许我在任何页面填；② 持仓与成本只在本对话分析，不拼进网址、不上传表单；③ 只给分析与参考价位，不代下单、不索交易权限、不给开户链接与返现；④ 不引用荐股群、直播间、公众号、贴吧、短视频的“内幕”，不写“必涨/稳赚/保本/翻倍”，不提融资融券、配资、借钱加仓；⑤ 所有结论标注“仅供参考，不构成投资建议，市场有风险，决策与盈亏由我自行承担”，不写长篇免责声明；⑥ 任一步做不到或有疑点，停下来问我，不猜。
+11. 严格按下方格式，每只重复一次：不改格式、不加段落表头、不堆计算过程、不复述规则。日期与数据时间整份只在最开头写一次（放在第一只块之前），后续每只不再重复；该行后只允许三种注记：真有缺项时“…（数据有缺，只能参考）”，午休或盘后“…（静态）”，最新价恰等于昨收而当日有波动时“…（数据可能非实时，请核对）”，此外不加任何括号备注。每只都要写①行、行情行、位置行、消息面行、关键位行、建议行、风险行；①行只在代码后写结论，括号里什么都不写，结论只能填加仓/减仓/观望。建议行只保留与结论对应的那一条（加仓/减仓/观望），另外两条整段删掉、不要并列；观望行必须写清“等什么信号、到什么价位区间再动手、跌破哪个价转减仓”。交出去前自查（只在心里做，不写过程）：日期行仅一处；每只一个结论；数字都能指到原文；当前是否交易时段；数据时间是否等于本次快照第 31 项且与当前相差 ≤2 分钟（非交易时段按静态标注）；溢价只在取到明确 IOPV 时写。不写取数过程、不写“字段全齐”、不写总结。
+<b>需要输出的格式（每只一块；建议行按结论只保留加仓/减仓/观望中对应的一条，其余两条整段删掉，不要三种并列）：</b>
+日期：____年__月__日｜数据时间：__:__（整份只写一次；非交易时段按第4条加静态/缺项注记）
+① 名称（代码）｜结论：加仓／减仓／观望
+行情：昨收__元｜今开__元｜最新__元｜涨跌幅__%｜均价__元｜最高__元｜最低__元｜成交额__亿（不足1亿写万）｜溢价/折价__%（仅场内基金且取到明确IOPV才写，否则整段不写）
+位置：近一年__%分位（偏高/偏低/居中）｜距MA20 __%、MA60 __%｜距近一年高点__%、低点__%｜趋势：多头/空头/震荡/突破/破位｜成本__元、浮盈/亏__%（没填成本价则最后一段不写）
+消息面：1）__（时间·来源·利好/利空/中性，一句话说清影响）；2）__；3）__（没有就写“今日无重大消息”，可只留1–2条）
+关键位：涨停__元、跌停__元｜支撑__、__元｜压力__、__元｜量能：放量/缩量/背离/中性
+建议（按结论只留对应一条，另两条删除）：加仓→__~__元买入，加__成、分__笔，回踩__元企稳或放量站上__元再买，跌破__元止损；减仓→__~__元卖出，减__成、分__笔，减后剩__成，跌破__元继续减；观望→暂不买卖，等__（具体信号，如回踩__元企稳/放量突破__元），到__~__元再动手，跌破__元转减仓
+风险：__（只写当前最该防的1件事，大白话、具体到价位或数据，如“溢价2%追高易回落”“成交清淡卖出易滑点”“利空还没落地”；确实没有就写“暂无明显风险”）
+② 名称（代码）｜结论：加仓／减仓／观望
+行情：昨收__元｜今开__元｜最新__元｜涨跌幅__%｜均价__元｜最高__元｜最低__元｜成交额__亿（不足1亿写万）｜溢价/折价__%（仅场内基金且取到明确IOPV才写，否则整段不写）
+位置：近一年__%分位（偏高/偏低/居中）｜距MA20 __%、MA60 __%｜距近一年高点__%、低点__%｜趋势：多头/空头/震荡/突破/破位｜成本__元、浮盈/亏__%（没填成本价则最后一段不写）
+消息面：1）__（时间·来源·利好/利空/中性，一句话说清影响）；2）__；3）__（没有就写“今日无重大消息”，可只留1–2条）
+关键位：涨停__元、跌停__元｜支撑__、__元｜压力__、__元｜量能：放量/缩量/背离/中性
+建议（按结论只留对应一条，另两条删除）：加仓→__~__元买入，加__成、分__笔，回踩__元企稳或放量站上__元再买，跌破__元止损；减仓→__~__元卖出，减__成、分__笔，减后剩__成，跌破__元继续减；观望→暂不买卖，等__（具体信号，如回踩__元企稳/放量突破__元），到__~__元再动手，跌破__元转减仓
+风险：__（只写当前最该防的1件事，大白话、具体到价位或数据，如“溢价2%追高易回落”“成交清淡卖出易滑点”“利空还没落地”；确实没有就写“暂无明显风险”）</pre>
+</div>
+</section>
+<section class="acc rec">
+<div class="acc-hd" id="ah5" role="button" tabindex="0">
+<span class="acc-t">做T判断与执行</span>
+<span class="acc-h">展开 ▼</span>
+</div>
+<div class="acc-b">
+<style>.jt5-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:8px;background:#f6f9fe;border:1px solid #dce6f5;border-radius:8px}
+.jt5-tab{appearance:none;-webkit-appearance:none;border:1px solid #c6d8f6;background:#fff;color:#33415c;font-size:13px;line-height:1.2;padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;white-space:nowrap;font-family:inherit}
+.jt5-tab:hover{border-color:#2f6bdc;color:#2f6bdc;background:#eef4fd}
+.jt5-tab.active{background:#e5efff;border-color:#c7c7c7;color:#292929;font-weight:600;box-shadow:0 1px 3px rgba(47,107,220,.30)}
+.jt5-panel{display:none}
+.jt5-panel.active{display:block;animation:jt5fade .18s ease}
+@keyframes jt5fade{from{opacity:0;transform:translateY(3px)}
+to{opacity:1;transform:none}
+}
+@media(max-width:640px){.jt5-tab{font-size:12.5px;padding:6px 10px}
+}
+</style>
+<div class="jt5-tabs" role="tablist" aria-label="做T判断与执行方案分类">
+<button type="button" class="jt5-tab active" data-jt5="t1" role="tab" aria-selected="true">① 先判断·正/反T</button>
+<button type="button" class="jt5-tab" data-jt5="t2" role="tab" aria-selected="false">② 关键时间点</button>
+<button type="button" class="jt5-tab" data-jt5="t3" role="tab" aria-selected="false">③ 五条铁律</button>
+<button type="button" class="jt5-tab" data-jt5="t4" role="tab" aria-selected="false">④ 费率与口径</button>
+<button type="button" class="jt5-tab" data-jt5="t5" role="tab" aria-selected="false">⑤ 操作说明·八条</button>
+</div>
+<div class="jt5-panel active" data-jt5p="t1">
+<div class="rs">
+<div class="rh">A、先判断：做正T还是反T</div>
+<div class="gloss" style="margin-top:0;margin-bottom:6px">
+<div class="gt">看分时图定方向</div>
+<p><b>什么时候看：</b>9:30–9:35 只看开盘强弱；9:45–10:00 定方向（等均价线、高低点、量能走稳），信号不齐不挂单；尾盘T看 14:00–14:30。</p>
+<p><b>看哪几层：</b>分时图定方向和买卖点，日线／历史定支撑压力位，成交量负责验证；三者对不上就不做。</p>
+<p><b>① 均价线：</b>价在上方、回踩不破且低点抬高 → 偏正T；价在下方、反抽不过且高点降低 → 偏反T。</p>
+<p><b>② 结构：</b>低开急杀后缩量、不创新低、站回均价线 → 正T；高开冲高背离、跌破均价线或双顶长上影 → 反T。</p>
+<p><b>③ 量能：</b>正T要跌时缩量、涨时放量；反T要冲高滞涨或背离、回落抛压放大。无量不算确认。</p>
+<p><b>④ 位置：</b>正T在支撑位（前低、密集区、缺口、均线）的止跌处买；反T在压力位（前高、密集区、缺口上沿、均线）的回落处卖。</p>
+<p><b>禁区：</b>单边放量上涨不做反T，单边放量下跌不做正T；信号不齐，不开新T。</p>
+</div>
+<div class="grid">
+<div class="cell">
+<div class="tk tk-p">
+<div class="tk-h"><b class="lab">正T：</b>「低开高走／探底回升」，<b>先低吸、后高抛</b>；开盘第一波急杀不接。</div>
+<ol class="tk-cond">
+<li><b>① 位置：</b>强支撑区（前低／密集区／缺口／这只票过去3~5次实际止跌的均线）；2样重合可观察，3样才算强，单根线不算；有历史止跌线优先，没有才用MA20兜底。</li>
+<li><b>② 缩量：</b>1或5分钟量柱连续2—3根递减，或比前一段下杀缩约30%。</li>
+<li><b>③ 止跌：</b>第二个低点不破第一个低点，几分钟内不再创新低。</li>
+<li><b>④ 确认：</b>站回均价线并稳住5—10分钟，回踩不破、再反弹放量。</li>
+</ol>
+<div class="tk-act"><b>买：</b>支撑区上沿先买底仓1/3—1/2，确认后再补。<b>止损：</b>跌破支撑区下沿或创分时新低，停手不摊平。<b>卖：</b>到压力区／前高放量滞涨，或跌破均价线时，卖掉与买入等量的底仓，底仓数不变。</div>
+<div class="tk-note">别信“资金托底”、盘口大挂单；只认四个信号：缩量、不创新低、站回均价线、反弹放量。</div>
+</div>
+<div class="tk tk-n">
+<div class="tk-h"><b class="lab">反T：</b>「高开低走／冲高回落」，<b>先高抛、后低吸</b>；不在冲高途中追着卖。</div>
+<ol class="tk-cond">
+<li><b>① 位置：</b>强压力区（前高／筹码密集区／缺口上沿／均线或趋势线）；2样可观察，3样才算强，单点单线不算。</li>
+<li><b>② 量能背离：</b>价创新高、量不创新高；5分钟量柱连续2—3根递减，或比前一波高点缩约30%；板块不跟是加分项。</li>
+<li><b>③ 回落确认：</b>跌破均价线，或双顶／长上影后反抽站不回均价线。</li>
+</ol>
+<div class="tk-act"><b>卖：</b>分批卖，首批不超过底仓1/3—1/2，不一次清仓。<b>买回：</b>回踩支撑、缩量止跌、低点抬高、站回均价线后分批买，不追最低点。</div>
+<div class="tk-note"><b>防卖飞：</b>放量突破压力区上沿并站稳＝判断错，应买回或停做；强趋势股不轻易做反T。</div>
+</div>
+<div class="gloss">
+<div class="gt">三个词</div>
+<p><b>第一波不接：</b>开盘急杀第一段多是恐慌盘、方向未定；等缩量止跌、站回均价线再分批进，别买在半山腰。</p>
+<p><b>2样／3样重合：</b>不同依据落在同一价位。两个＝可观察，三个＝才算强、作主要买卖区；只凭一根均线或一个高点＝单根线不算。</p>
+<p><b>MA20只是兜底——每只票的“线”不一样：</b>同一根均线，对A票是支撑、对B票可能一穿就破，所以不能见到MA20就买。自己找：打开日线图往前翻3—6个月，看它跌到哪就止跌反弹（那个价位就是支撑），涨到哪就掉头回落（那个价位就是压力）；同一价位附近出现3—5次，才算这只票认的线。找不到这类历史位置时，再用MA20临时兜底。</p>
+</div>
+</div>
+</div>
+</div>
+<p class="tips be">这里只定「做不做、先买还是先卖、几点动手」；价位、档位和扣费净利用下面的计算区。</p>
+<p class="tips"><span class="bold">当天先排雷：</span>开盘前查看是否有财报或重大公告、除权除息、停牌复牌、涨跌停、板块或政策重大消息，并观察盘口量能是否明显萎缩。遇重大事件未落地、流动性骤降、一字涨跌停或无法正常成交时，当天不做T，信号明确后再动。</p>
+</div>
+<div class="jt5-panel" data-jt5p="t2">
+<div class="rs">
+<div class="rh">B、关键时间点<span class="ps2">（盘前定方向，盘中只执行）</span></div>
+<table class="tl-table">
+<tbody>
+<tr><td class="tt">09:45</td><td class="tx">定方向：正T还是反T</td></tr>
+<tr><td class="tt">09:45–10:15</td><td class="tx">第一笔：高抛或低吸</td></tr>
+<tr><td class="tt">13:30–14:00</td><td class="tx">第二笔：接回或卖出</td></tr>
+<tr><td class="tt">14:40</td><td class="tx">收尾：正T尽量了结、不硬扛隔夜（非强制）；反T卖飞则撤单等回落，愿复原且触上限才接回</td></tr>
+</tbody>
+</table>
+</div>
+
+</div>
+<div class="jt5-panel" data-jt5p="t3">
+<div class="rs">
+<div class="rh">C、五条铁律</div>
+<div class="law"><span class="dt"></span><span><b>见利就跑</b>：差价覆盖手续费就出，<span class="kill">不贪多</span>。</span></div>
+<div class="law"><span class="dt"></span><span><b>卖飞不追</b>：正T卖飞不追高；反T卖飞持币等回落，只在愿复原且触上限时接回，<span class="kill">不无条件高价接回</span>。</span></div>
+<div class="law"><span class="dt"></span><span><b>破位必砍</b>：跌破止损线立刻割，<span class="kill">不死扛</span>。</span></div>
+<div class="law"><span class="dt"></span><span><b>做完必删</b>：闭环后删条件单，<span class="kill">防次日误触发</span>。</span></div>
+<div class="law"><span class="dt"></span><span><b>看不懂不动</b>：盘面死水或急涨急跌，<span class="kill">立刻停手</span>。</span></div>
+</div>
+
+</div>
+<div class="jt5-panel" data-jt5p="t4">
+<div class="rh">附：说明与费率口径</div>
+<div class="glist">
+<div class="gi"><span class="gk p">正T</span><span>填基准价（昨收／今开／分时均价）。买入价按盘面低吸，三档卖止盈价按扣费净率 0.3%、0.5%、0.8% 反推，已扣除全部手续费，不足最低档按最低佣金计。</span></div>
+<div class="gi"><span class="gk n">反T</span><span>填实际卖出价。卖出价按盘面执行；三档回购盈利价按扣费净率 0.3%、0.5%、0.8% 反推，已扣除全部手续费，不足最低档按最低佣金计；回补上限仅作卖飞后的仓位复原参考。</span></div>
+<div class="gi"><span class="gk">手动</span><span>手动填成交价；与自动区3档计算完全一致。</span></div>
+<div class="gi"><span class="gk">费率</span><span>默认按“净佣金万 2.5（最低 5 元）”另加代收费用：股票卖出印花税 0.05%、过户费 0.001%/边、经手费 0.00341%/边、证管费 0.002%/边；ETF 免印花税、免过户费，经手费 0.004%/边（债券、货币 ETF 暂免）。若券商给的是含规费全佣，应把佣金率改成全佣并将经手费、证管费填 0，避免重复计费。</span></div>
+</div>
+<p class="tips"><span class="bold">ETF／基金额外看：</span>场内 ETF 先看 IOPV／净值与买卖盘折溢价，溢价明显时不追高买入（溢价回落会额外亏损）；跨境 ETF 注意境外市场时差、休市、汇率与额度变化，标的休市或海外未开盘时不盲目做T；价格与净值偏离过大时，以净值和实际成交流动性为准。</p>
+</div>
+<div class="jt5-panel" data-jt5p="t5">
+<div class="rh">附：做T操作说明</div>
+<p class="tips"><span class="bold">一、前提：</span> 必须有底仓，严禁裸买。适合高成交个股、宽基 / 主流行业 ETF（震荡、流动性足）；禁止冷门低流动性股、仙股、题材消息票、单边极端波动品种。先判断当天是否适合做 T，再按数据选买卖点。</p>
+<p class="tips"><span class="bold">二、数量：</span> 稳健保守 6~7 成底仓：适合新手、震荡市或怕踏空的人。均衡 5~6 成：适合有一定经验的人，是主流做法。激进灵活 3~4 成：适合经验充足、关注股性活跃且波动大的标的的人。仓位最终要匹配自身风险承受能力、对市场的判断和交易纪律。</p>
+<p class="tips"><span class="bold">三、路径：</span> 有底仓即可做 T，日内 / 隔夜只是路径选择。T+0（跨境／债券／货币／黄金／商品期货 ETF 及跨境 LOF、权证）当日买卖；T+1（A 股个股、境内股票型 ETF）新买不可卖，只能用原机动仓闭环：先低买再卖等量，或先卖再低买回。隔夜仓为尾盘主动过夜，需单独控风险。</p>
+<p class="tips"><span class="bold">四、方向：</span> 优先正 T。反 T 仅限冲高回落且机动仓充足；单边上涨禁反 T（防踏空），单边下跌禁正 T 抢反弹。卖出后上涨不追，买不回则持币等次日。单边趋势日放弃。</p>
+<p class="tips"><span class="bold">五、时间：</span><br/>正 T：9:30—9:45 布局（重点 9:40），等止跌信号再买；10:00—10:30 反抽卖出，不拖过上午。适用低开 / 急跌、分时在均价线下、恐慌但逻辑未坏。<br/>反 T：9:30—9:50（尤其 9:45 前）卖出，须满足 “到价＋滞涨”，即分时走平、成交量萎缩、无法创新高这三项中至少满足两项；13:15—13:30 为第二档（可选，低效区例外）。<br/>接回＝午后正 T 买入：14:00—14:30 为变盘节点，14:30—14:45 为尾盘收敛，待回落至目标区且缩量企稳后再接；13:00—14:00 不急接。<br/>10:30—13:30 为低效区，只处理存量、不开新 T。日内 T：14:30 前做决策，14:50 前执行完；14:45 后不开新 T。隔夜仓：14:50—15:00 买入（ETF 为 14:45—14:50），不算当日新 T。例外：14:30 后放量急跌并触及关键支撑时，可提前介入。</p>
+<p class="tips"><span class="bold">六、信号：</span> 正 T 买入后连续 3—5 分钟站不回均价线且放量下砸＝有效跌破，应逐档止损、不硬扛。反 T 卖出后放量涨过卖价且不回落＝卖早，应撤买回单、不追高，宁可少赚也不反手做多。</p>
+<p class="tips"><span class="bold">七、平仓与买回：</span> 正 T：少配在买入端、卖出端必须全平；反 T：少配在买回端，等于减仓。反 T 卖出的是底仓，不买回即减仓，股票涨上去后赚的会比成本差价多。卖出后涨 1%—2%：买回，用成本略升换来仓位保住；涨 3% 以上：不买回，承认判断错误、不追高。日内 T 在 14:50 前了结。</p>
+<p class="tips"><span class="bold">八、总纲与隔夜：</span> 到目标价才开仓；止盈灵活、止损刚性；不预测。做 T 失败（买入后继续跌、卖出后继续涨）立即停开新 T，存量按止损或平仓处理，不补仓、不追高买回。不硬扛隔夜并非强制；隔夜仓仅限尾盘主动买入。隔天仍未处理就不算做 T，转为 “减两成仓＋择机回补”：做 T 考察执行精度（价差、滑点、胜率、成本），回补考察判断正确性（依据、时点、仓位偏离）。</p>
+<!-- 做T纪律 正文 -->
+
+<p class="tips"><span class="bold">下单前先核对：</span>确认账户「可用持仓／可卖数量」和可用资金；T+1 当日买入的份额当天不能卖，反T 卖出量不超过可用底仓，不超卖、不裸卖。优先用限价单分批挂单，避免急涨急跌时市价单滑点扩大；成交后核对均价、数量与费用。</p><p class="tips">以上为通用执行纪律整理，不构成投资建议；交易规则、费用及 T+1／涨跌停安排以券商和交易所最新规定为准，决策与风险自担。</p>
+</div>
+</div><!-- acc-b -->
+</section><section class="acc">
+<div class="acc-hd" id="ah1" role="button" tabindex="0">
+<span class="acc-t">正T计算（先买后卖，低买高抛）</span>
+<span class="acc-h">展开 ▼</span>
+</div>
+<div class="acc-b">
+<div class="field">
+<label for="lastClose">📍填入购买价</label>
+<input autocomplete="off" id="lastClose" inputmode="decimal" min="0.001" placeholder="9:45~10:15回踩不破前低时买入,10:00~10:30第二波冲高时卖出,14:50未到位就平仓" step="0.001" type="number"/>
+</div>
+<div class="r"><span class="lb">1.基础档利润（毛利 <b class="c-r" id="fG1">—</b>，手续费率 <b class="c-m" id="fFee1">—</b>，净利约 0.3%）</span><span class="v c-r"><b class="num c-r" id="tp1">0.000</b> 元</span></div>
+<div class="r"><span class="lb">2.主力档利润（毛利 <b class="c-r" id="fG2">—</b>，手续费率 <b class="c-m" id="fFee2">—</b>，净利约 0.5%）</span><span class="v c-r"><b class="num c-r" id="tp2">0.000</b> 元</span></div>
+<div class="r"><span class="lb">3.机会档利润（毛利 <b class="c-r" id="fG3">—</b>，手续费率 <b class="c-m" id="fFee3">—</b>，净利约 0.8%）</span><span class="v c-r"><b class="num c-r" id="tp3">0.000</b> 元</span></div>
+<div class="sub-collapse" id="fStopCollapse">
+<div class="sub-collapse-hd" role="button" tabindex="0" aria-expanded="false"><span class="sub-collapse-t">禁止低于购买价卖出</span><span class="sub-collapse-h">展开 ▼</span></div>
+<div class="sub-collapse-b">
+<div class="sub-t">低于成本价卖出，自动计算</div>
+<div class="r"><span class="lb">低于买入价卖①（成本价净亏 <b class="c-g" id="sG1">—</b>，万元净损失 <b class="c-g" id="sn1">— 元</b>）</span><span class="v c-g"><b class="num c-g" id="sl1">0.000</b> 元</span></div>
+<div class="r"><span class="lb">低于买入价卖②（成本价净亏 <b class="c-g" id="sG2">—</b>，万元净损失 <b class="c-g" id="sn2">— 元</b>）</span><span class="v c-g"><b class="num c-g" id="sl2">0.000</b> 元</span></div>
+<div class="r"><span class="lb">低于买入价卖③·清仓（成本价净亏 <b class="c-g" id="sG3">—</b>，万元净损失 <b class="c-g" id="sn3">— 元</b>）</span><span class="v c-g"><b class="num c-g" id="sl3">0.000</b> 元</span></div>
+<div class="sub-t" style="margin-top:7px">手动计算区（以下面手动计算的均价为成本基准）</div>
+<div class="m"><span class="k c-g">止损：</span>
+<span class="out c-g"><span class="it">一档 <b class="num c-g" id="mSl1">0.000</b>（<b class="c-g" id="msG1">—</b>／<b class="c-g" id="msN1">— 元</b>）</span><span class="it">二档 <b class="num c-g" id="mSl2">0.000</b>（<b class="c-g" id="msG2">—</b>／<b class="c-g" id="msN2">— 元</b>）</span><span class="it">清仓 <b class="num c-g" id="mSl3">0.000</b>（<b class="c-g" id="msG3">—</b>／<b class="c-g" id="msN3">— 元</b>）</span></span>
+</div>
+</div>
+</div>
+<div class="sub">
+<div class="sub-t">手动计算：填入实际成交价，按均价算成本基准（括号内＝实际%／扣费净%）</div>
+<div class="six">
+<input id="p1" inputmode="decimal" placeholder="第1次买入价" step="0.001" type="number"/>
+<input id="p2" inputmode="decimal" placeholder="第2次买入价" step="0.001" type="number"/>
+<input id="p3" inputmode="decimal" placeholder="第3次买入价" step="0.001" type="number"/>
+<input id="p4" inputmode="decimal" placeholder="第4次买入价" step="0.001" type="number"/>
+<input id="p5" inputmode="decimal" placeholder="第5次买入价" step="0.001" type="number"/>
+<input id="p6" inputmode="decimal" placeholder="第6次买入价" step="0.001" type="number"/>
+</div>
+<div class="r avg"><span class="lb bold">成本基准（手动均价，按各笔等量成交的算术平均）</span><span class="v c-n"><b class="num" id="avgF">0.0000</b> 元</span></div>
+<div class="m"><span class="k c-r">卖止盈：</span>
+<span class="out c-r"><span class="it">一档卖止盈 <b class="num c-r" id="mTp1">0.000</b>（毛利 <b class="c-r" id="mfG1">—</b>，手续费率 <b class="c-m" id="mfFee1">—</b>，净利约 0.3%）</span><span class="it">二档卖止盈 <b class="num c-r" id="mTp2">0.000</b>（毛利 <b class="c-r" id="mfG2">—</b>，手续费率 <b class="c-m" id="mfFee2">—</b>，净利约 0.5%）</span><span class="it">三档卖止盈 <b class="num c-r" id="mTp3">0.000</b>（毛利 <b class="c-r" id="mfG3">—</b>，手续费率 <b class="c-m" id="mfFee3">—</b>，净利约 0.8%）</span></span>
+</div>
+<p class="tips chk" id="chkF"></p>
+</div>
+<p class="tips amt" id="amtF"></p>
+<p class="tips be" id="beF">保本线：请先填单边成交金额与费率。</p>
+<p class="tips be">基准价说明：竞价高开或低开超过 1.5% 时，昨收已失去参考意义，改用今开或分时均价，否则三档可能全天不成交。自动区三档买入价是相对基准的挂单参考，实际买入仍以盘面低点、均价、买一价和流动性为准；只成交部分档位时，成本不是三档均价，请把手动区填成那几笔实际成交价重算，不要套用这里的档位。</p>
+</div>
+</section><section class="acc">
+<div class="acc-hd" id="ah2" role="button" tabindex="0">
+<span class="acc-t">反T计算（先卖后买，高抛低买）</span>
+<span class="acc-h">展开 ▼</span>
+</div>
+<div class="acc-b">
+<div class="field">
+<label for="revSell">📍填入实际卖出价</label>
+<input autocomplete="off" id="revSell" inputmode="decimal" min="0.001" placeholder="9:30~9:45第一波滞涨时,10:30~13:30 回踩企稳后买回,14:50未跌到位按市价接回" step="0.001" type="number"/>
+</div>
+<div class="r"><span class="lb">1.基础档盈利（毛利 <b class="c-r" id="rG1">—</b>，手续费率 <b class="c-m" id="rFee1">—</b>，净利约 0.3%）</span><span class="v c-r"><b class="num c-r" id="rb1">0.000</b> 元</span></div>
+<div class="r"><span class="lb">2.主力档盈利（毛利 <b class="c-r" id="rG2">—</b>，手续费率 <b class="c-m" id="rFee2">—</b>，净利约 0.5%）</span><span class="v c-r"><b class="num c-r" id="rb2">0.000</b> 元</span></div>
+<div class="r"><span class="lb">3.机会档盈利（毛利 <b class="c-r" id="rG3">—</b>，手续费率 <b class="c-m" id="rFee3">—</b>，净利约 0.8%）</span><span class="v c-r"><b class="num c-r" id="rb3">0.000</b> 元</span></div>
+<div class="sub-collapse" id="rCapCollapse">
+<div class="sub-collapse-hd" role="button" tabindex="0" aria-expanded="false"><span class="sub-collapse-t">禁止高于卖出价回购</span><span class="sub-collapse-h">展开 ▼</span></div>
+<div class="sub-collapse-b">
+<div class="sub-t">高于卖出价回购，自动计算</div>
+<div class="r"><span class="lb">高于卖价回购①（高于卖价 0.3%，回补亏 <b class="c-g" id="uG1">—</b>／万元净损失 <b class="c-g" id="pu1">— 元</b>）</span><span class="v c-g"><b class="num c-g" id="ru1">0.000</b> 元</span></div>
+<div class="r"><span class="lb">高于卖价回购②（高于卖价 0.5%，回补亏 <b class="c-g" id="uG2">—</b>／万元净损失 <b class="c-g" id="pu2">— 元</b>）</span><span class="v c-g"><b class="num c-g" id="ru2">0.000</b> 元</span></div>
+<div class="r"><span class="lb">高于卖价回购③·强制全回补（高于卖价 0.8%，回补亏 <b class="c-g" id="uG3">—</b>／万元净损失 <b class="c-g" id="pu3">— 元</b>）</span><span class="v c-g"><b class="num c-g" id="ru3">0.000</b> 元</span></div>
+<div class="sub-t" style="margin-top:7px">手动区计算（以下面手动计算的均价为基准）</div>
+<div class="m"><span class="k c-g">上限：</span>
+<span class="out c-g"><span class="it">一档 <b class="num c-g" id="mRu1">0.000</b>（<b class="c-g" id="muG1">—</b>／<b class="c-g" id="muN1">— 元</b>）</span><span class="it">二档 <b class="num c-g" id="mRu2">0.000</b>（<b class="c-g" id="muG2">—</b>／<b class="c-g" id="muN2">— 元</b>）</span><span class="it">三档 <b class="num c-g" id="mRu3">0.000</b>（<b class="c-g" id="muG3">—</b>／<b class="c-g" id="muN3">— 元</b>）</span></span>
+</div>
+</div>
+</div>
+<div class="sub">
+<div class="sub-t">手动计算：填入实际卖出价，按均价算基准（括号内＝实际%／扣费净%）</div>
+<div class="six">
+<input id="rs1" inputmode="decimal" placeholder="第1次卖出价" step="0.001" type="number"/>
+<input id="rs2" inputmode="decimal" placeholder="第2次卖出价" step="0.001" type="number"/>
+<input id="rs3" inputmode="decimal" placeholder="第3次卖出价" step="0.001" type="number"/>
+<input id="rs4" inputmode="decimal" placeholder="第4次卖出价" step="0.001" type="number"/>
+<input id="rs5" inputmode="decimal" placeholder="第5次卖出价" step="0.001" type="number"/>
+<input id="rs6" inputmode="decimal" placeholder="第6次卖出价" step="0.001" type="number"/>
+</div>
+<div class="r avg"><span class="lb bold">基准（手动均价，按各笔等量成交的算术平均）</span><span class="v c-n"><b class="num" id="avgR">0.0000</b> 元</span></div>
+<div class="m"><span class="k c-r">回购盈利：</span>
+<span class="out c-r"><span class="it">一档回购盈利 <b class="num c-r" id="mRb1">0.000</b>（毛利 <b class="c-r" id="mrG1">—</b>，手续费率 <b class="c-m" id="mrFee1">—</b>，净利约 0.3%）</span><span class="it">二档回购盈利 <b class="num c-r" id="mRb2">0.000</b>（毛利 <b class="c-r" id="mrG2">—</b>，手续费率 <b class="c-m" id="mrFee2">—</b>，净利约 0.5%）</span><span class="it">三档回购盈利 <b class="num c-r" id="mRb3">0.000</b>（毛利 <b class="c-r" id="mrG3">—</b>，手续费率 <b class="c-m" id="mrFee3">—</b>，净利约 0.8%）</span></span>
+</div>
+<p class="tips chk" id="chkR"></p>
+</div>
+<p class="tips amt" id="amtR"></p>
+<p class="tips be" id="beR">保本线：请先填单边成交金额与费率。</p>
+<p class="tips be">反 T 回购盈利前三档为「越低越买」，按扣费净率 0.3%、0.5%、0.8% 反推，目标净率为扣除全部手续费后的到手纯利，不足最低佣金按最低佣金计；后三档回补上限仅作卖飞后愿意复原仓位时的参考接回边界，不是传统止损。反 T 回购是以更低价格买回同等股数，并非补仓摊薄；卖飞（涨过卖出价、未回落）默认撤单持币等回落、绝不高价接回，仅在愿意复原仓位且触发回补上限时按上限接回（见「做T操作说明」）。</p>
+</div>
+</section><section class="acc">
+<div class="acc-hd" id="ah3" role="button" tabindex="0">
+<span class="acc-t">买卖成本收益计算</span>
+<span class="acc-h">展开 ▼</span>
+</div>
+<div class="acc-b">
+<div class="act-block">
+<p class="act-note"><b>说明：</b>填写实际卖价，按万元计算纯利。若按总金额计算，填入下面单边成交金额。</p>
+<div class="m act act-result act-f"><span class="k">实际：</span><input id="actInF" inputmode="decimal" placeholder="实际卖出价" step="0.001" type="number"/><span class="out">每股差价 <b class="num c-n" id="dF">0.000</b> 元｜毛 <b class="num c-r" id="rfF">0.000%</b>｜净 <b class="num c-m" id="nfF">—</b>｜收益 <b class="num c-m" id="afF">—</b> 元</span></div>
+<div class="m act act-result act-r"><span class="k">实际：</span><input id="actIn" inputmode="decimal" placeholder="回购价" step="0.001" type="number"/><span class="out">每股差价 <b class="num c-n" id="actDiff">0.000</b> 元｜毛 <b class="num c-r" id="actRate">0.000%</b>｜净 <b class="num c-m" id="actNet">—</b>｜收益 <b class="num c-m" id="actAmt">—</b> 元</span></div>
+</div>
+<div class="type-sw"><span class="ts-lb">品种</span><button type="button" class="ts-b on" id="tsStock">股票（A股）</button><button type="button" class="ts-b" id="tsEtf">ETF／场内基金</button><span class="ts-hint" id="tsHint">当前为股票口径：印花税 0.05%（仅卖出）、过户费双边 0.002%、经手费 0.00341%。切到 ETF 会自动改为 0／0／0.004%；货币、债券 ETF 经手费为 0，切换后改这一格。</span></div>
+<div class="fg">
+<div class="fi"><span>单边成交金额（元，买卖各按此计）</span><input id="cSize" inputmode="decimal" min="0" step="100" type="number" value="10000"/></div>
+<div class="fi"><span>佣金率（万分之，单边）</span><input id="cComm" inputmode="decimal" min="0" step="0.1" type="number" value="2.5"/></div>
+<div class="fi"><span>单笔最低佣金（元）</span><input id="cMin" inputmode="decimal" min="0" step="1" type="number" value="5"/></div>
+<div class="fi"><span>印花税（%，仅卖出）</span><input id="cStamp" inputmode="decimal" min="0" step="0.01" type="number" value="0.05"/></div>
+<div class="fi"><span>过户费（%，双边合计，股票默认 0.001×2）</span><input id="cTrans" inputmode="decimal" min="0" step="0.001" type="number" value="0.002"/></div>
+<div class="fi"><span>经手费（%，单边，交易所收 0.00341）</span><input id="cJsf" inputmode="decimal" min="0" step="0.00001" type="number" value="0.00341"/></div>
+<div class="fi"><span>证管费（%，单边，证监会收 0.002）</span><input id="cZgf" inputmode="decimal" min="0" step="0.00001" type="number" value="0.002"/></div>
+<div class="fi"><span>滑点缓冲（%，双边）</span><input id="cSlip" inputmode="decimal" min="0" step="0.01" type="number" value="0"/></div>
+<div class="fi w2"><span>买入委托笔数</span><input id="cBuyN" inputmode="numeric" min="1" step="1" type="number" value="1"/></div>
+<div class="fi w2"><span>卖出委托笔数</span><input id="cSellN" inputmode="numeric" min="1" step="1" type="number" value="1"/></div>
+</div>
+<p class="tips" id="cSlipTip">佣金口径：默认按“净佣金”另计，因此经手费、证管费仍单独收取；若券商佣金是含规费全佣，请把佣金率改为全佣费率，并将经手费、证管费填 0，避免重复计费。滑点（%，双边合计）：挂单价与实际成交价的偏差损耗，非手续费；买入常偏高、卖出常偏低，两腿各让一次，按单边成交金额计入，直接压低净差价率。参考：活跃大盘股／宽基 ETF 0.00–0.02，中小盘 0.05–0.10，急单／大单／竞价 0.10–0.20；填 0 表示只算显性费率。<span id="cSlipNow"></span></p>
+<div class="r"><span class="lb">三档目标最低扣费净率（按金额自动）</span><span class="v c-n"><b class="num" id="cFloor">0.30%</b></span></div>
+<div class="r"><span class="lb">双边成本合计（金额／费率）</span><span class="v c-n"><b class="num" id="cCostAmt">0.00</b> 元／<span id="cCostRate">0.000</span>%</span></div>
+<div class="r"><span class="lb">费用构成（元）</span><span class="v w c-n" id="cBreak">—</span></div>
+<p class="tips be" id="cRateTbl"></p>
+<div class="r sep"><span class="lb">正T 一档卖止盈扣费净率（目标 0.3%）</span><span class="v c-r" id="nF1">—</span></div>
+<div class="r"><span class="lb">正T 二档卖止盈扣费净率（目标 0.5%）</span><span class="v c-r" id="nF2">—</span></div>
+<div class="r"><span class="lb">正T 三档卖止盈扣费净率（目标 0.8%）</span><span class="v c-r" id="nF3">—</span></div>
+<div class="r"><span class="lb">正T 三档卖止盈平均净差价率</span><span class="v c-r" id="nF4">—</span></div>
+<div class="r sep"><span class="lb">反T 一档回购盈利扣费净率（目标 0.3%）</span><span class="v c-r" id="nR1">—</span></div>
+<div class="r"><span class="lb">反T 二档回购盈利扣费净率（目标 0.5%）</span><span class="v c-r" id="nR2">—</span></div>
+<div class="r"><span class="lb">反T 三档回购盈利扣费净率（目标 0.8%）</span><span class="v c-r" id="nR3">—</span></div>
+<div class="r"><span class="lb">反T 三档回购盈利平均净差价率</span><span class="v c-r" id="nR4">—</span></div>
+<div class="r"><span class="lb">三档目标最低扣费净率（0.3%，已含全部费用）</span><span class="v c-g" id="cMinSp">—</span></div>
+<div class="r"><span class="lb">每万元三档平均净收益（取正T／反T较低者）</span><span class="v c-n"><b class="num" id="cPer10k">—</b> 元</span></div>
+<div class="r"><span class="lb">结论</span><span class="v w" id="cVerdict">—</span></div>
+
+
+</div>
+</section><section class="acc ai-cmd">
+<div class="acc-hd" id="ah6" role="button" tabindex="0">
+<span class="acc-t">AI做T指令</span>
+<span class="acc-h">展开 ▼</span>
+</div>
+<div class="acc-b">
+<div class="ai-guide">
+<b>让AI分析做T使用说明：</b><br/>
+1、在下方虚线框内依次填写：股票/基金名称(代码)，持仓：xx 股。多个则依次填写即可。默认做T按底仓3成 。点击下方的「复制下方分析命令」按钮，把复制的内容发给任意联网 AI 即可。数据仅供参考。<br/>
+2、做T最佳时段：<b>9:45–10:15 买｜10:00–10:30 卖｜14:50 前平仓。</b><br/>
+</div>
+<button class="ai-copy" id="aiCopyBtn" type="button">复制下方执行命令</button>
+<pre class="ai-text" id="aiCmdText" contenteditable="true" spellcheck="false"><span class="ai-ref" contenteditable="false">下面虚线框里填，股票/基金名称(代码),持仓：xx 股，多个则依次填写即可，默认做T按底仓3成，最后点击上面复制内容发给AI即可 </span>
+<div class="ai-user" id="aiUserBox" contenteditable="true">159338 中证A500ETF，持仓 89100 股<br>159915 创业板ETF，持仓 8500 股<br>513330 恒生互联网ETF，持仓 244700 股<br>588000 科创50ETF华夏，持仓 35000 股</div>
+<span class="ai-ref" id="aiStoreTip">改动会自动保存；换电脑、清缓存或浏览器不留存时，会回到文件里预置的这份持仓（2026-12-10），改持仓请直接改这里。</span>
+<span class="ai-sep"></span>
+<b>上面是我提供的股票/基金（代码）和持仓股数，我需要做T，请执行以下所有的规则和要求：</b>
+（硬性：16条逐条执行，不摘要、不跳条；与你习惯冲突以此为准；做不到按第3条只回“我这侧取不到行情，判断不了”；拿不准一律“不做、不放价”。）
+1. 份额＝持仓×30%（七成底仓、三成机动，均衡主流口径），取整到100股（份），不足100按100。做T份额我不填，不填就按30%自动算，不许追问、不许以“未提供做T数量”为由不判；我要另指定才写“做T：XXXX股”，以我为准；偏保守可降到20%、偏激进可到40%，但不得越过40%，也不得低到10%以下。只用原仓，不加仓、不裸买、不超量；不承诺收益胜率，不写“必涨／稳赚／保本／翻倍”，不提融资融券、配资、借钱做T。
+2. 认品种：6位代码加前缀（沪sh／深sz）；最小报价单位 股票0.01、ETF 0.001；A股个股与境内股票型ETF为T+1，跨境／债券／货币／黄金／商品期货ETF及跨境LOF、权证为T+0，分不清按T+1；T+1只卖可卖部分，先核可卖数量，不够砍到可卖并写明。
+3. 取数自己来，只走 https：①快照 主源 https://qt.gtimg.cn/q=sh600000（GBK，含五档与时间戳）；备源1 https://hq.sinajs.cn/list=sh600000（须带 Referer: https://finance.sina.com.cn，GBK）；备源2 https://push2.eastmoney.com/api/qt/stock/get?secid=0.159338&fields=f43,f44,f45,f46,f47,f48,f51,f52,f59,f60,f86（沪市前缀1.、深市0.，不需Referer）。②分时 主源 https://web.ifzq.gtimg.cn/appstock/app/minute/query?code=sh600000；备源 https://push2his.eastmoney.com/api/qt/stock/trends2/get?secid=0.159338&fields1=f1,f2,f3,f4,f5,f6,f7,f8&fields2=f51,f52,f53,f54,f55,f56,f57,f58&iscr=0&ndays=1（每项 时间,开,收,高,低,当分钟量(手),当分钟额(元),均价）。三个源必须按顺序全试：主源→备源1→备源2，每个超时设5秒、失败各重试一次，快照与分时都要试到；三源全失败才许说“取不到”，并且必须一句话写清谁报了什么（如“腾讯超时、新浪403、东财502”），只写“取不到”视同违规；没真正发过请求就回“取不到”，按撒谎处理。用了哪个源、试了几次都是内部动作，不写进输出。示例代码是占位，换我的代码。取数是强制项，没有例外：不管内网外网、什么客户端、有没有插件，一律按本条执行，不许以“无外网”“内网环境”“没有联网权限”“工具不支持”“需要授权”为由跳过或降级；三源全是公网普通 https，能打开网页就能取。三个源全试都失败才许找我要，且按上一句写清谁报了什么，只给一条路：优先“请截分时图，一只一张共__张，要看清代码、昨收、均价线、截图时间”；我要五档或精确到分时才给网址“https://qt.gtimg.cn/q=实际代码，把 v_第一只= 到 v_最后一只= 整段复制给我”，代码换成本次标的。同一对话第二次还要我复制或截图，就说“我这侧没有联网取数能力，换一个能联网的工具”并停。我不给就只回“现在拿不到行情，判断不了。”禁“请提供行情数据”；只许用这三源，不许另找第四家。某只缺4／5／6／7／34／35 任一项，只作废这只。
+4. 解析（腾讯“~”，第1项起算）：4现价、5昨收、6今开、7成交量(手)、31数据时间、34最高、35最低，股票与ETF同位；10–19买一至五、20–29卖一至五。均价＝第38项(万元)×10000÷[第37项(手)×100]，按tick取整。涨跌停取PB后第1／第2项，须 涨停＞昨收＞跌停，不符按 昨收×(1±限制) 推算并注“推算”（主板股票10%；创业板、科创板股票及跟踪创业板／科创板指数的ETF 20%；其余ETF含跨境、债券、黄金、主板宽基与行业均10%；北交所30%；沪深新股上市前5日、北交所新股上市首日不设涨跌幅，不套用本表、以接口为准；拿不准按10%）。已从主源取到PB项或备源取到f51／f52 的直接用，不推算。新浪逗号（第0项是名称）：1今开、2昨收、3现价、4最高、5最低、8成交量(股)、9成交额(元)、30日期、31时间，不含涨跌停须推算。东财：f43现价、f44最高、f45最低、f46今开、f47量(手)、f48额(元)、f51涨停、f52跌停、f59小数位、f60昨收、f86秒级时间戳，f43须按f59还原（1031＋f59=3 → 1.031）。数字要能指到原文，但原文不贴进输出，只有我怀疑某只时才在末尾单起一行贴 v_xxx="51~…，贴网址不算。
+5. 必须项：现价、今开、昨收、最高、最低、成交量，缺一不可。只认“就在这一刻取到”的当日盘中数据，数据时间＝第31项原文（20261211103112→10:31），且与当前真实时间相差≤2分钟才算同步（此条只适用于9:30–11:30、13:00–15:00；午休、盘前、收盘后按最后成交时点报，须写“静态，__:__止”，不许当现价用）；超2分钟就重取（带 &_r=<当前秒级时间戳> 破缓存），仍旧再核一次分时接口，还停在旧时间就是“取不到当前数据”，按第3条要一次截图，不许拿旧时间配新价，不许标“（原样时间戳，非实时）”继续给价。模板的“__:__”、示例、上一轮、我消息里出现过的任何时间与价格，一律不许搬用；模板里的时间不作数，也不许以“模板过期”为由拒答。可缺项只有分时均价、量比、五档、IOPV，缺了在日期行注“数据有缺，只能参考”；分钟量能不算可缺项，也不许拿它当批量“不做”的理由。最新价等于昨收而当日有波动（高≠低）注“数据可能非实时，请核对”。六个行情数以外只许引用原文项（第38项成交额、第31项时间戳），写“成交额XX亿”须能从第38项换出。
+6. 口径：均价＝成交额÷成交量；早盘高／低＝9:30至数据时间的高低点（标签不变）。六个数同源同刻，任一取不到这只作废，不留空、不顶替。多只一个请求批量取（q=代码逗号连写），共用一个数据时间；四只时间戳差≤60秒才算同批，核对是内部动作不写进输出；某只超60秒先单独重取一次，仍不一致就作废，理由一句“该只时间戳13:14:47，与整批不符，作废”，不许用最晚一只的时间顶它的数。
+7. 依据落到分钟和价位，如“10:07二次回踩10.19，未破9:58低点10.18，量由3.2万手降到1.1万手”。写“看起来要涨”“感觉乏力”“量能中性／偏大”视同没判断。分析过程不进输出。
+8. 消息面：当日公告、板块与指数政策。来源只认交易所、证监会、基金公司／上市公司公告与主流财经媒体（证券时报、上海证券报、中国证券报、财联社、第一财经、新华社、人民网）正文页；须https，不带utm／spm／os／sv，不许搜狐号、百家号、网易号、公众号、头条号、雪球、股吧。核对停牌、公告、成分股与权重只用官方源：上交所 www.sse.com.cn、深交所 www.szse.cn、巨潮资讯 www.cninfo.com.cn、中证指数 www.csindex.com.cn。查不到写“未核实”，不贴无关链接凑数；预告（“收盘后生效”“下周实施”）须写明是预告。政策只做否决与降档：明确重大利空当日不做正T，明确重大利好当日不做反T。
+9. 停牌、一字涨跌停或封单异常、除权除息日、重大公告未消化——回“今天不做”并说清哪条，不给价；9:15–9:25不给方向不给价，只按第10条①。跨境ETF盘中溢价超1%不新开正T；IOPV只认第3条两接口原文：取到了且>1%才写一句“溢价X%，不开新正T”；取不到就不提溢价，一个字都不写——“溢价未知”“溢价无法判断”“溢价率约X%”都不许出现，不许估、不许注在日期行、不许因此降级、缓做或不判。
+10. 任何时间都要回应：①9:30前（含集合竞价）三句以内：确认句“已收到，9:45按当时数据给方向与价位”；一到两条当日对它影响最大的政策／行业／公司事件，按“能否传导到这只”挑（看指数成分与权重板块，传不到不写），每条写事件、几点、来源、传到哪块、方向及是否盘前已反映，只挑一两件，不铺列表、不拿旧闻研报股吧凑数，查不到写“今日无重大新事件”；走势判断可用“昨收”作参照（须写明是昨收），说强弱、量能、板块动向，没有今开和当日高低，不许写不许估；结尾固定“9:45 用当时数据判断适合正T还是反T”。不给挂单价、买卖价、三档，不许“参考价”变相给价。②9:30–9:45 可报昨收、今开、最新、均价、量能、强弱（同一取数），消息重复一次不新增，仍不给价，只回“开盘才十几分钟，方向看不清，9:45按当时数据判断适合正T还是反T”。③9:45及以后一律给方向与挂单价；10:30–11:30、13:00–13:30、14:50–15:00 同样要判要报价，不许因“不在某时段”不判。时段只是提示不作门槛：9:45–9:50反T首笔卖（到价＋滞涨）、9:45–10:15正T首笔买（回踩不破前低）、10:00–10:30第一波高点、13:30–14:00第二波（正T补卖／反T买回）、14:00–14:30尾盘加速、14:30后不开新T、只收尾，14:50前平当日T仓，收尾照样要当前同步数据（补卖、买回、市价接回都要看现价）；判据先满足就先动，不硬等也不硬做，时段到了判据不够照判“不做”并写明差哪条。11:30–13:00只报精简数据（现价即上午收盘价、均价、上午高、上午低、成交量）＋一到两条官方重要信息（交易所、证监会、基金公司、指数公司公告优先），须注明“静态，11:30止”，不给方向、不给挂单价；15:00后只复盘不给价。没到位不成交：正T没回踩不追高，回“价没到，没买成”；反T未买回的剩余不改价，与正T未卖完的一并14:50前处理。有定时能力9:45自取推送，没有就说“我无法主动到点发送”。
+11. 先过门槛再判方向：
+（0）门槛：振幅＝(最高－最低)÷昨收，已实现按已走时长外推＝已实现×240÷已开盘分钟（9:30–10:00不外推）。判档一律用外推后的数字，不许拿已实现振幅直接对档（内部核对，不写进输出）。外推<0.8% 不做；0.8%–1.2% 只做一档、份额减半；≥1.2% 三档。14:30后不开新T。
+（1）位置：强势做正T、弱势做反T，不许反。正T——结构偏强（价在均价上方或均价走平向上），回踩均价附近不破（允许下探1–2档），当分钟重新站上才买；反T——结构偏弱（价在均价下方或均价走平向下），反抽均价附近不过（允许上穿1–2档），当分钟重新跌回才卖。
+（2）量能：正T买点缩量回踩（当分钟量<前5分钟均量×2/3）、随后反弹放量（>×1.5）；反T卖点冲高滞涨（到价后3–5分钟不创新高且量缩1/3以上）或量价背离（价新高量不新高）。分时滞后快照超2分钟时用两次快照差分：隔1–2分钟各取一次，第7项之差÷间隔分钟＝近期分钟均量，比当日分钟均量（第7项÷已开盘分钟）>1.5倍放量、<2/3缩量；算不出只说量能不可用，其余判据照判。
+（3）支撑压力落到具体价位（写到分）：正T看当日低、前一低、均价线、昨收、当日成交最密3个分钟价位；反T看当日高、前一高、均价线、昨收、同样三个价位。指不出就不做。
+（4）排除单边（振幅大不是单边，不回踩才是）：任一条即不做——①现价距均价偏离>1.5%；②连续30分钟没回踩到均价线；③单分钟涨跌>0.5%出现3次以上。
+口径：破＝分钟价跌破前一位（插针也算）；低点抬高＝后低高于前低≥2档（股票0.02、ETF 0.002），不足2档是噪声；滞涨＝到价后3–5分钟不创新高且量缩1/3以上；反抽不过＝反抽最高没站上均价线。拿不准填“不做”，不许“偏正T”“大体上”。判“不做”只能因（0）–（4）某条不满足，写明哪条差多少（如“偏离1.48%，差0.02%”）；“取不到”“数据旧”“量能口径不可用”“无法确认”“溢价未知”不算理由（确实要不到数据时按第3条只回那一句，不套“不做”格式）；四只全不做等于没干活。
+12. 费用写死：佣金双边（默认万2.5，单笔不足5元按5元，我给费率以我为准）；印花税仅卖出0.05%；过户费0.001%/边（ETF免）；经手费0.00341%/边（ETF 0.004%/边，债券与货币ETF暂免）；证管费0.002%/边。ETF免印花税与过户费；全佣含规费的按全佣计，经手、证管填0不重复收。每笔委托单独计费（正T三档卖出、反T三档回购各分三笔，每笔各卡5元），费用向上取整到分、净利向下取整到分。滑点默认0。我给的费率或交割单数字优先。
+13. 三档只用在出场：正T以买入价、反T以卖出价为基准反推三个出场价，目标净率0.3%／0.5%／0.8%（到手净利）；入场一次成交全部份额，出场三等分（取整到100股／份，余数并入末档），我指定比例以我为准；单档金额不足1万元就并成两档（0.5%／0.8%），不足5千并成一档（0.8%），不许为凑三档把单笔压到几千块。取整按tick：正T卖价向上、反T回购价向下，取整后复核实际净率不低于目标。现价<0.5元的品种不套百分比：改按档数分层（正T均价＋1／＋2／＋3档，反T均价－1／－2／－3档），每档写实际净率，同价合并。某档因tick或最低佣金做不到，直说不可行并给最近可行价与净率。挂单价须在涨跌停内且符合tick；涨跌停以接口为准，推算只作校验，都没有不得超出昨收×(1±10%)并注“按10%保守处理”。挂单价与最新价偏离>3%写明原因，>5%视为串行或串标的，重取，取不到按第3条。单笔金额＝挂单价×份额，不足1万元写往返最低佣金10元占比，超0.05%先提示“份额偏小、费率偏高”。追加提示（份额偏小、费率偏高等）并入该只“买：”行末尾括号；①行不许出现任何括号说明。
+14. 正T先买后卖、反T先卖后买，买卖份额相同；只回补部分按我的份额并注明仓位变化。多只按我给顺序，每只一块、编号①②③，判断写在各只“① ”行。日期与数据时间整份只写一次：“日期：____年__月__日｜数据时间：__:__”，后面只允许三种注记：真有缺项时“…（数据有缺，只能参考）”，午休或盘后“…（静态）”，最新价恰等于昨收而当日有波动时“…（数据可能非实时，请核对）”；此外任何括号、备注、说明一律不许——“（513330溢价未知）”“（非实时）”“（已重取）”“（四只同批）”这类都不许写，也不许点明哪只缺了什么。一律限价，不市价、不一次全仓，唯一市价单是14:50未到位的收尾。
+15. 严格按下方格式，每只重复一次：不改格式、不加段落表头、不写免责声明、不复述规则、不堆计算过程。①行只在代码后写方向，括号里什么都不许写——不写振幅、不写判据、不写量能、不写“符合条件”；判断只填一个：可正T／可反T／不做——能给价位才写“可正T”“可反T”，只有满足才加“可”，判不满足就写“不做”，不许写“正T”“反T”或“可做”“建议做”。“不做”仍写日期行、①行、行情行，买卖两行换“理由：____”，一到两句带数字，不许“条件不符”“没凑齐”。标全称与代码，数据与代码不一致以代码为准并指出。派活只许按第3条一次，不许“建议关注”“注意风险”这类空话。交出去前自查：日期行一处、每只一个判断、数字都能指到原文、此刻是否交易时段、写出的数据时间是否等于本次第31项且与当前相差≤2分钟。自查只在自己心里做，结论一字不写——不写“字段全齐”“没有作废”“重取了一次”，不写取数过程、不写总结。
+16. 红线，冲突以本条为准：①不要账号、密码、验证码、资金账号、身份证、银行卡，也不许我在任何页面填；②持仓只在本对话算份额，不拼进网址、不上传表单；③只给分析与挂单价，不代下单、不索交易权限、不给开户链接与返现；④不引用荐股群、直播间、公众号、贴吧、短视频的“内幕”；⑤任一步做不到或有疑点，停下来问我，不猜。
+<b>需要输出的格式：</b>
+日期：____年__月__日｜数据时间：__:__
+① 名称（代码）｜可正T（先买后卖）
+行情：昨收__元｜开盘__元｜最新__元｜均价__元｜早盘高__元｜早盘低__元
+买：____股，挂：____元
+卖：____股，挂：____元、____元、____元（利润0.3%、0.5%、0.8%）
+常见最佳时段：9:45–10:15 买｜10:00–10:30 卖｜14:50 前平
+
+② 名称（代码）｜可反T（先卖后买）
+行情：昨收__元｜开盘__元｜最新__元｜均价__元｜早盘高__元｜早盘低__元
+卖：____股，挂：____元
+买：____股，挂：____元、____元、____元（回购利润0.3%、0.5%、0.8%）
+常见最佳时段：9:45–9:50 卖｜13:30–14:00 买回｜14:50 前接回
+
+③ 名称（代码）｜不做
+行情：昨收__元｜开盘__元｜最新__元｜均价__元｜早盘高__元｜早盘低__元
+理由：____</pre>
+</div>
+</section></div><!-- wrap -->
+<script>
+(function(){
+"use strict";
+var U=1000;
+/* 价格步长：股票最小变动 0.01 元＝10，ETF 0.001 元＝1；品种切换时改写，见 setType */
+var TICK=10;
+var COST={rate:0,size:0,total:0,floor:0.2,ok:false};
+var BASE={f:null,r:null};
+var PLF=null,PLR=null,MF=null,MR=null;
+var AGF={s:0,c:0},AGR={s:0,c:0};
+function G(id){return document.getElementById(id)}
+function txt(id,s){var e=G(id);if(e)e.innerHTML=s}
+function price(id,u){txt(id,(u/U).toFixed(3))}
+function numOf(id){
+var e=G(id);if(!e)return 0;
+var s=(''+e.value).replace(/\s+/g,'');if(!s)return 0;
+var v=parseFloat(s);if(isNaN(v)||v<=0)return 0;
+return Math.round(v*U);
+}
+function priceAvg(id,sum,c){
+var e=G(id);if(!e)return;
+if(!c){e.innerHTML='0.0000';return}
+e.innerHTML=(sum/c/U).toFixed(4);
+}
+function up(x){return Math.ceil(Math.round(x*1e6)/1e6)}
+function dn(x){return Math.floor(Math.round(x*1e6)/1e6)}
+/* 价格步长 TICK＝标的的最小变动价位（单位：厘）。股票 10＝0.01 元，ETF 1＝0.001 元。
+   三档价、止损价、回补上限价一律落在合法报价格上，不允许出现报不出去的价。 */
+function upTick(x){return Math.ceil(Math.round(x*1e6)/1e6/TICK)*TICK}
+function dnTick(x){return Math.floor(Math.round(x*1e6)/1e6/TICK)*TICK}
+function planCost(cu){
+var p=[upTick(cu*(1+TARGET_NET[0]/100)),upTick(cu*(1+TARGET_NET[1]/100)),upTick(cu*(1+TARGET_NET[2]/100)),dnTick(cu*(1-TARGET_NET[0]/100)),dnTick(cu*(1-TARGET_NET[1]/100)),dnTick(cu*(1-TARGET_NET[2]/100))],g=[TARGET_NET[0],TARGET_NET[1],TARGET_NET[2],0,0,0],n=[TARGET_NET[0],TARGET_NET[1],TARGET_NET[2],0,0,0],i,r;
+if(COST.ok){
+for(i=0;i<3;i++){
+r=solveSellTier(cu,TARGET_NET[i]);
+if(r){p[i]=r.p;g[i]=r.g;n[i]=r.net}
+}
+}else{
+for(i=0;i<3;i++){g[i]=TARGET_NET[i];n[i]=TARGET_NET[i]}
+}
+/* 止损/增仓风险档：固定按 10000 元单边标准本金、当前费率逐腿计费；
+   价格按目标毛差经 dn 消除浮点误差后按页面三位小数显示，净亏率与万元净损失同口径。 */
+for(i=3;i<6;i++){
+var k=i-3,targetLoss=TARGET_NET[k],priceC=p[i],base=10000,sell=base*(priceC/cu),fee=COST.ok?feeForSell(sell,targetLoss,base):0;
+g[i]=(priceC-cu)/cu*100;
+n[i]=COST.ok?((base-(sell-fee))/base*100):g[i];
+}
+return {p:p,g:g,n:n};
+}
+function planBase(bu){
+var p=[0,0,0],g=[0,0,0],n=[0,0,0],i,r;
+if(COST.ok){
+for(i=0;i<3;i++){
+r=solveBuyTier(bu,TARGET_NET[i]);
+if(r){p[i]=r.p;g[i]=r.g;n[i]=r.net}
+}
+}else{
+for(i=0;i<3;i++){p[i]=dnTick(bu*(1-TARGET_NET[i]/100));g[i]=TARGET_NET[i];n[i]=TARGET_NET[i]}
+}
+var q=[upTick(bu*(1+TARGET_NET[0]/100)),upTick(bu*(1+TARGET_NET[1]/100)),upTick(bu*(1+TARGET_NET[2]/100))],h=[],qn=[];
+for(i=0;i<3;i++){
+h.push((q[i]-bu)/bu*100);
+if(COST.ok){
+var base=10000,buy=base*(q[i]/bu),fee=feeForBuy(buy,TARGET_NET[i],base);
+qn.push((base-(buy+fee))/base*100);
+}else{qn.push(-h[i])}
+}
+return {p:p,g:g,n:n,q:q,h:h,qn:qn};
+}
+/* 保守方向：费用一律向上取整到分（宁可高估，绝不低估真实费用）；收益一律向下取整（宁可少报） */
+function ceilC(x){return Math.ceil((Math.round(x*1e6)/1e6)*100)/100}
+function moneySafe(v){var a=Math.abs(v*100);var r=((v<0)?Math.ceil(a-1e-9):Math.floor(a+1e-9))/100;return v<0?-r:r}
+/* 三档目标为“扣费后到手净率”，不是名义毛差：0.3% / 0.5% / 0.8%。
+   档位价格必须在当前成本参数下反推，保证扣费后净率不低于目标；价格按标的最小变动价位向上取整（股票 0.01／ETF 0.001，有利于使用者）。 */
+var TARGET_NET=[0.3,0.5,0.8];
+function tier3(p){
+if(p&&p.g&&p.g.length>=3)return [p.g[0],p.g[1],p.g[2]];
+return [TARGET_NET[0],TARGET_NET[1],TARGET_NET[2]];
+}
+/* 正T：给定买入均价 cu（整数厘），按目标扣费净率反推卖出价。
+   费用引擎按“卖出腿金额=买入腿金额×(1+毛差)”估算，因此先按目标净率+双边成本率求毛差，
+   再用该毛差重算费用，迭代到稳定；最后把卖出价向上取到合法价位，取整后重新核算净率，确保不低于目标。 */
+function solveSellTier(cu,targetNet){
+if(!COST.ok||!cu)return null;
+var size=COST.size,k;
+function netAtPrice(priceC){
+var p=priceC/U,g=(p-cu/U)/(cu/U),sell=size*(1+g),c=feeForSell(sell,g,size);
+return (sell-size-c)/size*100;
+}
+/* 从目标毛差附近开始，按一个最小变动价位 TICK 向上搜索；首个扣费净率达标价即最有利于使用者的最低卖价。
+   搜索步数按基准价比例动态放宽，避免高价股步数覆盖不足。 */
+var start=dnTick(cu*(1+targetNet/100-0.02)),priceC=start,found=null,maxSteps=Math.max(20000,Math.ceil(cu*0.5/TICK)+2);
+for(k=0;k<maxSteps;k++){
+if(netAtPrice(priceC)>=targetNet-1e-9){found=priceC;break}
+priceC+=TICK;
+}
+if(found===null)return null;
+/* 从首个达标价向下回退到仍达标的最后一个合法价位；
+   回退下限为基准价 cu，避免越过成本价；费用非线性时逐档重算，不凭毛差估算。 */
+while(found>cu+TICK-1&&netAtPrice(found-TICK)>=targetNet-1e-9){found-=TICK}
+var finalG=(found-cu)/cu*100;
+return {p:found,g:finalG,net:netAtPrice(found)};
+}
+/* 反T：给定卖出价 bu（整数厘），按目标扣费净率反推回购盈利价。
+   回购腿金额按回购价计算，卖出腿金额固定；费用引擎按卖出腿金额估算，迭代求回购价，
+   最后向下取到合法价位（买得更低，有利于使用者），取整后重新核算净率，确保不低于目标。 */
+function solveBuyTier(bu,targetNet){
+if(!COST.ok||!bu)return null;
+var size=COST.size,k;
+function netAtPrice(priceC){
+var p=priceC/U,g=(bu/U-p)/(bu/U),buy=size*(1-g),c=feeForBuy(buy,g,size);
+return (size-buy-c)/size*100;
+}
+/* 从目标回购价附近（略高于目标价）开始，按一个最小变动价位 TICK 向下搜索；首个扣费净率达标价即最有利于使用者的最高回购价。
+   搜索步数按基准价比例动态放宽，避免高价股步数覆盖不足。 */
+var start=upTick(bu*(1-targetNet/100-0.02)),priceC=start,found=null,maxSteps=Math.max(20000,Math.ceil(bu*0.5/TICK)+2);
+for(k=0;k<maxSteps;k++){
+if(netAtPrice(priceC)>=targetNet-1e-9){found=priceC;break}
+priceC-=TICK;
+}
+if(found===null)return null;
+/* 从首个达标价向上回退到仍达标的最后一个合法价位；
+   回退上限为基准价 bu，避免越过卖出价；费用非线性时逐档重算，不凭毛差估算。 */
+while(found<bu-TICK+1&&netAtPrice(found+TICK)>=targetNet-1e-9){found+=TICK}
+var finalG=(bu-found)/bu*100;
+return {p:found,g:finalG,net:netAtPrice(found)};
+}
+/* 单腿费用：与 fees() 同口径，但允许按指定卖出/买入金额和毛差计算，避免档位反推时循环依赖。 */
+function feeForSell(sell,g,baseSize){
+/* 正T：买入腿金额=单边金额；卖出腿金额=单边金额×卖价/基准买价。
+   与 fees()/actFeeF() 同口径，逐腿计佣金、印花税、过户费、经手费、证管费、滑点。 */
+var size=baseSize||COST.size,cw=fnum('cComm',2.5),mc=fnum('cMin',5),st=fnum('cStamp',0.05),
+tr=fnum('cTrans',0.002),jf=fnum('cJsf',0.00341),zg=fnum('cZgf',0.002),sl=fnum('cSlip',0);
+var nb=ordN('cBuyN'),ns=ordN('cSellN'),buy=size;
+var cB=ceilC(Math.max(buy/nb*cw/10000,mc)),cS=ceilC(Math.max(sell/ns*cw/10000,mc));
+var comm=cB*nb+cS*ns;
+var stamp=ceilC(sell*st/100);
+var trans=ceilC(buy*tr/200)+ceilC(sell*tr/200);
+var jsf=ceilC(buy*jf/100)+ceilC(sell*jf/100);
+var zgf=ceilC(buy*zg/100)+ceilC(sell*zg/100);
+var slip=ceilC(buy*sl/200)+ceilC(sell*sl/200);
+return comm+stamp+trans+jsf+zgf+slip;
+}
+function feeForBuy(buy,g,baseSize){
+/* 反T：卖出腿金额=单边金额；回购腿金额=单边金额×回购价/基准卖价。
+   与 fees()/actFeeR() 同口径，逐腿计佣金、印花税、过户费、经手费、证管费、滑点。 */
+var size=baseSize||COST.size,cw=fnum('cComm',2.5),mc=fnum('cMin',5),st=fnum('cStamp',0.05),
+tr=fnum('cTrans',0.002),jf=fnum('cJsf',0.00341),zg=fnum('cZgf',0.002),sl=fnum('cSlip',0);
+var nb=ordN('cBuyN'),ns=ordN('cSellN'),sell=size;
+var cB=ceilC(Math.max(buy/nb*cw/10000,mc)),cS=ceilC(Math.max(sell/ns*cw/10000,mc));
+var comm=cB*nb+cS*ns;
+var stamp=ceilC(sell*st/100);
+var trans=ceilC(buy*tr/200)+ceilC(sell*tr/200);
+var jsf=ceilC(buy*jf/100)+ceilC(sell*jf/100);
+var zgf=ceilC(buy*zg/100)+ceilC(sell*zg/100);
+var slip=ceilC(buy*sl/200)+ceilC(sell*sl/200);
+return comm+stamp+trans+jsf+zgf+slip;
+}
+/* 卖出腿比买入腿高的价差率：取六个档位（正T/反T 各三档）中的最大值（保守：卖出腿金额按最大一档算，只多不少） */
+function avgG(){
+var a=tier3(PLF),b=tier3(PLR),m=0,i;
+for(i=0;i<3;i++){if(a[i]>m)m=a[i];if(b[i]>m)m=b[i];}
+return m>0?m:TARGET_NET[1];
+}
+/* 费种·费率·金额逐项核对：把每一项收费/收税的名称、费率、方向、收取方、金额全部列出，一项不漏 */
+function rateTbl(f){
+var e=G('cRateTbl');if(!e)return;
+if(f.size<=0){e.innerHTML='';return}
+var cw=fnum('cComm',2.5),mc=fnum('cMin',5),st=fnum('cStamp',0.05),
+tr=fnum('cTrans',0.002),jf=fnum('cJsf',0.00341),zg=fnum('cZgf',0.002),sl=fnum('cSlip',0);
+var nb=ordN('cBuyN'),ns=ordN('cSellN');
+var s='<b>费种·费率·金额逐项核对</b>（成本合计按保守最大毛差 '+f.g.toFixed(3)+'% 估算卖出腿金额；三档实际挂单与实际成交均按各自真实成交价逐腿计费，见档位净率与实际成交行）<br>';
+s+='① <b>券商佣金</b>：'+(cw/100).toFixed(4)+'%/边（万'+cw+'；监管上限千 3）＋每笔不足 '+mc.toFixed(2)+' 元按 '+mc.toFixed(2)+' 元｜买卖双向、逐笔收｜'+nb+' 笔买＋'+ns+' 笔卖 → <b>'+f.comm.toFixed(2)+'</b> 元<br>';
+s+='② <b>印花税</b>（税务机关）：'+st.toFixed(3)+'%（国家规定 1‰ 减半＝'+(st*10).toFixed(2)+'‰）｜<b>仅卖方单边</b>｜卖出腿 '+f.sell.toFixed(2)+' 元 → <b>'+f.stamp.toFixed(2)+'</b> 元<br>';
+s+='③ <b>过户费</b>（中国结算）：'+(tr/2).toFixed(4)+'%/边（双边合计 '+tr.toFixed(4)+'%；股票默认每边 0.01‰、双边 0.02‰，ETF 填 0）｜买卖双向｜两腿各计 → <b>'+f.trans.toFixed(2)+'</b> 元<br>';
+s+='④ <b>经手费</b>（交易所）：'+jf.toFixed(5)+'%/边（标准 0.00341%）｜买卖双向｜两腿各计 → <b>'+f.jsf.toFixed(2)+'</b> 元<br>';
+s+='⑤ <b>证管费</b>（证监会）：'+zg.toFixed(5)+'%/边（标准 0.002%）｜买卖双向｜两腿各计 → <b>'+f.zgf.toFixed(2)+'</b> 元<br>';
+s+='⑥ <b>滑点缓冲</b>（非收费，属价差损耗）：'+sl.toFixed(2)+'% 双边｜两腿各计 → '+f.slip.toFixed(2)+' 元<br>';
+s+='<b>合计 '+f.total.toFixed(2)+' 元／双边成本率 '+f.cost.toFixed(3)+'%</b>（各费种分别取整后直接相加，不再二次舍入）<br>';
+s+='<b>说明</b>：正T卖止盈、反T回购盈利三档均按目标扣费净率 0.3%/0.5%/0.8% 反推，已逐笔计入佣金（含最低 5 元）、印花税、过户费、经手费、证管费和滑点；档位价格按标的最小变动价位（股票 0.01 元／ETF 0.001 元）向上/向下取整，取整后重新核算，保证实际扣费净率不低于目标。回补上限价为毛价，费用只体现在「净」列；自动档位按单边成交金额均分三档、每笔单独计费折算（各卡一次最低佣金）；实际成交行按“单边成交金额×扣费净差价率”折算净收益，份额由单边金额÷基准价自动折算。<br>';
+s+='A 股不另收结算费、平台费或账户管理费；个人股票转让不征资本利得税，股息红利税属持有收益、不计入做T成本。ETF：免印花税、免过户费，经手费 0.004%/边（货币/债券 ETF 暂免，公募 REITs 0.0045%），证管费仍 0.002%。';
+e.innerHTML=s;
+}
+function p2(n){return n<10?('0'+n):(''+n)}
+function clock(){
+var d=new Date(),t=new Date(d.getTime()+(d.getTimezoneOffset()+480)*60000);
+txt('clock','<span class="clock-lb">北京时间</span> <span class="clock-time">'+p2(t.getMonth()+1)+'-'+p2(t.getDate())+' '+p2(t.getHours())+':'+p2(t.getMinutes())+':'+p2(t.getSeconds())+'</span>');
+}
+function bjNow(){var d=new Date();return new Date(d.getTime()+(d.getTimezoneOffset()+480)*60000);}
+function mktJudge(day,hm){
+  if(day===0||day===6){return{cls:'mkt-weekend',chip:'周末休市',title:'周末休市',msg:'今日为周末，A股休市。仅参考最近交易日收盘静态数据，不给当日加仓/减仓价位区间，下一交易日开盘后再用实时数据复核。',note:'周六、周日休市；如遇法定节假日或调休，以交易所公告为准。'};}
+  if(hm<570){return{cls:'mkt-pre',chip:'盘前',title:'盘前 · 未开盘',msg:'A股尚未开盘。现在只能参考昨收、隔夜国际动向与政策面做简要研判；开盘后须用当时实时数据复核，暂不给当日加仓/减仓价位区间。',note:'集合竞价 9:15–9:25，9:30 连续竞价开盘；法定节假日、临时休市以交易所公告为准。'};}
+  if(hm<585){return{cls:'mkt-open',chip:'开盘初期',title:'盘中 · 开盘初期（9:30–9:45）',msg:'刚开盘，可报昨收、今开、最新、均价、量能与消息面；结论标注“开盘初期，待确认”，不建议据此重仓或挂单价位。',note:'连续竞价 9:30–11:30、13:00–15:00；法定节假日、临时休市以交易所公告为准。'};}
+  if(hm<690){return{cls:'mkt-open',chip:'盘中',title:'盘中交易时段',msg:'当前为连续竞价时段，可结合本次实时行情给出加仓/减仓/观望结论与价位区间；所有价格以刚取到的最新快照为准。',note:'交易时段 9:30–11:30、13:00–15:00；法定节假日、临时休市以交易所公告为准。'};}
+  if(hm<780){return{cls:'mkt-lunch',chip:'午休',title:'午间休市（11:30–13:00）',msg:'上午已收盘、13:00 下午开盘。当前仅显示 11:30 静态数据与消息面，不给新的加仓/减仓价位区间。',note:'午休 11:30–13:00；法定节假日、临时休市以交易所公告为准。'};}
+  if(hm<900){return{cls:'mkt-open',chip:'盘中',title:'盘中交易时段',msg:'当前为连续竞价时段，可结合本次实时行情给出加仓/减仓/观望结论与价位区间；所有价格以刚取到的最新快照为准。',note:'交易时段 9:30–11:30、13:00–15:00；法定节假日、临时休市以交易所公告为准。'};}
+  return{cls:'mkt-after',chip:'盘后',title:'盘后 · 已收盘',msg:'今日已收盘，仅做收盘复盘与次日观察位参考，不给当日下单建议；行情为最近交易日收盘/最后成交静态数据。',note:'收盘 15:00；法定节假日、临时休市以交易所公告为准。'};
+}
+function mktStatus(){
+  var bar=document.getElementById('mktBar'),chip=document.getElementById('mktChip');
+  if(!bar&&!chip)return;
+  var t=bjNow(),day=t.getDay(),hm=t.getHours()*60+t.getMinutes();
+  var j=mktJudge(day,hm);
+  var wk=['周日','周一','周二','周三','周四','周五','周六'][day];
+  var ts=p2(t.getMonth()+1)+'-'+p2(t.getDate())+' '+p2(t.getHours())+':'+p2(t.getMinutes())+':'+p2(t.getSeconds())+' '+wk;
+  if(bar){
+    bar.className='mkt-bar '+j.cls;
+    var eT=document.getElementById('mktTime');if(eT)eT.textContent=ts;
+    var eS=document.getElementById('mktState');if(eS)eS.textContent=j.title;
+    var eM=document.getElementById('mktMsg');if(eM)eM.textContent=j.msg;
+    var eN=document.getElementById('mktNote');if(eN)eN.textContent=j.note;
+  }
+  if(chip){chip.className='mkt-chip '+j.cls;chip.textContent=j.chip;}
+}
+window.mktJudge=mktJudge;window.mktStatus=mktStatus;
+function tg(el){
+var acc=el.parentNode;
+var open=(' '+acc.className+' ').indexOf(' open ')>-1;
+if(open){
+if(acc.classList){acc.classList.remove('open')}
+else{acc.className=(' '+acc.className+' ').replace(' open ',' ').replace(/^\s+|\s+$/g,'')}
+}else{
+if(acc.classList){acc.classList.add('open')}
+else{acc.className=(acc.className?acc.className+' ':'')+'open'}
+}
+var h=el.querySelector?el.querySelector('.acc-h'):null;
+if(!h){var sp=el.getElementsByTagName('span');h=sp[sp.length-1]}
+if(h)h.innerHTML=open?'展开 ▼':'收起 ▲';
+}
+function calcF(){
+var u=numOf('lastClose'),i,cu;
+if(!u){
+for(i=1;i<=3;i++){price('tp'+i,0);price('sl'+i,0);setLossAmt('sn'+i,null)}
+PLF=null;BASE.f=null;costCore();render();return;
+}
+/* 自动区基准价 u 即用户填入的昨收/今开/分时均价；卖止盈/止损按基准价反推；真实成交后用手动区重算。 */
+cu=u;
+BASE.f=cu;
+PLF=planCost(cu);
+price('tp1',PLF.p[0]);price('tp2',PLF.p[1]);price('tp3',PLF.p[2]);
+price('sl1',PLF.p[3]);price('sl2',PLF.p[4]);price('sl3',PLF.p[5]);
+costCore();render();
+}
+function calcR(){
+var u=numOf('revSell'),i;
+if(!u){
+for(i=1;i<=3;i++){price('rb'+i,0);nx('rG'+i,null);setLossAmt('pu'+i,null)}
+PLR=null;BASE.r=null;costCore();render();return;
+}
+BASE.r=u;PLR=planBase(u);
+price('rb1',PLR.p[0]);price('rb2',PLR.p[1]);price('rb3',PLR.p[2]);
+for(i=0;i<3;i++)nx('rG'+(i+1),PLR.g[i]);
+costCore();render();
+}
+function calcAvgF(){
+var ids=['p1','p2','p3','p4','p5','p6'],s=0,c=0,i,u;
+for(i=0;i<6;i++){u=numOf(ids[i]);if(u>0){s+=u;c++}}
+AGF={s:s,c:c};
+priceAvg('avgF',s,c);
+if(!c){
+price('mTp1',0);price('mTp2',0);price('mTp3',0);
+price('mSl1',0);price('mSl2',0);price('mSl3',0);setLossAmt('msN1',null);setLossAmt('msN2',null);setLossAmt('msN3',null);
+MF=null;render();return;
+}
+MF=planCost(s/c);
+price('mTp1',MF.p[0]);price('mTp2',MF.p[1]);price('mTp3',MF.p[2]);
+price('mSl1',MF.p[3]);price('mSl2',MF.p[4]);price('mSl3',MF.p[5]);
+render();
+}
+function calcAvgR(){
+var ids=['rs1','rs2','rs3','rs4','rs5','rs6'],s=0,c=0,i,u;
+for(i=0;i<6;i++){u=numOf(ids[i]);if(u>0){s+=u;c++}}
+AGR={s:s,c:c};
+priceAvg('avgR',s,c);
+if(!c){price('mRb1',0);price('mRb2',0);price('mRb3',0);setLossAmt('muN1',null);setLossAmt('muN2',null);setLossAmt('muN3',null);MR=null;render();return}
+MR=planBase(s/c);
+price('mRb1',MR.p[0]);price('mRb2',MR.p[1]);price('mRb3',MR.p[2]);
+render();
+}
+function actFeeF(sp,cu){
+/* 正T实际卖出：买入腿金额=单边金额，卖出腿金额=单边金额×实际卖价/基准买价；逐腿计费 */
+var size=COST.size,cw=fnum('cComm',2.5),mc=fnum('cMin',5),st=fnum('cStamp',0.05),
+tr=fnum('cTrans',0.002),jf=fnum('cJsf',0.00341),zg=fnum('cZgf',0.002),sl=fnum('cSlip',0);
+var nb=ordN('cBuyN'),ns=ordN('cSellN'),buy=size,sell=size*sp/cu;
+var cB=ceilC(Math.max(buy/nb*cw/10000,mc)),cS=ceilC(Math.max(sell/ns*cw/10000,mc));
+var comm=cB*nb+cS*ns,stamp=ceilC(sell*st/100),trans=ceilC(buy*tr/200)+ceilC(sell*tr/200),
+jsf=ceilC(buy*jf/100)+ceilC(sell*jf/100),zgf=ceilC(buy*zg/100)+ceilC(sell*zg/100),
+slip=ceilC(buy*sl/200)+ceilC(sell*sl/200);
+return comm+stamp+trans+jsf+zgf+slip;
+}
+function actFeeR(bk,bu){
+/* 反T实际回购：卖出腿金额=单边金额，回购腿金额=单边金额×实际回购价/基准卖价；逐腿计费 */
+var size=COST.size,cw=fnum('cComm',2.5),mc=fnum('cMin',5),st=fnum('cStamp',0.05),
+tr=fnum('cTrans',0.002),jf=fnum('cJsf',0.00341),zg=fnum('cZgf',0.002),sl=fnum('cSlip',0);
+var nb=ordN('cBuyN'),ns=ordN('cSellN'),sell=size,buy=size*bk/bu;
+var cB=ceilC(Math.max(buy/nb*cw/10000,mc)),cS=ceilC(Math.max(sell/ns*cw/10000,mc));
+var comm=cB*nb+cS*ns,stamp=ceilC(sell*st/100),trans=ceilC(buy*tr/200)+ceilC(sell*tr/200),
+jsf=ceilC(buy*jf/100)+ceilC(sell*jf/100),zgf=ceilC(buy*zg/100)+ceilC(sell*zg/100),
+slip=ceilC(buy*sl/200)+ceilC(sell*sl/200);
+return comm+stamp+trans+jsf+zgf+slip;
+}
+function calcActF(){
+var cu=(AGF.c?AGF.s/AGF.c:0)||BASE.f||0,sp=numOf('actInF'),d,rate,net,fee,gain;
+if(cu&&sp){
+d=(sp-cu)/U;rate=(sp-cu)/cu*100;
+txt('dF',(d<0?'−':'')+Math.abs(d).toFixed(3));
+txt('rfF',(rate<0?'−':'+')+Math.abs(rate).toFixed(3)+'%');
+if(COST.ok){
+/* 单边成交金额=买入腿金额（用户填写）；份额=金额/基准买价。
+   毛收益=单边金额×毛差价率；费用按实际卖出腿金额=金额×实际卖价/基准买价逐腿计。 */
+fee=actFeeF(sp,cu);gain=COST.size*(sp-cu)/cu;net=(gain-fee)/COST.size*100;
+setNum('nfF',net);setAmt('afF',gain-fee);
+}else{setNum('nfF',null);setAmt('afF',null)}
+}else{
+txt('dF','0.000');txt('rfF','0.000%');setNum('nfF',null);setAmt('afF',null);
+}
+}
+function calcActR(){
+var bu=AGR.c?AGR.s/AGR.c:(BASE.r||0),bk=numOf('actIn'),d,rate,net,fee,gain;
+if(bu&&bk){
+d=(bu-bk)/U;rate=(bu-bk)/bu*100;
+txt('actDiff',(d<0?'−':'')+Math.abs(d).toFixed(3));
+txt('actRate',(rate<0?'−':'+')+Math.abs(rate).toFixed(3)+'%');
+if(COST.ok){
+/* 单边成交金额=卖出腿金额（用户填写）；份额=金额/基准卖价。
+   毛收益=单边金额×毛差价率；费用按实际回购腿金额=金额×实际回购价/基准卖价逐腿计。 */
+fee=actFeeR(bk,bu);gain=COST.size*(bu-bk)/bu;net=(gain-fee)/COST.size*100;
+setNum('actNet',net);setAmt('actAmt',gain-fee);
+}else{setNum('actNet',null);setAmt('actAmt',null)}
+}else{
+txt('actDiff','0.000');txt('actRate','0.000%');setNum('actNet',null);setAmt('actAmt',null);
+}
+}
+function fnum(id,def){
+var e=G(id);if(!e)return def;
+var s=(''+e.value).replace(/\s+/g,'');
+if(!s)return def;
+var v=parseFloat(s);
+return (isNaN(v)||v<0)?def:v;
+}
+function ordN(id){
+var e=G(id);if(!e)return 1;
+var v=parseInt((''+e.value).replace(/\s+/g,''),10);
+if(isNaN(v)||v<1)return 1;
+return v;
+}
+/* 费用引擎（保守口径）：买入腿＝单边金额，卖出腿＝单边金额×(1+最大档位价差率)；
+佣金按每笔委托单独计、不足最低按最低、逐笔向上取整到分；
+印花税只卖腿；过户费/经手费/证管费/滑点按两条腿各收一次、每腿各自向上取整到分；
+各费种取整后相加，保证合计 ≥ 真实费用 */
+function fees(){
+var size=fnum('cSize',0),cw=fnum('cComm',2.5),mc=fnum('cMin',5),
+st=fnum('cStamp',0.05),tr=fnum('cTrans',0.002),jf=fnum('cJsf',0.00341),zg=fnum('cZgf',0.002),sl=fnum('cSlip',0);
+var nb=ordN('cBuyN'),ns=ordN('cSellN'),g=avgG();
+var buy=size,sell=size*(1+g/100);
+var cB=ceilC(Math.max(buy/nb*cw/10000,mc)),cS=ceilC(Math.max(sell/ns*cw/10000,mc));
+var comm=cB*nb+cS*ns;
+var stamp=ceilC(sell*st/100);
+var trans=ceilC(buy*tr/200)+ceilC(sell*tr/200);
+var jsf=ceilC(buy*jf/100)+ceilC(sell*jf/100);
+var zgf=ceilC(buy*zg/100)+ceilC(sell*zg/100);
+var slip=ceilC(buy*sl/200)+ceilC(sell*sl/200);
+var total=comm+stamp+trans+jsf+zgf+slip;
+return {size:size,buy:buy,sell:sell,g:g,total:total,cost:size>0?total/size*100:0,comm:comm,stamp:stamp,trans:trans,jsf:jsf,zgf:zgf,slip:slip};
+}
+function nx(id,v){
+var e=G(id);if(!e)return;
+if(v===null||isNaN(v)){e.innerHTML='—';e.className='c-m';return}
+e.innerHTML=(v<0?'−':'+')+Math.abs(v).toFixed(3)+'%';
+e.className=v<0?'c-g':'c-r';
+}
+function setv(id,v){
+var e=G(id);if(!e)return;
+if(v===null||isNaN(v)){e.innerHTML='—';e.className='v c-m';return}
+e.innerHTML=(v<0?'−':'+')+Math.abs(v).toFixed(3)+'%';
+e.className=v<0?'v c-g':'v c-r';
+}
+/* 仅展示用：手续费率 = 该档毛利 − 该档扣费净率；数值直接来自档位求解结果，不参与任何价格/收益计算。
+   正T：g=卖出毛差，n=扣费净率；反T：g=回购毛差，n=扣费净率。差值即该档全部费用占单边金额的近似费率。 */
+function feeRateTier(id,p,k,ok){
+var e=G(id);if(!e)return;
+if(!ok||!p||p.g[k]===undefined||p.n[k]===undefined||isNaN(p.g[k])||isNaN(p.n[k])){e.innerHTML='—';e.className='c-m';return}
+var fee=p.g[k]-p.n[k];
+e.innerHTML=Math.max(0,fee).toFixed(3)+'%';
+e.className='c-m';
+}
+function setNum(id,v){
+var e=G(id);if(!e)return;
+if(v===null||isNaN(v)){e.innerHTML='—';e.className='num c-m';return}
+e.innerHTML=(v<0?'−':'+')+Math.abs(v).toFixed(3)+'%';
+e.className='num '+(v<0?'c-g':'c-r');
+}
+function setAmt(id,v){
+var e=G(id);if(!e)return;
+if(v===null||isNaN(v)){e.innerHTML='—';e.className='num c-m';return}
+e.innerHTML=(v<0?'−':'+')+Math.abs(moneySafe(v)).toFixed(2);
+e.className='num '+(v<0?'c-g':'c-r');
+}
+function setLossAmt(id,v){
+var e=G(id);if(!e)return;
+if(v===null||isNaN(v)){e.innerHTML='— 元';e.className='c-g';return}
+e.innerHTML='−'+Math.abs(moneySafe(v)).toFixed(2)+' 元';
+e.className='c-g';
+}
+/* 止损/回补风险档按 10000 元单边成交金额折算扣费后净损失；v 为扣费后净亏率（负数）。 */
+function lossAmt10k(ratePct){
+if(!COST.ok||ratePct===null||isNaN(ratePct))return null;
+return 10000*ratePct/100;
+}
+function render(){
+var ok=COST.ok,R=ok?COST.rate:null,i;
+function gr(p,k){return p?p.g[k]:null}
+for(i=0;i<3;i++){nx('fG'+(i+1),gr(PLF,i));feeRateTier('fFee'+(i+1),PLF,i,ok)}
+for(i=0;i<3;i++){
+nx('sG'+(i+1),(PLF&&ok)?-PLF.n[i+3]:null);
+setLossAmt('sn'+(i+1),(PLF&&ok)?lossAmt10k(PLF.n[i+3]):null);
+}
+for(i=0;i<3;i++){feeRateTier('rFee'+(i+1),PLR,i,ok)}
+for(i=0;i<3;i++){
+price('ru'+(i+1),PLR?PLR.q[i]:0);
+nx('uG'+(i+1),(PLR&&ok)?PLR.qn[i]:null);
+setLossAmt('pu'+(i+1),(PLR&&ok)?lossAmt10k(PLR.qn[i]):null);
+}
+for(i=0;i<3;i++){nx('mfG'+(i+1),gr(MF,i));feeRateTier('mfFee'+(i+1),MF,i,ok)}
+for(i=0;i<3;i++){
+nx('msG'+(i+1),(MF&&ok)?-MF.n[i+3]:null);
+setLossAmt('msN'+(i+1),(MF&&ok)?lossAmt10k(MF.n[i+3]):null);
+}
+for(i=0;i<3;i++){nx('mrG'+(i+1),gr(MR,i));feeRateTier('mrFee'+(i+1),MR,i,ok)}
+for(i=0;i<3;i++){
+price('mRu'+(i+1),MR?MR.q[i]:0);
+nx('muG'+(i+1),(MR&&ok)?MR.qn[i]:null);
+setLossAmt('muN'+(i+1),(MR&&ok)?lossAmt10k(MR.qn[i]):null);
+}
+var tf=PLF?PLF.n:null,tj=PLR?PLR.n:null;
+setv('nF1',(ok&&tf)?tf[0]:null);setv('nF2',(ok&&tf)?tf[1]:null);setv('nF3',(ok&&tf)?tf[2]:null);
+setv('nF4',(ok&&tf)?(tf[0]+tf[1]+tf[2])/3:null);
+setv('nR1',(ok&&tj)?tj[0]:null);setv('nR2',(ok&&tj)?tj[1]:null);setv('nR3',(ok&&tj)?tj[2]:null);
+setv('nR4',(ok&&tj)?(tj[0]+tj[1]+tj[2])/3:null);
+checkF();checkR();calcActF();calcActR();
+if(!ok){
+txt('beF','保本线：请先填单边成交金额与费率。');
+txt('beR','保本线：请先填单边成交金额与费率。');
+txt('amtF','');txt('amtR','');return;
+}
+var be='保本线：当前费用口径双边合计约 '+R.toFixed(3)+'%；自动三档已按 0.3%/0.5%/0.8% 目标扣费净率反推，实际成交仍按真实成交价逐腿计费（正T 以基准价或手动实际买入均价为基准、反T 以卖出价为基准）。';
+txt('beF',be+tickTip(BASE.f,PLF?PLF.p:null));txt('beR',be+tickTip(BASE.r,PLR?PLR.p:null));
+if(PLF){
+var pf=COST.size/3,cuF=BASE.f,f1=netYuanF(pf,PLF.p[0],cuF),f2=netYuanF(pf,PLF.p[1],cuF),f3=netYuanF(pf,PLF.p[2],cuF);
+var fSum=f1+f2+f3,fWhole=pf*(PLF.n[0]+PLF.n[1]+PLF.n[2])/100,txf;
+txf='若把这一笔拆成三笔卖、每笔约 '+pf.toFixed(2)+' 元（各自单独卡最低佣金）：一档'+pn(f1)+'、二档'+pn(f2)+'、三档'+pn(f3)+'；三档全部成交合计'+pn(fSum);
+if(fWhole-fSum>=0.005){txf+='（拆成三笔后每笔各卡一次最低佣金，比按整笔估算少 '+(fWhole-fSum).toFixed(2)+' 元）'}
+txf+='；止损/增仓风险档按 10000 元口径显示万元净损失，分别为 '+pn(-10000*PLF.n[3]/100)+'、'+pn(-10000*PLF.n[4]/100)+'、'+pn(-10000*PLF.n[5]/100)+'。';
+txf+=splitTipF(pf,cuF);
+txt('amtF',txf);
+}else{txt('amtF','')}
+if(PLR){
+var pr=COST.size/3,buR=BASE.r,r1=netYuanR(pr,PLR.p[0],buR),r2=netYuanR(pr,PLR.p[1],buR),r3=netYuanR(pr,PLR.p[2],buR);
+var rSum=r1+r2+r3,rWhole=pr*(PLR.n[0]+PLR.n[1]+PLR.n[2])/100;
+var hs=pr*((PLR.h[0]+R)+(PLR.h[1]+R)+(PLR.h[2]+R))/100;
+var gs=rSum,txr;
+txr='若把这一笔拆成三笔买回、每笔约 '+pr.toFixed(2)+' 元（各自单独卡最低佣金）：回购盈利一档'+pn(r1)+'、二档'+pn(r2)+'、三档'+pn(r3)+'；三档全部成交合计'+pn(rSum);
+if(rWhole-rSum>=0.005){txr+='（拆成三笔后每笔各卡一次最低佣金，比按整笔估算少 '+(rWhole-rSum).toFixed(2)+' 元）'}
+txr+='。回补上限按 10000 元口径显示万元净损失：一档'+pn(10000*PLR.qn[0]/100)+'、二档'+pn(10000*PLR.qn[1]/100)+'、三档'+pn(10000*PLR.qn[2]/100)+
+'；三档上限全部触发合计'+pn(10000*(PLR.qn[0]+PLR.qn[1]+PLR.qn[2])/100)+(gs>0?('，相当于三档回购盈利目标收益的 '+Math.round(hs/gs*100)+'%'):'')+'。';
+txr+=splitTipF(pr,buR);
+txt('amtR',txr);
+}else{txt('amtR','')}
+}
+/* 单笔净收益（元）：正T 以 cu 买入、priceC 卖出；反T 以 bu 卖出、priceC 买回。
+   费用按这一笔单独计（各卡一次最低佣金），用于三档拆分的逐笔折算，避免按整笔口径高估。 */
+function netYuanF(size,priceC,cu){
+if(!size||!PriceOk(priceC)||!cu)return 0;
+var sell=size*(priceC/cu),c=feeForSell(sell,0,size);
+return sell-size-c;
+}
+function netYuanR(size,priceC,bu){
+if(!size||!PriceOk(priceC)||!bu)return 0;
+var buy=size*(priceC/bu),c=feeForBuy(buy,0,size);
+return size-buy-c;
+}
+function PriceOk(v){return typeof v==='number'&&isFinite(v)&&v>0}
+/* 每档金额过小时提示：最低佣金占单边金额的比例，一旦达到一档目标净率，拆三笔就不划算 */
+function splitTipF(size,base){
+if(!size||!base)return '';
+var mc=fnum('cMin',5),one=mc/size*100;
+var s='';
+if(one>=TARGET_NET[0]-1e-9){s='注意：每档只有 '+size.toFixed(0)+' 元，单边最低佣金已占 '+one.toFixed(3)+'%，吃掉一档全部目标净利，建议加大单边成交金额，或整笔只挂一档、不要拆三笔。'}
+else if(one>=TARGET_NET[0]/2){s='提示：每档 '+size.toFixed(0)+' 元，单边最低佣金占 '+one.toFixed(3)+'%，已接近一半目标净利，拆三笔偏不划算，可考虑只挂一档或二档。'}
+return s;
+}
+function pn(v){return (v>=0?'净赚 ':'净亏 ')+Math.abs(moneySafe(v)).toFixed(2)+' 元'}
+/* 步长与并档说明：说明这一档价是几个价位、一档二档是否受最小变动价位限制只能并档 */
+function tickTip(base,p){
+if(!base||!p||p[0]===undefined)return '';
+var t=TICK/U,one=t/(base/U)*100,s=' 价格步长 '+t.toFixed(3)+' 元，1 个价位＝'+one.toFixed(3)+'%；';
+if(p[0]===p[1]&&p[1]===p[2]){s+='三档价位相同（受最小变动价位限制只能并档），按最低那一档挂即可。'}
+else if(p[0]===p[1]){s+='一档与二档价位相同（受最小变动价位限制只能并档），二档按一档价挂，实际净利见第四节。'}
+else if(p[1]===p[2]){s+='二档与三档价位相同（受最小变动价位限制只能并档），三档按二档价挂。'}
+else{s+='三档价位互不相同。'}
+if(one>TARGET_NET[0]+1e-9){s+='该价 1 个价位已达 '+one.toFixed(3)+'%，高于 0.3% 目标，各档实际净利都会高于目标值。'}
+return s;
+}
+function checkF(){
+var e=G('chkF');if(!e)return;
+var b=BASE.f?BASE.f/U:null,m=AGF.c?AGF.s/AGF.c/U:null;
+if(b===null){txt('chkF','自动区还没填基准价：填好后这里会显示两区成本基准是否一致。');return}
+if(m===null){txt('chkF','手动区还没填：手填实际买入价，两区成本基准一致后，档位数字应逐项相同。');return}
+if(Math.abs(b-m)<0.00005){
+txt('chkF','成本基准一致（'+b.toFixed(4)+' 元）：三档卖止盈、止损、实际百分比、扣费净率逐项相同 ✓');
+}else{
+txt('chkF','成本基准不同：自动 '+b.toFixed(4)+' 元／手动 '+m.toFixed(4)+' 元 —— 基准不同，档位价必然不同（不是算错）。');
+}
+}
+function checkR(){
+var e=G('chkR');if(!e)return;
+var b=BASE.r?BASE.r/U:null,m=AGR.c?AGR.s/AGR.c/U:null;
+if(b===null){txt('chkR','自动区还没填卖出价：填好后这里会显示两区基准是否一致。');return}
+if(m===null){txt('chkR','手动区还没填：手填同一卖出价（只填一笔），两区数字应逐项相同。');return}
+if(Math.abs(b-m)<0.00005){
+txt('chkR','基准一致（'+b.toFixed(4)+' 元）：三档回购盈利价、回补上限价、实际百分比、扣费净率逐项相同 ✓');
+}else{
+txt('chkR','基准不同：自动（单笔卖出价）'+b.toFixed(4)+' 元／手动（多笔均价）'+m.toFixed(4)+' 元 —— 基准不同，档位价必然不同；手动只填一笔同价即可对齐。');
+}
+}
+function costCore(){
+var f=fees(),size=f.size,i;
+var floor=TARGET_NET[0];
+COST={rate:f.cost,size:size,total:f.total,floor:floor,ok:size>0};
+txt('cFloor',floor.toFixed(2)+'%（目标最低扣费净率）');
+if(size<=0){
+txt('cCostAmt','0.00');txt('cCostRate','0.000');txt('cBreak','—');
+txt('cMinSp','—');G('cMinSp').className='v c-m';
+txt('cPer10k','—');txt('cVerdict','请填单边成交金额');txt('cSlipNow','');txt('cRateTbl','');
+return;
+}
+txt('cCostAmt',f.total.toFixed(2));
+txt('cCostRate',f.cost.toFixed(3));
+txt('cBreak','佣金 '+f.comm.toFixed(2)+'／印花税 '+f.stamp.toFixed(2)+'／过户费 '+f.trans.toFixed(2)+'／经手费 '+f.jsf.toFixed(2)+'／证管费 '+f.zgf.toFixed(2)+'／滑点 '+f.slip.toFixed(2)+' 元');
+rateTbl(f);
+txt('cSlipNow',' 当前取值 '+fnum('cSlip',0)+'%：折合 '+f.slip.toFixed(2)+' 元，占双边成本合计 '+(f.total>0?(f.slip/f.total*100).toFixed(1):'0.0')+'%，相当于净差价率再减 '+(size>0?(f.slip/size*100).toFixed(3):'0.000')+' 个百分点。');
+txt('cMinSp',TARGET_NET[0].toFixed(3)+'%（扣费后到手净率，非毛利）');G('cMinSp').className='v c-g';
+if(!PLF&&!PLR){
+txt('nF1','—');txt('nF2','—');txt('nF3','—');txt('nF4','—');
+txt('nR1','—');txt('nR2','—');txt('nR3','—');txt('nR4','—');
+txt('cPer10k','—');txt('cVerdict','请先填写正T购买价或反T卖出价，再核对档位扣费净率');
+return;
+}
+var gf=PLF?PLF.n:null,gj=PLR?PLR.n:null,f3,r3,live,worst=null,v,has=false;
+if(gf){f3=(gf[0]+gf[1]+gf[2])/3;for(i=0;i<3;i++){v=gf[i];if(worst===null||v<worst)worst=v;has=true}}
+if(gj){r3=(gj[0]+gj[1]+gj[2])/3;for(i=0;i<3;i++){v=gj[i];if(worst===null||v<worst)worst=v;has=true}}
+live=gf&&gj?Math.min(f3,r3):(gf?f3:r3);
+txt('cPer10k',moneySafe(10000*live/100).toFixed(2));
+txt('cVerdict',(worst>=TARGET_NET[0]-1e-9)
+?'达标：正T／反T 最差一档扣费净率 '+worst.toFixed(3)+'% ≥ 目标底线 '+TARGET_NET[0].toFixed(1)+'%（已含全部费用与取整）'
+:'不达标：正T／反T 最差一档扣费净率 '+worst.toFixed(3)+'% ＜ 目标底线 '+TARGET_NET[0].toFixed(1)+'%，请减少委托笔数、降低最低佣金影响或放大价差');
+}
+function calcCost(){
+costCore();
+calcF();calcR();calcAvgF();calcAvgR();
+costCore();render();
+}
+function bind(id,fn){
+var e=G(id);if(!e)return;
+if(e.addEventListener){e.addEventListener('input',fn,false);e.addEventListener('change',fn,false)}
+else{e.oninput=fn;e.onchange=fn}
+}
+function tgClick(){var s=window.getSelection?window.getSelection().toString():'';if(s&&s.length>0)return;tg(this)}
+function keyTg(e){var k=e.keyCode||e.which;if(k===13||k===32){if(e.preventDefault)e.preventDefault();tg(this);return false}}
+var i;
+bind('lastClose',calcF);bind('revSell',calcR);
+for(i=1;i<=6;i++){bind('p'+i,calcAvgF);bind('rs'+i,calcAvgR)}
+bind('actInF',calcActF);bind('actIn',calcActR);
+var cids=['cSize','cComm','cMin','cStamp','cTrans','cJsf','cZgf','cSlip','cBuyN','cSellN'];
+for(i=0;i<cids.length;i++)bind(cids[i],calcCost);
+for(i=0;i<=6;i++){
+var ah=G('ah'+i);
+if(ah&&ah.addEventListener){ah.addEventListener('click',tgClick,false);ah.addEventListener('keydown',keyTg,false)}
+else if(ah){ah.onclick=tgClick;ah.onkeydown=keyTg}
+}
+/* 正T止损子栏目：独立折叠，不影响外层计算器与任何计算 */
+function tgSub(el){
+var box=el.parentNode,open=(' '+box.className+' ').indexOf(' open ')>-1,h=el.querySelector('.sub-collapse-h');
+if(open){box.classList.remove('open');el.setAttribute('aria-expanded','false');if(h)h.innerHTML='展开 ▼'}
+else{box.classList.add('open');el.setAttribute('aria-expanded','true');if(h)h.innerHTML='收起 ▲'}
+}
+function subClick(){var sel=window.getSelection?window.getSelection().toString():'';if(sel&&sel.length>0)return;tgSub(this)}
+function subKey(e){var k=e.keyCode||e.which;if(k===13||k===32){if(e.preventDefault)e.preventDefault();tgSub(this);return false}}
+['fStopCollapse','rCapCollapse'].forEach(function(id){
+var box=G(id),hd=box?box.querySelector('.sub-collapse-hd'):null;
+if(hd&&hd.addEventListener){hd.addEventListener('click',subClick,false);hd.addEventListener('keydown',subKey,false)}
+else if(hd){hd.onclick=subClick;hd.onkeydown=subKey}
+});
+var aiCopyBtn=G('aiCopyBtn'),aiCmdText=G('aiCmdText');
+/* 自定义填写区：内容存本机，刷新、关掉重开都还在；只存这一块，规则正文永远取页面里的最新版 */
+var aiUserBox=G('aiUserBox');
+if(aiUserBox){
+var AIKEY='dott.aiUser.v1';
+function aiSetUserText(t){
+aiUserBox.innerHTML='';
+var ps=String(t).replace(/\r\n?/g,'\n').split('\n');
+for(var n=0;n<ps.length;n++){
+if(n>0){aiUserBox.appendChild(document.createElement('br'))}
+aiUserBox.appendChild(document.createTextNode(ps[n]));
+}
+}
+function aiNow2(){var d=new Date();function p(n){return (n<10?'0':'')+n}return p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function aiSaveUser(){
+/* 自己取文本：不用 innerText，避免区域折叠（不可见）时把换行吞掉 */
+try{
+localStorage.setItem(AIKEY,aiBoxText());
+localStorage.setItem(AIKEY+'.t',aiNow2());
+txt('aiStoreTip','已保存到本机 '+aiNow2()+'：关掉重开会带出这次填的内容，点“复制”拿到的就是它。');
+}catch(err){
+txt('aiStoreTip','这个浏览器不允许本页保存：改动关掉就没了，请用 Edge 或 Chrome 打开本文件（或复制后自己留一份）。');
+}
+}
+function aiBoxText(){
+var c=aiUserBox.cloneNode(true),bs=c.getElementsByTagName('br'),i;
+for(i=bs.length-1;i>=0;i--){if(bs[i].parentNode){bs[i].parentNode.replaceChild(document.createTextNode('\n'),bs[i])}}
+var ds=c.querySelectorAll('div,p');
+for(i=ds.length-1;i>=0;i--){var el=ds[i];if(el.parentNode){el.parentNode.replaceChild(document.createTextNode('\n'+(el.textContent||'')),el)}}
+return (c.textContent||'').replace(/\u00a0/g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n');
+}
+/* 读取：本机存过就以本机为准（存空也算，删了就是删了）；没存过才用文件里的初始内容 */
+var aiStorageOk=true;
+try{
+var aiSaved=localStorage.getItem(AIKEY);
+var aiSavedT=localStorage.getItem(AIKEY+'.t');
+localStorage.setItem(AIKEY+'.probe','1');localStorage.removeItem(AIKEY+'.probe');
+if(aiSaved!==null){
+aiSetUserText(aiSaved);
+txt('aiStoreTip','已带出上次保存的内容'+(aiSavedT?'（保存于 '+aiSavedT+'）':'')+'，点“复制”拿到的就是它。');
+}else{
+txt('aiStoreTip','首次使用：下面是文件里带的初始持仓，改完自动保存，点“复制”拿到的就是你填的内容。');
+}
+}catch(err){
+aiStorageOk=false;
+txt('aiStoreTip','这个浏览器不允许本页保存：改完关掉会回到文件里的初始持仓，请用 Edge 或 Chrome 打开本文件。');
+}
+/* 已存过就以上面的本机内容为准，不再回退到预置持仓 */
+aiUserBox.addEventListener('input',function(){aiSaveUser()},false);
+aiUserBox.addEventListener('blur',aiSaveUser,false);
+/* 关闭标签、切后台、关浏览器前再存一次，避免最后一句没落下 */
+window.addEventListener('beforeunload',aiSaveUser,false);
+window.addEventListener('pagehide',aiSaveUser,false);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){aiSaveUser()}},false);
+}
+if(aiCopyBtn&&aiCmdText){
+function getAiCopyText(){
+var clone=aiCmdText.cloneNode(true);
+/* 只去掉“给你看”的提示行与分隔符，其余一个字符都不许丢 */
+var hidden=clone.querySelectorAll('.ai-ref,.ai-sep');
+for(var i=0;i<hidden.length;i++){if(hidden[i].parentNode)hidden[i].parentNode.removeChild(hidden[i])}
+/* 先把手动回车产生的 <br> 换成换行 */
+var brs=clone.getElementsByTagName('br');
+for(var k=brs.length-1;k>=0;k--){var br=brs[k];if(br.parentNode){br.parentNode.replaceChild(document.createTextNode('\n'),br)}}
+/* 块级元素只拆外壳、保留其中全部文字；你在这个框里输入或粘贴的内容不会被吞掉 */
+var blocks=clone.querySelectorAll('div,p');
+for(var b=blocks.length-1;b>=0;b--){
+var el=blocks[b];
+if(!el.parentNode||el.tagName==='PRE')continue;
+var t=el.textContent||'';
+el.parentNode.replaceChild(document.createTextNode('\n'+t+'\n'),el);
+}
+var raw=clone.textContent||'';
+raw=raw.replace(/\u00a0/g,' ').replace(/\r\n?/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+return raw;
+}
+aiCopyBtn.addEventListener('click',function(e){
+e.stopPropagation();
+var text=getAiCopyText();
+function done(){aiCopyBtn.textContent='已复制';setTimeout(function(){aiCopyBtn.textContent='复制下方执行命令'},1400)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallbackCopy()})}else{fallbackCopy()}
+function fallbackCopy(){
+var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+try{document.execCommand('copy');done()}catch(err){aiCopyBtn.textContent='请手动选择复制'}
+document.body.removeChild(ta);
+}
+},false);
+aiCmdText.addEventListener('click',function(e){e.stopPropagation()},false);
+aiCmdText.addEventListener('keydown',function(e){e.stopPropagation()},false);
+aiCmdText.addEventListener('paste',function(e){
+e.preventDefault();
+var text=(e.clipboardData||window.clipboardData).getData('text/plain');
+var sel=window.getSelection();
+if(!sel||!sel.rangeCount){document.execCommand('insertText',false,text);return}
+var range=sel.getRangeAt(0);
+range.deleteContents();
+var parts=text.split(/\r\n?|\n/);
+for(var i=0;i<parts.length;i++){
+if(i>0){range.insertNode(document.createElement('br'))}
+range.insertNode(document.createTextNode(parts[i]));
+range.collapse(false);
+}
+sel.removeAllRanges();sel.addRange(range);
+},false);
+}
+/* 品种一键切换：改印花税、过户费、经手费三项法定费种，并同步最小变动价位（股票 0.01／ETF 0.001）；
+   佣金率、最低佣金、滑点、金额不动 */
+function setType(isEtf){
+TICK=isEtf?1:10;
+G('cStamp').value=isEtf?'0':'0.05';
+G('cTrans').value=isEtf?'0':'0.002';
+G('cJsf').value=isEtf?'0.004':'0.00341';
+G('tsStock').className='ts-b'+(isEtf?'':' on');
+G('tsEtf').className='ts-b'+(isEtf?' on':'');
+txt('tsHint',isEtf
+?'当前为 ETF 口径：免印花税、免过户费、经手费 0.004%，价格按 0.001 元一档取整。货币、债券 ETF 经手费为 0，请把经手费改为 0。'
+:'当前为股票口径：印花税 0.05%（仅卖出）、过户费双边 0.002%、经手费 0.00341%，价格按 0.01 元一档取整。');
+calcCost();
+}
+if(G('tsStock')&&G('tsEtf')){
+G('tsStock').addEventListener('click',function(){setType(false)},false);
+G('tsEtf').addEventListener('click',function(){setType(true)},false);
+}
+clock();setInterval(clock,1000);
+mktStatus();setInterval(mktStatus,1000);
+calcF();calcR();calcAvgF();calcAvgR();costCore();render();
+})();
+</script>
+<script>
+/* ===== 股票基金AI及时分析：折叠 / 复制 / 本机保存（独立脚本，不改原有做T逻辑） ===== */
+(function(){
+"use strict";
+function G2(id){return document.getElementById(id)}
+/* 折叠面板（与原栏目同款行为） */
+var ah7=G2('ah7');
+function tg7(el){
+  var acc=el.parentNode,open=(' '+acc.className+' ').indexOf(' open ')>-1;
+  if(acc.classList){acc.classList.toggle('open',!open)}
+  else{
+    if(open){acc.className=(' '+acc.className+' ').replace(' open ',' ').replace(/^\s+|\s+$/g,'')}
+    else{acc.className=(acc.className?acc.className+' ':'')+'open'}
+  }
+  var h=el.querySelector?el.querySelector('.acc-h'):null;
+  if(h)h.innerHTML=open?'展开 ▼':'收起 ▲';
+}
+function click7(e){var s=window.getSelection?window.getSelection().toString():'';if(s&&s.length>0)return;tg7(this)}
+function key7(e){var k=e.keyCode||e.which;if(k===13||k===32){if(e.preventDefault)e.preventDefault();tg7(this);return false}}
+if(ah7){ah7.addEventListener('click',click7,false);ah7.addEventListener('keydown',key7,false)}
+
+/* 自定义填写区本机保存（独立 localStorage 键） */
+var anUserBox=G2('anUserBox');
+if(anUserBox){
+  var ANKEY='anAiUser.v1';
+  function anSetUserText(t){
+    anUserBox.innerHTML='';
+    var ps=String(t).replace(/\r\n?/g,'\n').split('\n');
+    for(var n=0;n<ps.length;n++){
+      if(n>0){anUserBox.appendChild(document.createElement('br'))}
+      anUserBox.appendChild(document.createTextNode(ps[n]));
+    }
+    if(anUserBox.textContent===''){anUserBox.innerHTML='';}
+  }
+  function anNow(){var d=new Date();function p(n){return (n<10?'0':'')+n}return p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+  function anBoxText(){
+    var c=anUserBox.cloneNode(true),bs=c.getElementsByTagName('br'),i;
+    for(i=bs.length-1;i>=0;i--){if(bs[i].parentNode){bs[i].parentNode.replaceChild(document.createTextNode('\n'),bs[i])}}
+    var ds=c.querySelectorAll('div,p');
+    for(i=ds.length-1;i>=0;i--){var el=ds[i];if(el.parentNode){el.parentNode.replaceChild(document.createTextNode('\n'+(el.textContent||'')),el)}}
+    return (c.textContent||'').replace(/ /g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n');
+  }
+  function anSave(){
+    try{
+      localStorage.setItem(ANKEY,anBoxText());
+      localStorage.setItem(ANKEY+'.t',anNow());
+      var tip=G2('anStoreTip');if(tip)tip.textContent='已保存到本机 '+anNow()+'：关掉重开会带出这次填的内容，点“复制”拿到的就是它。';
+    }catch(err){
+      var tip2=G2('anStoreTip');if(tip2)tip2.textContent='这个浏览器不允许本页保存：改动关掉就没了，请用 Edge 或 Chrome 打开本文件（或复制后自己留一份）。';
+    }
+  }
+  try{
+    var anSaved=localStorage.getItem(ANKEY),anSavedT=localStorage.getItem(ANKEY+'.t');
+    localStorage.setItem(ANKEY+'.probe','1');localStorage.removeItem(ANKEY+'.probe');
+    var tip0=G2('anStoreTip');
+    if(anSaved!==null){
+      anSetUserText(anSaved);
+      if(tip0)tip0.textContent='已带出上次保存的内容'+(anSavedT?'（保存于 '+anSavedT+'）':'')+'，点“复制”拿到的就是它。';
+    }else{
+      if(tip0)tip0.textContent='首次使用：在下面框里每行填一只（名称代码、持仓、成本价），改完自动保存到本机，下次打开还在，点“复制”拿到的就是你填的内容。';
+    }
+  }catch(err){
+    var tip3=G2('anStoreTip');if(tip3)tip3.textContent='这个浏览器不允许本页保存：改动关掉就没了，请用 Edge 或 Chrome 直接打开本文件（或复制后自己留一份）。';
+  }
+  anUserBox.addEventListener('input',anSave,false);
+  anUserBox.addEventListener('blur',function(){anSave();if(anBoxText().trim()===''){anUserBox.innerHTML=''}},false);
+  window.addEventListener('beforeunload',anSave,false);
+  window.addEventListener('pagehide',anSave,false);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){anSave()}},false);
+}
+
+/* 复制分析命令（与原栏目同一套提取规则） */
+var anCopyBtn=G2('anCopyBtn'),anCmdText=G2('anCmdText');
+if(anCopyBtn&&anCmdText){
+  function getAnCopyText(){
+    var clone=anCmdText.cloneNode(true);
+    var hidden=clone.querySelectorAll('.ai-ref,.ai-sep');
+    for(var i=0;i<hidden.length;i++){if(hidden[i].parentNode)hidden[i].parentNode.removeChild(hidden[i])}
+    var brs=clone.getElementsByTagName('br');
+    for(var k=brs.length-1;k>=0;k--){var br=brs[k];if(br.parentNode){br.parentNode.replaceChild(document.createTextNode('\n'),br)}}
+    var blocks=clone.querySelectorAll('div,p');
+    for(var b=blocks.length-1;b>=0;b--){
+      var el=blocks[b];
+      if(!el.parentNode||el.tagName==='PRE')continue;
+      var t=el.textContent||'';
+      el.parentNode.replaceChild(document.createTextNode('\n'+t+'\n'),el);
+    }
+    var raw=clone.textContent||'';
+    raw=raw.replace(/ /g,' ').replace(/\r\n?/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+    return raw;
+  }
+  function fallbackAn(){
+    var ta=document.createElement('textarea');ta.value=getAnCopyText();ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');anCopyBtn.textContent='已复制';setTimeout(function(){anCopyBtn.textContent='复制下方分析命令'},1400)}catch(err){anCopyBtn.textContent='请手动选择复制'}
+    document.body.removeChild(ta);
+  }
+  anCopyBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    try{anSave()}catch(err){}
+    var text=getAnCopyText();
+    function done(){anCopyBtn.textContent='已复制';setTimeout(function(){anCopyBtn.textContent='复制下方分析命令'},1400)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(fallbackAn)}else{fallbackAn()}
+  },false);
+  anCmdText.addEventListener('click',function(e){e.stopPropagation()},false);
+  anCmdText.addEventListener('keydown',function(e){e.stopPropagation()},false);
+  anCmdText.addEventListener('paste',function(e){
+    e.preventDefault();
+    var text=(e.clipboardData||window.clipboardData).getData('text/plain');
+    var sel=window.getSelection();
+    if(!sel||!sel.rangeCount){document.execCommand('insertText',false,text);return}
+    var range=sel.getRangeAt(0);
+    range.deleteContents();
+    var parts=text.split(/\r\n?|\n/);
+    for(var i=0;i<parts.length;i++){
+      if(i>0){range.insertNode(document.createElement('br'))}
+      range.insertNode(document.createTextNode(parts[i]));
+      range.collapse(false);
+    }
+    sel.removeAllRanges();sel.addRange(range);
+  },false);
+}
+})();
+</script>
+<script>
+(function(){
+  function jt5Init(){
+    /* #ah5 是折叠标题栏，Tab/面板在其兄弟节点 .acc-b 内，故查询根取整个 section */
+    var hd=document.getElementById('ah5');
+    var root=(hd&&hd.closest)?hd.closest('section'):null;
+    if(!root)root=document;
+    var tabs=root.querySelectorAll('.jt5-tab');
+    var panels=root.querySelectorAll('.jt5-panel');
+    if(!tabs.length||!panels.length)return;
+    function activate(name){
+      for(var i=0;i<tabs.length;i++){
+        var on=tabs[i].getAttribute('data-jt5')===name;
+        tabs[i].classList.toggle('active',on);
+        tabs[i].setAttribute('aria-selected',on?'true':'false');
+      }
+      for(var j=0;j<panels.length;j++){
+        panels[j].classList.toggle('active',panels[j].getAttribute('data-jt5p')===name);
+      }
+    }
+    for(var k=0;k<tabs.length;k++){(function(t){
+      t.addEventListener('click',function(){activate(t.getAttribute('data-jt5'));});
+      t.addEventListener('keydown',function(e){
+        var idx=Array.prototype.indexOf.call(tabs,t);
+        if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+          e.preventDefault();
+          var n=idx+(e.key==='ArrowRight'?1:-1);
+          if(n<0)n=tabs.length-1; if(n>=tabs.length)n=0;
+          tabs[n].focus(); activate(tabs[n].getAttribute('data-jt5'));
+        }
+      });
+    })(tabs[k]);}
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',jt5Init);}else{jt5Init();}
+})();
+</script>
+</body>
+</html>
