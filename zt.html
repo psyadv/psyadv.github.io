@@ -1043,6 +1043,35 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 .jt5-panel.active{display:block}
 @media(max-width:640px){.jt5-tab{font-size:12.5px;padding:6px 10px}
 }
+
+/* ===== 按钮统一配色：只改颜色，不动尺寸/圆角/间距/功能 =====
+   主操作=亮红（白字）｜次操作=浅土黄描边（深棕字）｜禁用绿色 */
+.ai-copy-row .ai-copy.primary{background:#ff3726;border:1px solid #e02a12;color:#fff}
+.ai-copy-row .ai-copy.primary:hover{background:#ee2c18;border-color:#cc220f;color:#fff}
+.ai-copy-row .ai-copy.primary:active{background:#d92512;border-color:#b81e0c;color:#fff}
+.ai-copy-row .ai-copy.secondary{background:#fffaf2;border:1px solid #e9c88e;color:#8a5a12}
+.ai-copy-row .ai-copy.secondary:hover{background:#fdf1da;border-color:#d5a656;color:#b3341c}
+.ai-copy-row .ai-copy.secondary:active{background:#f9e8c8;border-color:#c99a48;color:#a02c15}
+.type-sw .ts-b{background:#fffaf2;border-color:#e9c88e;color:#8a5a12}
+.type-sw .ts-b:hover{background:#fdf1da;border-color:#d5a656;color:#b3341c}
+.type-sw .ts-b.on{background:#ff3726;border-color:#e02a12;color:#fff}
+.type-sw .ts-b.on:hover{background:#ee2c18;border-color:#cc220f;color:#fff}
+.pos-tab{background:#fffaf2;border-color:#e9c88e;color:#8a5a12}
+.pos-tab:hover{background:#fdf1da;border-color:#d5a656;color:#b3341c}
+.pos-tab.active{background:#ff3726;border-color:#e02a12;color:#fff}
+.pos-tab.active:hover{background:#ee2c18;border-color:#cc220f;color:#fff}
+.kp-tab{background:#fffaf2;border-color:#e9c88e;color:#8a5a12}
+.kp-tab:hover{background:#fdf1da;border-color:#d5a656;color:#b3341c}
+.kp-tab.on{background:#ff3726;border-color:#e02a12;color:#fff}
+.kp-tab.on:hover{background:#ee2c18;border-color:#cc220f;color:#fff}
+.jt5-tab{background:#fffaf2;border-color:#e9c88e;color:#8a5a12}
+.jt5-tab:hover{background:#fdf1da;border-color:#d5a656;color:#b3341c}
+.jt5-tab.active{background:#ff3726;border-color:#e02a12;color:#fff}
+.jt5-tab.active:hover{background:#ee2c18;border-color:#cc220f;color:#fff}
+.kp-back{background:#fffaf2;border-color:#e9c88e;color:#9b1c1c}
+.kp-back:hover{background:#fdf1da;border-color:#d5a656;color:#b3341c}
+.totop{background:#fffaf2;border-color:#e9c88e;color:#9b1c1c}
+.totop:hover{background:#fff;border-color:#e79b8c;color:#c22b18}
 </style>
 <div class="jt5-tabs" role="tablist" aria-label="做T判断与执行方案分类">
 <button type="button" class="jt5-tab active" data-jt5="t1" role="tab" aria-selected="true">① 先判断·正/反T</button>
