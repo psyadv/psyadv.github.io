@@ -7,6 +7,16 @@
 <meta content="telephone=no" name="format-detection"/>
 <meta content="#edf0f5" name="theme-color"/>
 <meta content="noindex,nofollow,noarchive,nosnippet,noimageindex,notranslate" name="robots"/>
+<link rel="preconnect" href="https://qt.gtimg.cn" crossorigin>
+<link rel="preconnect" href="https://web.ifzq.gtimg.cn" crossorigin>
+<link rel="preconnect" href="https://web.sqt.gtimg.cn" crossorigin>
+<link rel="dns-prefetch" href="//web.sqt.gtimg.cn">
+<link rel="preconnect" href="https://sqt.gtimg.cn" crossorigin>
+<link rel="dns-prefetch" href="//sqt.gtimg.cn">
+<link rel="preconnect" href="https://ifzq.gtimg.cn" crossorigin>
+<link rel="dns-prefetch" href="//ifzq.gtimg.cn">
+<link rel="preconnect" href="https://proxy.finance.qq.com" crossorigin>
+<link rel="dns-prefetch" href="//proxy.finance.qq.com">
 <title></title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(0,0,0,0)}
 html{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
@@ -184,6 +194,11 @@ h1{font-size:15px}
 .mkt-bar .mkt-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:13.5px;font-weight:700}
 .mkt-bar .mkt-time{font-family:Consolas,Menlo,monospace;font-size:12px;font-weight:600;opacity:.85}
 .mkt-bar .mkt-msg{margin-top:3px;color:currentColor}
+.mkt-bar .mkt-title .mkt-msg{display:inline;margin:0 0 0 -8px;font-weight:600}
+.mkt-bar.st-gold .mkt-title{color:#b8934a}
+.mkt-bar.st-red .mkt-title{color:#d32f2f}
+.mkt-bar.st-wine .mkt-title{color:#8c2f39}
+.mkt-bar.mkt-call{border-color:#f0c98a;border-left-color:#d9931e;background:#fffaf0;color:#8a5a12}
 .mkt-open{color:#b91c1c;background:#fef2f2;border-color:#fecaca}
 .mkt-pre{color:#92400e;background:#fdf6e3;border-color:#eed9a6}
 .mkt-lunch{color:#c2410c;background:#fdf0e8;border-color:#f3cdb4}
@@ -274,7 +289,7 @@ h1{font-size:15px}
 .type-sw{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;margin:2px 0 7px}
 .type-sw .ts-lb{font-size:12.5px;font-weight:700;color:#12161c;margin-right:7px}
 .type-sw .ts-b{-webkit-appearance:none;appearance:none;font:inherit;font-size:12.5px;font-weight:600;line-height:1;padding:7px 12px;margin:0 6px 0 0;border:1px solid #d9b45a;background:#fdf2d8;color:#7b3f00;border-radius:6px;cursor:pointer}
-.type-sw .ts-b.on{background:#c42012;border-color:#9e1c16;color:#fff}
+.type-sw .ts-b.on{background:#ff3726;border-color:#ff3300;color:#fff}
 .type-sw .ts-hint{-webkit-flex:1 1 100%;flex:1 1 100%;width:100%;font-size:11.5px;color:#5b636e;line-height:1.45;margin-top:5px}
 /* 首页隐藏卡片右侧“展开▼／收起▲”文字与边框标识，下拉功能不受影响 */
 .acc-h,.sub-collapse-h{display:none!important}
@@ -282,7 +297,7 @@ h1{font-size:15px}
 .pos-tabs{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:6px;margin:0 0 9px}
 .pos-tab{appearance:none;-webkit-appearance:none;border:1px solid #d9b45a;background:#fdf2d8;color:#7b3f00;font-size:12.5px;line-height:1.2;padding:7px 12px;border-radius:6px;cursor:pointer;font-family:inherit;white-space:nowrap}
 .pos-tab:hover{background:#fff6e3;border-color:#c9a227;color:#b5231f}
-.pos-tab.active{background:#c42012;border-color:#9e1c16;color:#fff;font-weight:600}
+.pos-tab.active{background:#ff3726;border-color:#ff3300;color:#fff;font-weight:600}
 .pos-panel{display:none}
 .pos-panel.active{display:block}
 .pos-group{margin-bottom:10px}
@@ -318,7 +333,7 @@ h1{font-size:15px}
 .kp-toc2 .kp-toc-g a{font-size:11.5px;padding:3px 7px}
 .kp-tab{appearance:none;-webkit-appearance:none;display:inline-block;padding:4px 9px;border:1px solid #d9b45a;border-radius:11px;background:#fdf2d8;color:#7b3f00;font-size:12px;line-height:1.4;cursor:pointer;font-family:inherit;white-space:nowrap}
 .kp-tab:hover{background:#fff6e3;border-color:#c9a227;color:#b5231f}
-.kp-tab.on{background:#c42012;border-color:#e02a00;color:#fff;font-weight:600}
+.kp-tab.on{background:#ff3726;border-color:#ff3300;color:#fff;font-weight:600}
 .kp-tab b{font-weight:700;margin-right:2px}
 .kp-tab:focus-visible{outline:2px solid #b5231f;outline-offset:1px}
 @media print{.kp-sec{display:block!important}}
@@ -393,19 +408,18 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 <div class="mkt-bar" id="mktBar" role="status" aria-live="polite">
 <span class="mkt-dot"></span>
 <div class="mkt-main">
-<div class="mkt-title"><span id="mktState">交易状态检测中…</span><span class="mkt-time" id="mktTime"></span></div>
-<div class="mkt-msg" id="mktMsg"></div>
+<div class="mkt-title"><span id="mktState">交易状态检测中…</span><span class="mkt-time" id="mktTime"></span><span class="mkt-msg" id="mktMsg"></span></div>
 </div>
 </div>
 <div class="ai-guide">
 <b>使用说明：</b><br/>
 1. 交易时间：开盘竞价 <span class="tm">9:15–9:25</span>（9:15–9:20可申报可撤单，9:20–9:25不可撤单）；连续竞价 <span class="tm">9:30–11:30</span>、<span class="tm">13:00–14:57</span>；收盘竞价 <span class="tm">14:57–15:00</span>；午休 <span class="tm">11:30–13:00</span>；盘后固定价交易 <span class="tm">15:05–15:30</span>（A股及沪深ETF按当日收盘价）；每周六、周日及法定节假日休市。<br/>
-2. 持仓、成本、名称可填可不填；可写“名称+6位代码+持仓数+成本”；左侧复制规则给能自取行情的 AI，速度快；右侧复制规则+本机行情，数据更稳。<br/>
+2. 持仓、成本、名称可填可不填；可写“名称+6位代码+持仓数+成本”；左侧＝规则+每只快照（最快，够判断方向与价位）；右侧＝规则+快照+分时+日K（更全，量能与均线更准）。两者都会逐只带上快照时间，复制后状态栏会列出每只时间，核对即可。<br/>
 </div>
 <div class="sub" style="margin-bottom:7px">
 <div class="ai-copy-row" role="group" aria-label="AI复制方式">
-<button class="ai-copy secondary" id="anCopyBtn" type="button">快速自取<br><span style="font-weight:400;font-size:11.5px">只复制规则，AI 自行取数</span></button>
-<button class="ai-copy primary" id="anFetchBtn" type="button">稳妥补数<br><span style="font-weight:400;font-size:11.5px">规则+本机快照/分时/日K</span></button>
+<button class="ai-copy secondary" id="anCopyBtn" type="button">快速自取<br><span style="font-weight:400;font-size:11.5px">规则+四只快照（最轻）</span></button>
+<button class="ai-copy primary" id="anFetchBtn" type="button">稳妥补数<br><span style="font-weight:400;font-size:11.5px">规则+快照+分时+日K</span></button>
 </div>
 <div class="m" style="margin-top:6px"><span class="k">状态：</span><span class="out" id="anFetchStatus">未抓取</span></div>
 <textarea id="anRawBox" spellcheck="false" style="display:none"></textarea>
@@ -416,20 +430,22 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 <span class="ai-sep"></span>
 <b>按持仓与本次原始行情，给零基础可懂、可复核的买/卖、加仓/减仓/观望参照；不做T、不挂三档止盈。</b>
 只用本次行情；不用记忆、旧价、转载价。成本、持仓、名称可缺。报价：股票0.01，ETF/LOF 0.001。每行只识别一个6位证券代码；持仓数量、成本金额、日期及其它数字不当代码，不自行生成代码。名称沿用填写项或快照名称，可精简但须可辨识；输出“名称（6位代码）”。
-取数：消息内若有【本机原始行情】，先按6位代码解析其中 SNAP/MINUTE/KLINE；本机段缺某只时，该只再回退公开行情；全程无本机段则直接读公开行情。公开行情缺现价/昨收/今开/最高/最低/量时，只列持仓与已知成本，结论观望；不生成支撑压力位。
-字段：3现价、4昨收、5今开、30时间、33高、34低、36量(手)、37额(万元)、38换手率、48涨停、49跌停、51均价；均价＝额÷量，缺均价时按额÷量计算。日K按实际返回条数计算MA5/20/60、30日高低与分位；条数不足时写明具体缺哪条均线/分位，不写空泛“不足”。
-输出：只写可执行判断、具体价位和缺失字段；不写取数来源、内部判定词或空泛形容词；缺字段在对应位置留“—”。
-判断依据只服务买/卖/加仓/减仓/观望：①趋势：MA5/20/60排列、现价与MA20/60位置、近期高低点；②位置：30日分位、距高低点百分比；③量能：成交额、量额配合、相对均量；④决策因素：只写会改变动作的指数强弱、行业/政策、公告、减持解禁、汇率/跨境时差、IOPV折溢价、流动性；不罗列成分股、龙头名单、指数当日涨跌或成本盈亏。消息每只最多1条；无核实写“无”，不贴股吧、自媒体。
+取数：消息内若有【本机原始行情】，先按6位代码解析其中 SNAP/MINUTE/KLINE，价、量、时间一律用本段，不得改用搜索/记忆/旧价；本机段缺某只时，该只再回退公开行情；全程无本机段则逐只读公开行情，有几只取几只，取不到先换源再判缺，某只缺只影响该只。公开行情缺现价/昨收/今开/最高/最低/量时，只列持仓与已知成本，结论观望；不生成支撑压力位。
+字段：3现价、4昨收、5今开、30时间、33高、34低、36量(手)、37额(万元)、38换手率、48涨停、49跌停、51均价；均价＝额÷量，缺均价时按额÷量计算。日K按实际条数算MA5/20/60、30/60/250日高低与分位；支撑压力只能取自近20日高低点、近20日成交量加权均价（密集区）、MA20/MA60、未回补缺口上下沿，至少2个并标明来源；条数不足写明缺哪条均线/分位，不写空泛“不足”。
+时间：数据时间＝该只 SNAP 的“时间”（时:分），逐只取、可各不相同；不得写当前钟点、不得沿用别只时间；有快照不得留“—”，只有无快照才写“缺快照时间”。某只只到快照、缺分时/日K时，按已有字段判断并写明缺哪段，不整只判缺。
+输出：结论先行，再给价；每只≤7行、单行≤45字；判断只写“做什么＋什么价＋什么情况失效”，不写推导过程；每句必须带数字或明确动作，否则删；位置/量能缺值就省略该字段；不写“综合来看/多空交织/值得关注/密切关注/注意风险/酌情/相对占优”这类空话；术语说人话（MA20＝20日均价线，分位＝在近N日区间里的高低位置，量比同上）。数据时间不得留“—”。
+判断依据只服务买/卖/加仓/减仓/观望：①趋势：MA5/20/60排列、MA20方向、现价与MA20/60位置、近期高低点结构；②位置：30/60/250日分位、距高/低点百分比，样本不足写明月数；③量能：量比＝当日累计量÷已交易分钟÷(5日每分钟均量)，额≥3000万且换手≥0.3%才算流动性合格，量比&lt;1.3不得称放量；④强弱：用KLINE算近5日、20日相对沪深300（跨境对恒生科技/纳指）的超额，负超额且MA20向下不给买入；⑤波动：当日振幅÷近20日平均振幅&gt;1.5倍写“波动异常”并降一档；⑥决策因素：只写会改变动作的指数强弱、行业/政策、公告、减持解禁、汇率/跨境时差、IOPV折溢价、规模与跟踪误差；不罗列成分股、龙头名单、指数当日涨跌或成本盈亏。消息每只最多1条；无核实写“无”，不贴股吧、自媒体。
 时段：交易时段必须取最新快照；非交易时段取最近收盘/最近一次有效快照，不得沿用更早旧数据。盘中时间差≤2分钟才算同步；盘前、午休、收盘后快照统一标“静态（最近收盘/快照 __:__）”；快照完整可静态复盘，行情缺失只写“持仓记录”。
-结论：买入/卖出/加仓/减仓/观望。买入或加仓须趋势、位置、量能、流动性共同支持，消息只作辅助；卖出或减仓用于破位、放量下跌、溢价过高、利空未消化或趋势转弱；观望写等待信号、区间、跌破转减仓价。价位符合涨跌停与报价单位；>3%偏离写原因，>5%先核对串号。
+结论：买入/卖出/加仓/减仓/观望。买入须趋势（价在MA20上方且MA20向上）＋位置（分位&lt;70%）＋量能（量比≥1且额达标）三项中至少两项成立，加仓另需回踩不破MA20且量能未恶化；卖出/减仓用于有效跌破MA20、放量下跌、溢价过高、利空未消化或趋势转弱；观望写等待信号、区间与“跌破__转减仓”。每只必须给失效价（跌破__转观望/减仓、站上__转加仓/减仓）。价位符合涨跌停与报价单位；>3%偏离写原因，>5%先核对串号。
 红线：不索账号、验证码、身份证、银行卡；不代下单、不给开户链接；不写必涨/保本/翻倍；末尾固定“仅供参考，不构成投资建议，市场有风险，决策与盈亏由我自行承担”。
-每只一组；不加表头、不堆计算、不复述规则、不写总结；不输出取数来源、未纳入标的排查或整体备注；行情不足时只给“观望 + 缺什么字段”。
+每只一组；不加表头、不堆计算、不复述规则、不写总结；不输出取数来源、未纳入标的排查或整体备注；行情不足时只给“观望 + 缺什么字段”。持仓≥2只时，末尾允许且仅允许一行组合数据（不算总结）：合计市值__元｜最大单只占__%｜相关性/集中度提示__。
 ① 名称（6位代码）｜日期：____｜数据时间：__:__（盘中最新/静态最近收盘）｜结论：买入/卖出/加仓/减仓/观望
 行情：昨收__｜今开__｜最新__｜涨跌__%｜均价__｜高__｜低__｜额__
-位置：30日__%分位｜MA5/20/60：__｜距高__%、低__%｜趋势__｜量能__｜决策因素__
-支撑__、__｜压力__、__
-判断：直接写买入/卖出/加仓/减仓/观望，依据是什么价位、信号或风险；成本与盈亏只在影响动作时写，不作为独立行情分析｜风险：__
-核对：无冲突写“与快照 __:__ 一致”，时间取自本行快照字段；SNAP与MINUTE/KLINE时间戳不一致时，核对行写明“快照__:__与分时/日K时间不一致，不挑用”，不写“一致”。时间只写快照时间，不写当前时间。</div>
+位置：30/60/250日__%/__%/__%分位｜MA5/20/60：__｜距高__%、低__%｜趋势__｜量能（量比__）__｜决策因素__
+价位：支撑__、__｜压力__、__｜执行__（买/卖/加/减的价与数量，ETF价3位、股票价2位）
+判断：__（做什么＋在什么价＋关键1–2条依据，合计≤30字）｜风险：__（只写会改变动作的，无则写“无”）
+失效：跌破__转观望/减仓｜站上__转加仓/减仓
+核对：与快照__:__一致（分时/日K时间不一致则写明，≤20字）；缺失不写此行；时间只写快照时间。</div>
 </div>
 </section>
 <section class="acc kp">
@@ -1022,7 +1038,7 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 <style>.jt5-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:8px;background:#f6f9fe;border:1px solid #dce6f5;border-radius:8px}
 .jt5-tab{appearance:none;-webkit-appearance:none;border:1px solid #d9b45a;background:#fdf2d8;color:#7b3f00;font-size:13px;line-height:1.2;padding:7px 12px;border-radius:6px;cursor:pointer;white-space:nowrap;font-family:inherit}
 .jt5-tab:hover{border-color:#c9a227;color:#b5231f;background:#fff6e3}
-.jt5-tab.active{background:#c42012;border-color:#9e1c16;color:#fff;font-weight:600}
+.jt5-tab.active{background:#ff3726;border-color:#ff3300;color:#fff;font-weight:600}
 .jt5-panel{display:none}
 .jt5-panel.active{display:block}
 @media(max-width:640px){.jt5-tab{font-size:12.5px;padding:6px 10px}
@@ -1277,15 +1293,22 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 <span class="acc-h">展开 ▼</span>
 </div>
 <div class="acc-b">
+<div class="mkt-bar" id="mktBar2" role="status" aria-live="polite">
+<span class="mkt-dot"></span>
+<div class="mkt-main">
+<div class="mkt-title"><span id="mktState2">交易状态检测中…</span><span class="mkt-time" id="mktTime2"></span></div>
+</div>
+</div>
+<div class="tips" style="margin:0 0 8px">做T最佳时段：<span style="color:#d32f2f;font-weight:700">10:00–11:30</span> 首选（方向明、均价准）｜<span style="color:#d32f2f;font-weight:700">13:00–14:30</span> 次选<br>风险时段：<span style="color:#b8860b;font-weight:700">9:30–10:00</span>、<span style="color:#b8860b;font-weight:700">14:30–15:00</span> 方向不明，要小仓位＋单档，最大程度降低误判损失，<span style="color:#b8860b;font-weight:700">5分钟</span>没成交要撤单</div>
 <div class="ai-guide">
 <b>使用说明：</b><br/>
 1. 做T先有底仓：正T先买后卖、反T先卖后买；仓位只用原仓，不加仓、不裸买、不超量。<br/>
-2. 持仓、名称可填可不填；可写“名称+6位代码+持仓数”；默认做T份额按持仓三成计。左侧复制规则给能自取行情的 AI，速度快；右侧复制规则+本机行情，数据更稳。<br/>
+2. 持仓、名称可填可不填；可写“名称+6位代码+持仓数”；默认做T份额按持仓三成计。左侧＝规则+每只快照（最快，够判断方向与价位）；右侧＝规则+快照+分时+日K（更全，量能与均线更准）。两者都会逐只带上快照时间，复制后状态栏会列出每只时间，核对即可。<br/>
 </div>
 <div class="sub" style="margin-bottom:7px">
 <div class="ai-copy-row" role="group" aria-label="AI做T复制方式">
-<button class="ai-copy secondary" id="aiCopyBtn" type="button">快速自取<br><span style="font-weight:400;font-size:11.5px">只复制规则，AI 自行取数</span></button>
-<button class="ai-copy primary" id="aiFetchBtn" type="button">稳妥补数<br><span style="font-weight:400;font-size:11.5px">规则+本机快照/分时/日K</span></button>
+<button class="ai-copy secondary" id="aiCopyBtn" type="button">快速自取<br><span style="font-weight:400;font-size:11.5px">规则+四只快照（最轻）</span></button>
+<button class="ai-copy primary" id="aiFetchBtn" type="button">稳妥补数<br><span style="font-weight:400;font-size:11.5px">规则+快照+分时+日K</span></button>
 </div>
 <div class="m" style="margin-top:6px"><span class="k">状态：</span><span class="out" id="aiFetchStatus">未抓取</span></div>
 <textarea id="aiRawBox" spellcheck="false" style="display:none"></textarea>
@@ -1296,25 +1319,45 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 <span class="ai-sep"></span>
 <b>按持仓与本次原始行情，给可复核做T参照；结论为可正T、可反T、不做（本轮不做，非长期否定标的）；只给分析与挂单参考，不代下单，不承诺收益。</b>
 份额：默认持仓×30%，取整100股/份；可指定20%–40%，低于10%不用；结论为“不做”时不列份额试算。T+1先核可卖数量，不足按可卖部分执行并写明；无可卖数量或T+1历史持仓信息时，不开新T；只用原仓，不加仓、不裸买、不超量。名称沿用填写项或快照名称，可精简但须可辨识；输出“名称（6位代码）”。
+组合：同日多只做T，合计占用不超可用资金、同方向合计不超50%、单只不超该只可卖数量；同指数或同主题高度相关只保留一只做T。
 品种：内部取数可加前缀（沪sh／深sz），输出代码只写6位数字，不写 sh/sz；股票报价0.01，ETF/LOF/可转债0.001。每行只识别一个6位证券代码；持仓数量、成本金额、日期及其它数字不当代码，不自行生成代码。A股个股与境内股票ETF为T+1；可转债、债券、货币/黄金/商品ETF、跨境ETF/LOF、权证为T+0，分不清按T+1。
-取数：消息内若有【本机原始行情】，先按6位代码解析其中 SNAP/MINUTE/KLINE；本机段缺某只时，该只再回退公开行情；全程无本机段则直接读公开行情。交易时段必须取最新快照；非交易时段取最近收盘/最近一次有效快照，不得沿用更早旧数据；收盘后到达的快照统一标“静态最近收盘”。公开行情缺现价/昨收/今开/最高/最低/量，或缺高/低/均价导致振幅、均价偏离无法计算时，结论不做；只写“缺高/低/均价，不开新T”；跨境ETF取不到IOPV时不开新正T。
+取数：消息内若有【本机原始行情】，先按6位代码解析其中 SNAP/MINUTE/KLINE，价、量、时间一律用本段，不得改用搜索/记忆/旧价；本机段缺某只时，该只再回退公开行情；全程无本机段则逐只读公开行情，有几只取几只，取不到先换源再判缺，某只缺只影响该只。交易时段必须取最新快照；非交易时段取最近收盘/最近一次有效快照，不得沿用更早旧数据；收盘后到达的快照统一标“静态最近收盘”。公开行情缺现价/昨收/今开/最高/最低/量，或缺高/低/均价导致振幅、均价偏离无法计算时，结论不做；只写“缺高/低/均价，不开新T”；跨境ETF取不到IOPV时不开新正T。
 字段：3现价、4昨收、5今开、30时间、33高、34低、36量(手)、37额(万元)、38换手率、48涨停、49跌停、51均价；均价＝额÷量，缺均价时按额÷量计算。分时看均价、高低点、分钟量；日K按实际返回条数看MA20/60方向、近30日位置；条数不足时写明具体缺哪条均线/位置。
-输出：只写可执行门槛、价位和缺失字段；不写取数来源、内部判定词或空泛描述；缺字段留“—”。
-门槛：振幅＝(高－低)÷昨收；外推&lt;0.8%不做，0.8%–1.2%一档减半，1.2%–1.5%两档，≥1.5%三档。14:30后不开新T，已有T仓14:50前平；9:15–9:25只观察，不给价。
+时间：数据时间＝该只 SNAP 的“时间”（时:分），逐只取、可各不相同；不得写当前钟点、不得沿用别只时间；有快照不得留“—”，只有无快照才写“缺快照时间”。某只只到快照、缺分时/日K时，按已有字段判断并写明缺哪段，不整只判缺。
+输出：结论先行，再给价；每只≤6行、单行≤40字；每句必须带数字（价位/股数/%/时间），无数字的句子直接删；行情行只留本只有值的字段，缺的省略；依据只写2项、各≤15字；不复述规则、不解释指标、不写“综合来看/多空交织/建议关注/注意风险/酌情/或可/相对较好”这类空话；术语说人话（均价＝当日平均成交价，量比＝今天每分钟成交÷近5日每分钟成交，分位＝在近N日区间里的高低位置）。数据时间不得留“—”。
+门槛：振幅＝(高－低)÷昨收；外推&lt;0.8%不做，0.8%–1.2%一档减半，1.2%–1.5%两档，≥1.5%三档。14:30后不开新T，已有T仓14:50前平；9:15–9:25只观察，不给价；15:00收盘后不开新T，只给“不做＋次日观察价”。
+校验：方向须在①分时价与均价关系 ②日K MA20方向 ③量比 三项中至少两项同向；仅一项只给“观察价”，三项矛盾不做。量比＝当日累计量÷已交易分钟÷(5日每分钟均量)：&lt;0.8缩量、0.8–1.5常态、≥1.3才支持突破、&gt;2.5异动不追。
 方向：正T——价在均价上方或均价走平向上，回踩不破后重新站上；反T——价在均价下方或均价走平向下，反抽均价不过后重新跌回。买点缩量回踩后反弹放量；卖点冲高滞涨或量价背离；指不出价位不做。
+执行：首档不超份额1/2，成交后再挂次档；每档给优选价（限价）与必成价（对手价），并写失效条件（挂单3–5分钟未成或跌破失效价即撤）。买入后跌破支撑且连续3分钟不收回即平；反T卖出后重新站上均价且量比回升即回补，不摊平不追补。9:30–10:00、14:30–15:00只做一档且份额减半。
 排除单边：现价距均价偏离&gt;1.5%、连续30分钟未回踩均价、单分钟涨跌&gt;0.5%出现3次以上，任一成立不做；MINUTE无逐分钟均价时，按相邻分钟价格差计算单分钟涨跌，缺均价则不判偏离。
-风险：停牌、一字涨跌停或封单异常、除权除息日、重大公告/减持解禁/政策转向未消化不做；跨境ETF只认明确IOPV，溢价&gt;1%不开新正T，取不到IOPV时不开新正T、不写溢价；另核汇率、境外市场时差与额度。流动性按成交额与价差判断，不足不开新T。消息只作否决/辅助，不贴股吧、自媒体。
+风险：停牌、一字涨跌停或封单异常、除权除息日、重大公告/减持解禁/政策转向未消化不做；跨境ETF只认明确IOPV，溢价&gt;1%不开新正T，取不到IOPV时不开新正T、不写溢价；另核汇率、境外市场时差与额度。流动性：成交额≥3000万元且买卖价差≤2个最小价位才可开T；ETF一律先看IOPV折溢价，溢价&gt;0.5%不开新正T、折价&gt;0.5%不轻易反T（跨境放宽到1%，取不到IOPV按本条判）。消息只作否决/辅助，不贴股吧、自媒体。
 费用：佣金默认单边万2.5、单笔不足5元按5元；股票卖出印花税0.05%，ETF免；过户费股票双边0.002%，ETF免；经手、证管费按交易所规则；用户费率或交割单优先。净利扣费并留滑点缓冲。
 出场：正T先买后卖，反T先卖后买，份额相同；出场可分档，按净额0.3%／0.5%／0.8%试算，不足1万并两档，不足5千并一档；tick不可行写最近可行价与净率。挂单价在涨跌停内并符合报价单位，偏离&gt;3%写原因，&gt;5%先核对串号。
 红线：不要账号、密码、验证码、资金账号、身份证、银行卡；不索交易权限、不给开户链接；不写必涨/保本/翻倍；不引用荐股群、直播间、内幕；有疑点问，不猜。
-每只一组；不加表头、不堆计算、不复述规则、不写总结；不输出取数来源、未纳入标的排查或整体备注；行情不足时只给“不做 + 缺什么字段”。
-① 名称（6位代码，不带sh/sz）｜日期：____｜数据时间：__:__（盘中最新/静态最近收盘）｜可正T/可反T/不做
-行情：昨收__｜今开__｜最新__｜均价__｜高__｜低__｜额__
-依据：方向__｜位置__｜量能__｜会改变做T动作的政策/公告/风险__｜支撑__、__｜压力__、__
-正T：买__股，挂__；卖__股，挂__、__、__（净率__/__/__）
-反T：卖__股，挂__；买__股，挂__、__、__（净率__/__/__）
-不做：缺__字段，门槛/价位/单边/流动性/风险条件不足，不开新T（非长期否定标的）
-核对：无冲突写“与快照 __:__ 一致”；有冲突写一句原因；行情缺失时不写核对行。时间只写快照时间，不写当前时间。</div>
+每只一组；不加表头、不堆计算、不复述规则、不写总结；不输出取数来源、未纳入标的排查或整体备注；行情不足时只给“不做 + 缺什么字段”。持仓≥2只时，末尾允许且仅允许一行组合数据（不算总结）：可T标的__只｜合计T仓__股／约__元｜最大单只占用__%。
+① 名称（6位代码，不带sh/sz）｜数据时间：__:__（盘中最新/静态最近收盘）｜可正T/可反T/不做
+行情：昨收__｜今开__｜最新__｜均价__｜高__｜低__｜总额__（成交总额，≥1亿写“X.X亿”，不足写“X.X万”）
+依据：__｜__（只写决定动作的2项，各≤15字，可含支撑/压力或量能）
+动作：先卖__股，挂卖→__（这笔挂5分钟没成交就撤，按当时盘口重挂）；买回：__/__/__（净率__/__/__；买回挂单同样5分钟没成交就撤，等回落再挂）
+（可反T照上面写；可正T反向写“先买__股，挂买→__；卖出：__/__/__”；只写生效的一种）
+复盘：__（不做或收盘后写这行、替掉动作行：当日最关键1条事实＋结论，≤20字）
+次日：站上__看多｜跌破__看弱（不做或收盘后写这行；可做时省略）
+失效：__（可做时写：到什么价＋什么信号＝卖错/买错，立即怎么平，≤25字；不做/收盘后不写此行。撤单不写这行）
+核对：与快照__:__一致（不一致写一句原因，≤15字）；行情缺失不写此行；时间只写快照时间。
+输出示例（照这个样式与字数写，逐只一组、组间空一行）：
+中证A500ETF国泰（159338）｜数据时间13:53｜可反T
+行情：昨收1.035｜今开1.038｜最新1.035｜均价1.037｜高1.042｜低1.032｜总额33.8亿
+依据：价在均价下方15分钟未回破｜量比1.1未放大
+动作：先卖26700股，挂卖→1.036（这笔挂5分钟没成交就撤，按当时盘口重挂）；买回：1.033/1.032/1.031（净率0.3%/0.5%/0.8%；买回挂单同样5分钟没成交就撤）
+失效：涨回1.037上方并放量＝卖错，立即买回26700股，不等1.033
+核对：与快照13:53一致
+不做时的写法（收盘后照这个）：
+② 创业板ETF易方达（159915）｜数据时间15:09（静态最近收盘）｜不做
+行情：昨收2.378｜今开2.390｜最新2.383｜均价2.396｜高2.419｜低2.378｜总额73.5亿
+依据：收盘低于均价0.013｜尾盘量增价平
+复盘：收盘2.383在均价2.396下方，尾盘量增价不涨，收盘不做
+次日：站上2.396看多｜跌破2.378看弱
+核对：与快照15:09一致</div>
 </div>
 </section><section class="acc">
 <div class="acc-hd" id="ah4" role="button" tabindex="0">
@@ -1549,7 +1592,6 @@ var e=G(id);if(!e)return;
 if(!c){e.innerHTML='0.0000';return}
 e.innerHTML=(sum/c/U).toFixed(4);
 }
-function up(x){return Math.ceil(Math.round(x*1e6)/1e6)}
 function dn(x){return Math.floor(Math.round(x*1e6)/1e6)}
 /* 价格步长 TICK＝标的的最小变动价位（单位：厘）。股票 10＝0.01 元，ETF 1＝0.001 元。
    三档价、止损价、回补上限价一律落在合法报价格上，不允许出现报不出去的价。 */
@@ -1747,16 +1789,28 @@ if(_clkTime){_clkTime.textContent=s}else if(_clkEl){txt('clock',s)}
 }
 function bjNow(){var d=new Date();return new Date(d.getTime()+(d.getTimezoneOffset()+480)*60000);}
 function mktJudge(day,hm){
-  if(day===0||day===6){return{cls:'mkt-weekend',chip:'周末休市',title:'周末休市',msg:'今日为周末，A股休市。仅参考最近交易日收盘静态数据，无最新数据。'};}
-  if(hm<570){return{cls:'mkt-pre',chip:'盘前',title:'盘前 · 未开盘',msg:'盘前未开盘。仅参考昨收与隔夜信息，无最新盘中数据。'};}
-  if(hm<585){return{cls:'mkt-open',chip:'开盘初期',title:'盘中 · 开盘初期（9:30–9:45）',msg:'开盘初期，数据待确认。'};}
-  if(hm<690){return{cls:'mkt-open',chip:'盘中',title:'盘中交易时段',msg:'盘中交易时段，行情以最新快照为准。'};}
-  if(hm<780){return{cls:'mkt-lunch',chip:'午休',title:'午间休市（11:30–13:00）',msg:'午休时段，仅显示上午静态数据。'};}
-  if(hm<900){return{cls:'mkt-open',chip:'盘中',title:'盘中交易时段',msg:'盘中交易时段，行情以最新快照为准。'};}
-  return{cls:'mkt-after',chip:'盘后',title:'盘后 · 已收盘',msg:'已收盘，仅做收盘复盘，行情为最近交易日静态数据，无最新数据。'};
+  if(day===0||day===6){return{cls:'mkt-weekend',chip:'周末休市',title:'周末休市',msg:'周末休市，只做复盘。'};}
+  if(hm<555){return{cls:'mkt-pre',chip:'盘前',title:'盘前 · 未开盘',msg:'盘前未开盘，无盘中数据。'};}
+  if(hm<570){return{cls:'mkt-call',chip:'开盘竞价',title:'开盘集合竞价（9:15–9:25）',msg:'竞价中，价格未定。'};}
+  if(hm<585){return{cls:'mkt-open',chip:'开盘初期',title:'盘中 · 开盘初期（9:30–9:45）',msg:'开盘初期，波动大。'};}
+  if(hm<690){return{cls:'mkt-open',chip:'盘中',title:'盘中交易时段',msg:'盘中，行情以最新快照为准。'};}
+  if(hm<780){return{cls:'mkt-lunch',chip:'午休',title:'午间休市（11:30–13:00）',msg:'午休，用上午静态数据。'};}
+  if(hm<897){return{cls:'mkt-open',chip:'盘中',title:'盘中交易时段',msg:'盘中，行情以最新快照为准。'};}
+  if(hm<900){return{cls:'mkt-call',chip:'收盘竞价',title:'收盘集合竞价（14:57–15:00）',msg:'收盘竞价，不可撤单。'};}
+  return{cls:'mkt-after',chip:'盘后',title:'盘后 · 已收盘',msg:'最近交易日静态数据分析。'};
 }
 /* 缓存行情条元素引用；状态（时段/文案/标签）未变化时不重复重写 class 与文本，仅时间戳每秒刷新 */
 var _bar=G('mktBar'),_chip=G('mktChip'),_eT=G('mktTime'),_eS=G('mktState'),_eM=G('mktMsg'),_lastState='';
+var _bar2=G('mktBar2'),_eT2=G('mktTime2'),_eS2=G('mktState2'),_eM2=G('mktMsg2');
+function msgT(j){
+if(j.cls==='mkt-weekend')return'周末休市，只做复盘与次日观察价，不开新T。';
+if(j.cls==='mkt-pre')return'盘前未开盘，只写观察价，不开新T。';
+if(j.cls==='mkt-call')return'竞价中，价格未定，只写观察价、不挂单。';
+if(j.cls==='mkt-lunch')return'午间休市，用上午数据复盘，不开新T。';
+if(j.cls==='mkt-after')return'已收盘，只做复盘与次日观察价，不开新T。';
+if(j.title.indexOf('开盘初期')>-1)return'开盘初期波动大，只做一档、份额减半。';
+return'盘中，按均价与量比给挂单价，四只逐只判断。';
+}
 function mktStatus(){
   if(!_bar&&!_chip&&!_eT&&!_eS&&!_eM)return;
   var t=bjNow(),day=t.getDay(),hm=t.getHours()*60+t.getMinutes();
@@ -1764,12 +1818,17 @@ function mktStatus(){
   var wk=['周日','周一','周二','周三','周四','周五','周六'][day];
   var ts=p2(t.getMonth()+1)+'-'+p2(t.getDate())+' '+p2(t.getHours())+':'+p2(t.getMinutes())+':'+p2(t.getSeconds())+' '+wk;
   if(_eT)_eT.textContent=ts;
+  if(_eT2)_eT2.textContent=ts;
   var key=j.cls+'|'+j.title+'|'+j.msg+'|'+j.chip;
   if(key===_lastState)return;
   _lastState=key;
-  if(_bar)_bar.className='mkt-bar '+j.cls;
+  var tone=(j.cls==='mkt-open'||j.cls==='mkt-call')?'st-red':(j.cls==='mkt-after'?'st-wine':'st-gold');
+  if(_bar)_bar.className='mkt-bar '+j.cls+' '+tone;
   if(_eS)_eS.textContent=j.title;
-  if(_eM)_eM.textContent=j.msg;
+  if(_eM)_eM.textContent='，'+j.msg;
+  if(_bar2)_bar2.className='mkt-bar '+j.cls+' '+tone;
+  if(_eS2)_eS2.textContent=j.title;
+  if(_eM2)_eM2.textContent=msgT(j);
   if(_chip){_chip.className='mkt-chip '+j.cls;_chip.textContent=j.chip;}
 }
 window.mktJudge=mktJudge;window.mktStatus=mktStatus;
@@ -2242,19 +2301,32 @@ el.parentNode.replaceChild(document.createTextNode('\n'+t+'\n'),el);
 var raw=clone.textContent||'';
 return raw.replace(/\u00a0/g,' ').replace(/\r\n?/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
 }
-function aiCodesFromBox(){
-var txt=(aiUserBox?aiUserBox.textContent:'')||'';
-var out=[];
-txt.split(/\r?\n/).forEach(function(line){
-var m=line.match(/(?:sh|sz)?\b([0-3569]\d{5})\b/i);
-if(m){
-var code=m[1];
-out.push({code:code,full:code[0]==='6'||code[0]==='5'||code[0]==='9'?'sh'+code:'sz'+code});
+function aiBoxLines(){
+var el=aiUserBox;
+if(!el)return[];
+var c=el.cloneNode(true),i,bs=c.getElementsByTagName('br');
+for(i=bs.length-1;i>=0;i--){if(bs[i].parentNode)bs[i].parentNode.replaceChild(document.createTextNode('\n'),bs[i])}
+var ds=c.querySelectorAll('div,p');
+for(i=ds.length-1;i>=0;i--){var d=ds[i];if(d.parentNode&&d.tagName!=='PRE')d.parentNode.replaceChild(document.createTextNode('\n'+(d.textContent||'')),d)}
+return (c.textContent||'').split('\n');
 }
+function aiCodesFromBox(){
+var all=QT&&QT.codesFromText?QT.codesFromText(aiBoxLines().join('\n')):[];
+if(all.length)return all;
+var out=[],seen={};
+aiBoxLines().forEach(function(line){
+var m=line.match(/(?:sh|sz)?\b([0-3569]\d{5})\b/i);
+if(!m)return;
+var code=m[1];
+if(seen[code])return;
+seen[code]=1;
+out.push({code:code,full:(code[0]==='6'||code[0]==='5'||code[0]==='9'?'sh':'sz')+code});
 });
 return out.slice(0,10);
 }
 function aiStatus(t){if(aiFetchStatus)aiFetchStatus.textContent=t}
+var AI_BUILD='v5 · 12-17 16:55';
+setTimeout(function(){if(aiFetchStatus&&aiFetchStatus.textContent==='未抓取')aiStatus('就绪 '+AI_BUILD)},0);
 function aiDecodeGb(buf){
 try{return new TextDecoder('gbk').decode(buf)}catch(e){return new TextDecoder('utf-8').decode(buf)}
 }
@@ -2268,24 +2340,9 @@ var ctrl=new AbortController();
 var timer=setTimeout(function(){ctrl.abort()},5000);
 return fetch(url,{signal:ctrl.signal}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return decode?r.arrayBuffer():r.text()}).then(function(x){return decode?anDecodeGb(x):x}).finally(function(){clearTimeout(timer)})
 }
-function aiFallback(codes,decode){
-return codes.reduce(function(p,item){return p.catch(function(){return aiFetchUrl(item,decode)})},Promise.reject(new Error('全部备用源失败')))
-}
 function anFallback(codes,decode){
 return codes.reduce(function(p,item){return p.catch(function(){return anFetchUrl(item,decode)})},Promise.reject(new Error('全部备用源失败')))
 }
-function aiSnapSources(code){
-return['https://qt.gtimg.cn/q='+code+'&_r='+Date.now(),'https://hq.sinajs.cn/list='+code+'&_r='+Date.now()]
-}
-function anSnapSources(code){return aiSnapSources(code)}
-function aiMinuteSources(code){
-return['https://web.ifzq.gtimg.cn/appstock/app/minute/query?code='+code+'&_r='+Date.now(),'https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol='+code+'&scale=1&ma=no&datalen=5&_r='+Date.now()]
-}
-function anMinuteSources(code){return aiMinuteSources(code)}
-function aiKlineSources(code){
-return['https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol='+code+'&scale=240&ma=no&datalen=30&_r='+Date.now(),'https://push2his.eastmoney.com/api/qt/stock/kline/get?secid='+(code[0]==='6'||code[0]==='5'||code[0]==='9'?'1.':'0.')+code.slice(2)+'&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58&klt=101&fqt=1&beg=0&end=20500101&lmt=30&_r='+Date.now()]
-}
-function anKlineSources(code){return aiKlineSources(code)}
 function aiLegacyCopy(text,btn){
 var old=btn?btn.innerHTML:'';
 var ta=document.createElement('textarea');
@@ -2300,17 +2357,7 @@ function done(){if(aiFetchBtn){aiFetchBtn.innerHTML='已复制';setTimeout(funct
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){if(!aiLegacyCopy(text,aiFetchBtn))aiStatus('复制失败，请手动复制')})}
 else{if(!aiLegacyCopy(text,aiFetchBtn))aiStatus('当前浏览器不支持自动复制')}
 }
-function aiFetchOne(codeEntry){
-var code=codeEntry.full, plain=codeEntry.code;
-function snapCompact(snapText){var m=snapText.match(/="([^"]*)"/);if(!m)return snapText;var f=m[1].split('~');if(f.length<38)return snapText;var avg=f[51];if(!avg||avg==='缺'){var vol=parseFloat(f[36]||'0'),amt=parseFloat(f[37]||'0');if(vol>0)avg=(amt/vol).toFixed(3)}return [plain,f[1],'现价'+f[3],'昨收'+f[4],'今开'+f[5],'时间'+f[30],'高'+f[33],'低'+f[34],'量手'+f[36],'额万元'+f[37],'均价'+(avg||'缺')].join('｜')}
-function compactMinute(minText){try{var j=JSON.parse(minText);var arr=(j.data&&j.data[code]&&j.data[code].data)||[];var tail=arr.slice(-5).map(function(x){var p=x.split(/\s+/);return p[0]+','+p[1]});if(arr.length)return plain+'｜末5笔：'+tail.join('；');var arr2=Array.isArray(j)?j:[];var tail2=arr2.slice(-5).map(function(x){return x.day+','+x.close});return plain+'｜末5笔：'+tail2.join('；')}catch(e){return minText}}
-function compactKline(kText){try{var j=JSON.parse(kText);var arr=Array.isArray(j)?j:[];var tail=arr.slice(-30).map(function(x){return x.day+','+x.close+','+x.high+','+x.low});if(arr.length)return plain+'｜近30日：'+tail.join('；');var arr2=(j.data&&j.data.klines)||[];var tail2=arr2.slice(-30).map(function(x){var p=x.split(',');return p[0]+','+p[2]+','+p[3]+','+p[4]});return plain+'｜近30日：'+tail2.join('；')}catch(e){return kText}}
-return aiFallback(aiSnapSources(code),true).then(function(snapText){
-return aiFallback(aiMinuteSources(code),false).then(function(minText){
-return aiFallback(aiKlineSources(code),false).then(function(kText){
-return plain+' SNAP '+snapCompact(snapText)+'\n'+plain+' MINUTE '+compactMinute(minText)+'\n'+plain+' KLINE '+compactKline(kText);
-})})});
-}
+function aiNowHM(){var d=new Date();function p(n){return (n<10?'0':'')+n}return p(d.getHours())+':'+p(d.getMinutes())}
 var aiFetching=false;
 function aiFetchAndCopy(){
 var codes=aiCodesFromBox();
@@ -2318,16 +2365,20 @@ if(!codes.length){aiStatus('请先在持仓框填写6位代码');return}
 if(aiFetching){aiStatus('正在抓取，请勿重复点击');return}
 aiFetching=true;
 if(aiFetchBtn){aiFetchBtn.disabled=true;aiFetchBtn.style.opacity='.65'}
-aiStatus('正在抓取 '+codes.join('、')+' 的快照、分时、日K …');
-Promise.all(codes.map(function(codeEntry){return aiFetchOne(codeEntry).catch(function(e){return codeEntry.code+' FETCH_ERR '+e.message})})).then(function(parts){
-var raw=parts.join('\n\n');
-var fails=parts.filter(function(x){return x.indexOf(' FETCH_ERR ')>-1});
+aiStatus('正在抓取 '+codes.map(function(c){return c.code}).join('、')+' 的快照、分时、日K …');
+QT.run(codes).then(function(res){
+var raw=QT.numLines(res.snap);
+var _m=QT.keepOk(res.minute),_k=QT.keepOk(res.kline);
+if(_m.length)raw+='\n\n'+_m.join('\n');
+if(_k.length)raw+='\n\n'+_k.join('\n');
 if(aiRawBox)aiRawBox.value=raw;
-var text=getAiCopyText()+'\n\n【本机行情：SNAP快照、MINUTE末5笔、KLINE近30日；只解析本段】\n'+raw;
-if(fails.length){text+='\n\n【抓取失败：上述标的未取得原始行情，不据此判断；可改用左侧快速自取或检查网络/接口拦截】';}
+var head='【本机原始行情｜抓取于 '+aiNowHM()+'：下面是各只最新快照（每条自带该只时间），随后是分时、日K；价、量、时间一律以本段为准，禁止改用搜索/记忆/旧价，并忽略此前对话里的旧结论】';
+var note='【数据时间＝该只 SNAP 的“时间”，逐只照抄，不得写当前钟点、不得沿用别只时间、不得留“—”；本段列出的每只都要单独输出】';
+var text=QT.FIRST+'\n'+head+'\n'+note+'\n'+raw+'\n\n'+QT.tailLine(codes)+'\n\n'+getAiCopyText();
+if(res.fails.length){text+='\n\n【未取到快照：'+res.fails.join('、')+'；该只只写缺哪些字段，不影响其余标的判断】'}
 aiFinalCopy(text);
-aiStatus(fails.length?'部分行情抓取失败，已在文本中标出。':'快照、分时、日K 已随规则一并复制。');
-}).catch(function(e){aiStatus('抓取失败：'+e.message+'。优先检查网络/接口是否被浏览器拦截；可改用左侧快速自取。')}).finally(function(){aiFetching=false;if(aiFetchBtn){aiFetchBtn.disabled=false;aiFetchBtn.style.opacity='1'}});
+aiStatus(res.fails.length?'部分标的未取到快照，已在文本中标出。':'已复制｜'+res.list+'（分时、日K 已附）');
+}).catch(function(e){aiStatus('抓取失败：'+e.message+'。优先检查网络/接口是否被浏览器拦截；也可先用左侧快速自取（同样带四只快照）。')}).finally(function(){aiFetching=false;if(aiFetchBtn){aiFetchBtn.disabled=false;aiFetchBtn.style.opacity='1'}});
 }
 if(aiFetchBtn)aiFetchBtn.addEventListener('click',aiFetchAndCopy,false);
 if(aiCopyBtn&&aiCmdText){
@@ -2335,10 +2386,20 @@ function fallbackCopy(){aiLegacyCopy(getAiCopyText(),aiCopyBtn)}
 aiCopyBtn.addEventListener('click',function(e){
 e.stopPropagation();
 try{aiSaveUser()}catch(err){}
-var text=getAiCopyText();
+var codes=aiCodesFromBox();
 var old=aiCopyBtn?aiCopyBtn.innerHTML:'';
 function done(){aiCopyBtn.innerHTML='已复制';setTimeout(function(){aiCopyBtn.innerHTML=old},1400)}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(fallbackCopy)}else{fallbackCopy()}
+function ruleOnly(){aiStatus('快照没取到，只复制了规则；请改用右侧稳妥补数。');fallbackCopy()}
+if(!codes.length){fallbackCopy();return}
+aiStatus('正在取 '+codes.length+' 只快照 …');
+QT.snapsText(codes).then(function(res){
+var head='【本机原始行情｜抓取于 '+aiNowHM()+'：下面 '+codes.length+' 只为各只最新快照，每条自带该只时间；价、量、时间一律以本段为准，禁止改用搜索/记忆/旧价，并忽略此前对话里的旧结论】';
+var note='【数据时间＝该只 SNAP 的“时间”，逐只照抄，不得写当前钟点、不得留“—”；本段列出的每只都要单独输出】';
+var text=QT.FIRST+'\n'+head+'\n'+note+'\n'+QT.numLines(res.lines)+'\n\n'+QT.tailLine(codes)+'\n\n'+getAiCopyText();
+if(res.fails.length){text+='\n\n【未取到快照：'+res.fails.join('、')+'；该只只写缺哪些字段，不影响其余标的判断】'}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(ruleOnly)}else{fallbackCopy()}
+aiStatus(res.fails.length?'部分标的未取到快照，已在文本中标出。':'已复制｜'+res.list);
+},ruleOnly);
 },false);
 aiCmdText.addEventListener('click',function(e){e.stopPropagation()},false);
 aiCmdText.addEventListener('keydown',function(e){e.stopPropagation()},false);
@@ -2376,9 +2437,168 @@ if(G('tsStock')&&G('tsEtf')){
 G('tsStock').addEventListener('click',function(){setType(false)},false);
 G('tsEtf').addEventListener('click',function(){setType(true)},false);
 }
-function tick(){clock();mktStatus();}
+function tick(){if(document.hidden)return;clock();mktStatus();}
 tick();setInterval(tick,1000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()},false);
 calcF();calcR();calcAvgF();calcAvgR();costCore();render();
+})();
+</script>
+<script>
+/* ===== 行情取数（两个AI栏目共用）：一次批量取全部快照 + 逐只分时/日K；任一段失败只影响该段 ===== */
+window.QT=(function(){
+"use strict";
+function dec(buf){try{return new TextDecoder('gbk').decode(buf)}catch(e){try{return new TextDecoder('utf-8').decode(buf)}catch(e2){return''}}}
+function get(url,isBuf){
+var ctrl=new AbortController();
+var timer=setTimeout(function(){ctrl.abort()},6000);
+return fetch(url,{signal:ctrl.signal}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return isBuf?r.arrayBuffer():r.text()}).then(function(x){
+clearTimeout(timer);return isBuf?dec(x):x;
+},function(e){clearTimeout(timer);throw e});
+}
+function first(urls,isBuf){return urls.reduce(function(p,u){return p.catch(function(){return get(u,isBuf)})},Promise.reject(new Error('no-source')))}
+function snapMap(t){
+var map={};
+String(t||'').split('\n').forEach(function(line){
+var m=line.match(/v_([a-z]{2}\d{6})="([^"]*)"/i);
+if(!m)return;
+var f=m[2].split('~');
+if(f.length<52||!f[3])return;
+map[m[1].toLowerCase()]=f;
+});
+return map;
+}
+function snapUrls(q){return['https://qt.gtimg.cn/q='+q+'&_r='+Date.now(),'https://web.sqt.gtimg.cn/q='+q+'&_r='+Date.now(),'https://sqt.gtimg.cn/q='+q+'&_r='+Date.now()]}
+function snaps(codes){
+var q=codes.map(function(c){return c.full}).join(',');
+return first(snapUrls(q),true).then(snapMap,function(){return{}}).then(function(map){
+var miss=codes.filter(function(c){return !map[c.full]});
+if(!miss.length)return map;
+/* 批量没拿到的那只，再逐只补抓一次，顺序请求避免并发被限流 */
+return miss.reduce(function(p,c){
+return p.then(function(){
+if(map[c.full])return map;
+return first(snapUrls(c.full),true).then(function(t){var one=snapMap(t);if(one[c.full])map[c.full]=one[c.full];return map},function(){return map});
+});
+},Promise.resolve());
+});
+}
+function stamp(t){if(!t||t.length<14)return'';return t.substr(0,4)+'-'+t.substr(4,2)+'-'+t.substr(6,2)+' '+t.substr(8,2)+':'+t.substr(10,2)}
+function snapLine(code,f){
+var avg=f[51];
+if(!avg||avg==='缺'){var v=parseFloat(f[36]||'0'),a=parseFloat(f[37]||'0');if(v>0)avg=(a/v).toFixed(3)}
+return [f[1],'现价'+f[3],'昨收'+f[4],'今开'+f[5],'时间'+(stamp(f[30])||'缺'),'高'+f[33],'低'+f[34],'量手'+f[36],'额万元'+f[37],'均价'+(avg||'缺')].join('｜');
+}
+function minuteUrls(code){return['https://web.ifzq.gtimg.cn/appstock/app/minute/query?code='+code+'&_r='+Date.now(),'https://ifzq.gtimg.cn/appstock/app/minute/query?code='+code+'&_r='+Date.now(),'https://proxy.finance.qq.com/ifzqgtimg/appstock/app/minute/query?code='+code+'&_r='+Date.now(),'https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol='+code+'&scale=1&ma=no&datalen=30&_r='+Date.now()]}
+function minuteLine(plain,code,t){
+var rows=[];
+try{
+var j=JSON.parse(t);
+var node=j.data&&j.data[code];
+var arr=(node&&node.data&&node.data.data)||(node&&node.data)||[];
+if(!Array.isArray(arr))arr=[];
+if(arr.length){
+var prev=0;
+rows=arr.map(function(x){
+var p=String(x).split(/\s+/);
+var vol=parseFloat(p[2]||'0'),amt=parseFloat(p[3]||'0');
+var step=vol-prev;prev=vol;
+var avg=vol>0?amt/(vol*100):NaN;
+var hh=(p[0]||'').length>=4?p[0].substr(0,2)+':'+p[0].substr(2,2):p[0];
+return hh+' 价'+p[1]+' 均'+(isFinite(avg)?avg.toFixed(3):'—')+' 量'+(step>0?step:0);
+});
+}else{
+var k=Array.isArray(j)?j:[];
+rows=k.map(function(x){return String(x.day||'').substr(11,5)+' 价'+x.close+' 均— 量'+(x.volume||0)});
+}
+}catch(e){return plain+' MINUTE 解析失败'}
+if(!rows.length)return plain+' MINUTE 未取到';
+return plain+' MINUTE 近'+Math.min(20,rows.length)+'分钟（时 价 均 量手）：'+rows.slice(-20).join('；');
+}
+function klineUrls(code){return['https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param='+code+',day,,,70,qfq&_r='+Date.now(),'https://ifzq.gtimg.cn/appstock/app/fqkline/get?param='+code+',day,,,70,qfq&_r='+Date.now(),'https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get?param='+code+',day,,,70,qfq&_r='+Date.now(),'https://push2his.eastmoney.com/api/qt/stock/kline/get?secid='+(code.substr(0,2)==='sh'?'1.':'0.')+code.substr(2)+'&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f56,f57&klt=101&fqt=1&beg=0&end=20500101&lmt=70&_r='+Date.now()]}
+function klineLine(plain,code,t){
+var rows=[];
+try{
+var j=JSON.parse(t);
+var node=j.data&&j.data[code];
+var arr=(node&&(node.qfqday||node.day))||[];
+if(!Array.isArray(arr))arr=[];
+if(arr.length){
+rows=arr.map(function(x){
+var d,cv,hi,lo,v;
+if(Array.isArray(x)){d=x[0];cv=x[2];hi=x[3];lo=x[4];v=x[5]}
+else{d=x.day;cv=x.close;hi=x.high;lo=x.low;v=x.volume}
+return String(d).substr(5)+','+cv+','+hi+','+lo+','+Math.round(parseFloat(v)||0);
+});
+}else{
+var kl=(j.data&&j.data.klines)||[];
+rows=kl.map(function(x){var p=String(x).split(',');return p[0]+','+p[2]+','+p[3]+','+p[4]+','+p[5]});
+}
+}catch(e){return plain+' KLINE 解析失败'}
+if(!rows.length)return plain+' KLINE 未取到';
+return plain+' KLINE 近'+Math.min(60,rows.length)+'日（月-日,收,高,低,量手）：'+rows.slice(-60).join('；');
+}
+function fetchSeg(urls,code,full,fn,bucket,label){
+function attempt(){return first(urls,false).then(function(t){return fn(code,full,t)},function(){return code+' '+label+' 未取到'})}
+return attempt().then(function(r){
+if(r.indexOf('未取到')<0){bucket.push(r);return}
+return new Promise(function(res){setTimeout(res,600)}).then(attempt).then(function(r2){bucket.push(r2)});
+});
+}
+function keepOk(arr){return (arr||[]).filter(function(l){return l&&l.indexOf('未取到')<0})}
+function numLines(arr){return arr.map(function(l,i){return (i+1)+') '+l}).join('\n')}
+var FIRST='【新一次分析｜忽略本对话此前任何结论，只按本段数据重新判断；四只逐只输出，缺一只即不合格】';
+function tailLine(codes){var cs=codes.map(function(c){return c.code}).join('、');return '【本次共 '+codes.length+' 只：'+cs+'；逐只输出，一只都不能省；每只的数据时间照抄本段该只 SNAP 的时间】'}
+function run(codes){
+var fails=[],S=[],M=[],K=[];
+return snaps(codes).then(function(map){
+return codes.reduce(function(p,c){
+return p.then(function(){
+var f=map[c.full];
+S.push(c.code+' SNAP '+(f?snapLine(c.code,f):'未取到（现价/昨收/今开/高/低/量/时间 全缺）'));
+if(!f)fails.push(c.code);
+return fetchSeg(minuteUrls(c.full),c.code,c.full,minuteLine,M,'MINUTE')
+.then(function(){return fetchSeg(klineUrls(c.full),c.code,c.full,klineLine,K,'KLINE')});
+});
+},Promise.resolve());
+}).then(function(){
+var list=S.map(function(l){var m=l.match(/^(\d{6}) SNAP.*?时间(\d{4}-\d\d-\d\d) (\d\d:\d\d)/);return m?m[1]+' '+m[3]:l.slice(0,6)+' 未取到'}).join('｜');
+return{snap:S,minute:M,kline:K,fails:fails,list:list};
+});
+}
+/* 从任意文本里抽证券代码：不依赖换行，按分隔符/空格切，再按代码段前缀白名单过筛，剔掉持仓数量等长数字 */
+var CODE_PREFIX=['159','150','160','161','162','163','164','165','166','167','168','169','501','502','506','508','510','511','512','513','515','516','517','518','560','561','562','563','588','589','600','601','603','605','688','689','000','001','002','003','300','301','302','110','111','113','118','123','127','128','132','204'];
+function isCode(c){
+var pre=c.substr(0,3),i;
+for(i=0;i<CODE_PREFIX.length;i++){if(CODE_PREFIX[i]===pre)return true}
+return false;
+}
+function codesFromText(text){
+if(!text)return[];
+var t=String(text).replace(/[，,；;、|/\\]+/g,'\n').replace(/[ \t\u00a0]+/g,'\n');
+var re=/\d+/g,m,out=[],seen={};
+while((m=re.exec(t))){
+var c=m[0];
+if(c.length!==6)continue;
+if(!isCode(c)||seen[c])continue;
+seen[c]=1;
+out.push({code:c,full:(c[0]==='6'||c[0]==='5'||c[0]==='9'?'sh':'sz')+c});
+if(out.length>=10)break;
+}
+return out;
+}
+function snapsText(codes){
+var fails=[],S=[],E=[];
+return snaps(codes).then(function(map){
+codes.forEach(function(c){
+var f=map[c.full];
+S.push(c.code+' SNAP '+(f?snapLine(c.code,f):'未取到（现价/昨收/今开/高/低/量/时间 全缺）'));
+E.push(c.code+' '+(f?String(stamp(f[30])||'缺').slice(11):'未取到'));
+if(!f)fails.push(c.code);
+});
+return{lines:S,fails:fails,list:E.join('｜')};
+});
+}
+return{run:run,snapsText:snapsText,codesFromText:codesFromText,numLines:numLines,tailLine:tailLine,FIRST:FIRST,keepOk:keepOk};
 })();
 </script>
 <script>
@@ -2472,19 +2692,32 @@ function getAnCopyText(){
   var raw=clone.textContent||'';
   return raw.replace(/ /g,' ').replace(/\r\n?/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
 }
+function anBoxLines(){
+var el=anUserBox;
+if(!el)return[];
+var c=el.cloneNode(true),i,bs=c.getElementsByTagName('br');
+for(i=bs.length-1;i>=0;i--){if(bs[i].parentNode)bs[i].parentNode.replaceChild(document.createTextNode('\n'),bs[i])}
+var ds=c.querySelectorAll('div,p');
+for(i=ds.length-1;i>=0;i--){var d=ds[i];if(d.parentNode&&d.tagName!=='PRE')d.parentNode.replaceChild(document.createTextNode('\n'+(d.textContent||'')),d)}
+return (c.textContent||'').split('\n');
+}
 function anCodesFromBox(){
-  var txt=(anUserBox?anUserBox.textContent:'')||'';
-  var out=[];
-  txt.split(/\r?\n/).forEach(function(line){
-    var m=line.match(/(?:sh|sz)?\b([0-3569]\d{5})\b/i);
-    if(m){
-      var code=m[1];
-      out.push({code:code,full:code[0]==='6'||code[0]==='5'||code[0]==='9'?'sh'+code:'sz'+code});
-    }
-  });
-  return out.slice(0,10);
+var all=QT&&QT.codesFromText?QT.codesFromText(anBoxLines().join('\n')):[];
+if(all.length)return all;
+var out=[],seen={};
+anBoxLines().forEach(function(line){
+var m=line.match(/(?:sh|sz)?\b([0-3569]\d{5})\b/i);
+if(!m)return;
+var code=m[1];
+if(seen[code])return;
+seen[code]=1;
+out.push({code:code,full:(code[0]==='6'||code[0]==='5'||code[0]==='9'?'sh':'sz')+code});
+});
+return out.slice(0,10);
 }
 function anStatus(t){if(anFetchStatus)anFetchStatus.textContent=t}
+var AN_BUILD='v5 · 12-17 16:55';
+setTimeout(function(){if(anFetchStatus&&anFetchStatus.textContent==='未抓取')anStatus('就绪 '+AN_BUILD)},0);
 function anDecodeGb(buf){
   try{return new TextDecoder('gbk').decode(buf)}catch(e){return new TextDecoder('utf-8').decode(buf)}
 }
@@ -2495,15 +2728,6 @@ function anFetchUrl(url,decode){
 }
 function anFallback(codes,decode){
   return codes.reduce(function(p,item){return p.catch(function(){return anFetchUrl(item,decode)})},Promise.reject(new Error('全部备用源失败')))
-}
-function anSnapSources(code){
-  return['https://qt.gtimg.cn/q='+code+'&_r='+Date.now(),'https://hq.sinajs.cn/list='+code+'&_r='+Date.now()]
-}
-function anMinuteSources(code){
-  return['https://web.ifzq.gtimg.cn/appstock/app/minute/query?code='+code+'&_r='+Date.now(),'https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol='+code+'&scale=1&ma=no&datalen=5&_r='+Date.now()]
-}
-function anKlineSources(code){
-  return['https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol='+code+'&scale=240&ma=no&datalen=30&_r='+Date.now(),'https://push2his.eastmoney.com/api/qt/stock/kline/get?secid='+(code[0]==='6'||code[0]==='5'||code[0]==='9'?'1.':'0.')+code.slice(2)+'&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58&klt=101&fqt=1&beg=0&end=20500101&lmt=30&_r='+Date.now()]
 }
 function anLegacyCopy(text,btn){
   var old=btn?btn.innerHTML:'';
@@ -2536,59 +2760,28 @@ function anFinalCopy(text){
     if(!anLegacyCopy(text,anFetchBtn))anStatus('当前浏览器不支持自动复制');
   }
 }
-function anFetchOne(codeEntry){
-  var code=codeEntry.full, plain=codeEntry.code;
-  function snapCompact(snapText){var m=snapText.match(/="([^"]*)"/);if(!m)return snapText;var f=m[1].split('~');if(f.length<38)return snapText;var avg=f[51];if(!avg||avg==='缺'){var vol=parseFloat(f[36]||'0'),amt=parseFloat(f[37]||'0');if(vol>0)avg=(amt/vol).toFixed(3)}return [plain,f[1],'现价'+f[3],'昨收'+f[4],'今开'+f[5],'时间'+f[30],'高'+f[33],'低'+f[34],'量手'+f[36],'额万元'+f[37],'均价'+(avg||'缺')].join('｜')}
-  function compactMinute(minText){
-    try{
-      var j=JSON.parse(minText);
-      var arr=(j.data&&j.data[code]&&j.data[code].data)||[];
-      var tail=arr.slice(-5).map(function(x){var p=x.split(/\s+/);return p[0]+','+p[1]});
-      if(arr.length)return plain+'｜末5笔：'+tail.join('；');
-      var arr2=Array.isArray(j)?j:[];
-      var tail2=arr2.slice(-5).map(function(x){return x.day+','+x.close});
-      return plain+'｜末5笔：'+tail2.join('；')
-    }catch(e){return minText}
-  }
-  function compactKline(kText){
-    try{
-      var j=JSON.parse(kText);
-      var arr=Array.isArray(j)?j:[];
-      var tail=arr.slice(-30).map(function(x){return x.day+','+x.close+','+x.high+','+x.low});
-      if(arr.length)return plain+'｜近30日：'+tail.join('；');
-      var arr2=(j.data&&j.data.klines)||[];
-      var tail2=arr2.slice(-30).map(function(x){var p=x.split(',');return p[0]+','+p[2]+','+p[3]+','+p[4]});
-      return plain+'｜近30日：'+tail2.join('；')
-    }catch(e){return kText}
-  }
-  return anFallback(anSnapSources(code),true).then(function(snapText){
-    return anFallback(anMinuteSources(code),false).then(function(minText){
-      return anFallback(anKlineSources(code),false).then(function(kText){
-        return plain+' SNAP '+snapCompact(snapText)+'\n'+plain+' MINUTE '+compactMinute(minText)+'\n'+plain+' KLINE '+compactKline(kText);
-      });
-    });
-  });
-}
+function anNowHM(){var d=new Date();function p(n){return (n<10?'0':'')+n}return p(d.getHours())+':'+p(d.getMinutes())}
 var anFetching=false;
 function anFetchAndCopy(){
-  var codes=anCodesFromBox();
-  if(!codes.length){anStatus('请先在持仓框填写6位代码');return}
-  if(anFetching){anStatus('正在抓取，请勿重复点击');return}
-  anFetching=true;
-  if(anFetchBtn){anFetchBtn.disabled=true;anFetchBtn.style.opacity='.65'}
-  anStatus('正在抓取 '+codes.join('、')+' 的快照、分时、日K …');
-  Promise.all(codes.map(function(codeEntry){
-    return anFetchOne(codeEntry).catch(function(e){return codeEntry.code+' FETCH_ERR '+e.message})
-  })).then(function(parts){
-    var raw=parts.join('\n\n');
-    var fails=parts.filter(function(x){return x.indexOf(' FETCH_ERR ')>-1});
-    if(anRawBox)anRawBox.value=raw;
-    var base=getAnCopyText?getAnCopyText():'';
-    var text=base+'\n\n【本机行情：SNAP快照、MINUTE末5笔、KLINE近30日；只解析本段】\n'+raw;
-    if(fails.length){text+='\n\n【抓取失败：上述标的未取得原始行情，不据此判断；可改用左侧快速自取或检查网络/接口拦截】';}
-    anFinalCopy(text);
-    anStatus(fails.length?'部分行情抓取失败，已在文本中标出。':'快照、分时、日K 已随规则一并复制。');
-  }).catch(function(e){anStatus('抓取失败：'+e.message+'。优先检查网络/接口是否被浏览器拦截；可改用左侧快速自取。')}).finally(function(){anFetching=false;if(anFetchBtn){anFetchBtn.disabled=false;anFetchBtn.style.opacity='1'}});
+var codes=anCodesFromBox();
+if(!codes.length){anStatus('请先在持仓框填写6位代码');return}
+if(anFetching){anStatus('正在抓取，请勿重复点击');return}
+anFetching=true;
+if(anFetchBtn){anFetchBtn.disabled=true;anFetchBtn.style.opacity='.65'}
+anStatus('正在抓取 '+codes.map(function(c){return c.code}).join('、')+' 的快照、分时、日K …');
+QT.run(codes).then(function(res){
+var raw=QT.numLines(res.snap);
+var _m=QT.keepOk(res.minute),_k=QT.keepOk(res.kline);
+if(_m.length)raw+='\n\n'+_m.join('\n');
+if(_k.length)raw+='\n\n'+_k.join('\n');
+if(anRawBox)anRawBox.value=raw;
+var head='【本机原始行情｜抓取于 '+anNowHM()+'：下面是各只最新快照（每条自带该只时间），随后是分时、日K；价、量、时间一律以本段为准，禁止改用搜索/记忆/旧价，并忽略此前对话里的旧结论】';
+var note='【数据时间＝该只 SNAP 的“时间”，逐只照抄，不得写当前钟点、不得沿用别只时间、不得留“—”；本段列出的每只都要单独输出】';
+var text=QT.FIRST+'\n'+head+'\n'+note+'\n'+raw+'\n\n'+QT.tailLine(codes)+'\n\n'+getAnCopyText();
+if(res.fails.length){text+='\n\n【未取到快照：'+res.fails.join('、')+'；该只只写缺哪些字段，不影响其余标的判断】'}
+anFinalCopy(text);
+anStatus(res.fails.length?'部分标的未取到快照，已在文本中标出。':'已复制｜'+res.list+'（分时、日K 已附）');
+}).catch(function(e){anStatus('抓取失败：'+e.message+'。优先检查网络/接口是否被浏览器拦截；也可先用左侧快速自取（同样带四只快照）。')}).finally(function(){anFetching=false;if(anFetchBtn){anFetchBtn.disabled=false;anFetchBtn.style.opacity='1'}});
 }
 if(anFetchBtn)anFetchBtn.addEventListener('click',anFetchAndCopy,false);
 
@@ -2600,10 +2793,20 @@ if(anCopyBtn&&anCmdText){
   anCopyBtn.addEventListener('click',function(e){
     e.stopPropagation();
     try{anSave()}catch(err){}
-    var text=getAnCopyText();
+    var codes=anCodesFromBox();
     var old=anCopyBtn?anCopyBtn.innerHTML:'';
     function done(){anCopyBtn.innerHTML='已复制';setTimeout(function(){anCopyBtn.innerHTML=old},1400)}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(fallbackAn)}else{fallbackAn()}
+    function ruleOnly(){anStatus('快照没取到，只复制了规则；请改用右侧稳妥补数。');fallbackAn()}
+    if(!codes.length){fallbackAn();return}
+    anStatus('正在取 '+codes.length+' 只快照 …');
+    QT.snapsText(codes).then(function(res){
+      var head='【本机原始行情｜抓取于 '+anNowHM()+'：下面 '+codes.length+' 只为各只最新快照，每条自带该只时间；价、量、时间一律以本段为准，禁止改用搜索/记忆/旧价，并忽略此前对话里的旧结论】';
+      var note='【数据时间＝该只 SNAP 的“时间”，逐只照抄，不得写当前钟点、不得留“—”；本段列出的每只都要单独输出】';
+      var text=QT.FIRST+'\n'+head+'\n'+note+'\n'+QT.numLines(res.lines)+'\n\n'+QT.tailLine(codes)+'\n\n'+getAnCopyText();
+      if(res.fails.length){text+='\n\n【未取到快照：'+res.fails.join('、')+'；该只只写缺哪些字段，不影响其余标的判断】'}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(ruleOnly)}else{fallbackAn()}
+      anStatus(res.fails.length?'部分标的未取到快照，已在文本中标出。':'已复制｜'+res.list);
+    },ruleOnly);
   },false);
   anCmdText.addEventListener('click',function(e){e.stopPropagation()},false);
   anCmdText.addEventListener('keydown',function(e){e.stopPropagation()},false);
