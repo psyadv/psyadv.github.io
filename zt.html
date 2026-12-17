@@ -434,12 +434,13 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 字段：3现价、4昨收、5今开、30时间、33高、34低、36量(手)、37额(万元)、38换手率、48涨停、49跌停、51均价；均价＝额÷量，缺均价时按额÷量计算。日K按实际条数算MA5/20/60、30/60/250日高低与分位；支撑压力只能取自近20日高低点、近20日成交量加权均价（密集区）、MA20/MA60、未回补缺口上下沿，至少2个并标明来源；条数不足写明缺哪条均线/分位，不写空泛“不足”。
 时间：数据时间＝该只 SNAP 的“时间”（时:分），逐只取、可各不相同；不得写当前钟点、不得沿用别只时间；有快照不得留“—”，只有无快照才写“缺快照时间”。某只只到快照、缺分时/日K时，按已有字段判断并写明缺哪段，不整只判缺。
 输出：结论先行，再给价；每只≤7行、单行≤45字；判断只写“做什么＋什么价＋什么情况失效”，不写推导过程；每句必须带数字或明确动作，否则删；位置/量能缺值就省略该字段；不写“综合来看/多空交织/值得关注/密切关注/注意风险/酌情/相对占优”这类空话；术语说人话（MA20＝20日均价线，分位＝在近N日区间里的高低位置，量比同上）。数据时间不得留“—”。
-判断依据只服务买/卖/加仓/减仓/观望：①趋势：MA5/20/60排列、MA20方向、现价与MA20/60位置、近期高低点结构；②位置：30/60/250日分位、距高/低点百分比，样本不足写明月数；③量能：量比＝当日累计量÷已交易分钟÷(5日每分钟均量)，额≥3000万且换手≥0.3%才算流动性合格，量比&lt;1.3不得称放量；④强弱：用KLINE算近5日、20日相对沪深300（跨境对恒生科技/纳指）的超额，负超额且MA20向下不给买入；⑤波动：当日振幅÷近20日平均振幅&gt;1.5倍写“波动异常”并降一档；⑥决策因素：只写会改变动作的指数强弱、行业/政策、公告、减持解禁、汇率/跨境时差、IOPV折溢价、规模与跟踪误差；不罗列成分股、龙头名单、指数当日涨跌或成本盈亏。消息每只最多1条；无核实写“无”，不贴股吧、自媒体。
+判断依据只服务买/卖/加仓/减仓/观望：①趋势：MA5/20/60排列、MA20方向、现价与MA20/60位置、近期高低点结构；②位置：30/60/250日分位、距高/低点百分比，样本不足写明月数；③量能：量比＝当日累计量÷已交易分钟÷(5日每分钟均量)，额≥3000万且换手≥0.3%才算流动性合格，量比&lt;1.3不得称放量；④强弱：用KLINE算近5日、20日相对沪深300（跨境对恒生科技/纳指）的超额，负超额且MA20向下不给买入；⑤波动：当日振幅÷近20日平均振幅&gt;1.5倍写“波动异常”并降一档；⑥决策因素：只写会改变动作的指数强弱、行业/政策、公告、减持解禁、汇率/跨境时差、IOPV折溢价、规模与跟踪误差；不罗列成分股、龙头名单、指数当日涨跌或成本盈亏。消息每只最多1条；无核实写“无”，不贴股吧、自媒体。政策、监管、行业、公司信息只认官方或原始披露（部委/交易所/公司公告原文），必须同时写出“发布主体＋发布日期＋可核对要点”；自媒体、股吧、群聊、截图、网传、“据了解”“消息称”一律不写；主体或日期缺一项就不写；绝不杜撰、不推测、不把预期当已发生，禁写“预计将/或将出台/有望落地/传闻”。
 时段：交易时段必须取最新快照；非交易时段取最近收盘/最近一次有效快照，不得沿用更早旧数据。盘中时间差≤2分钟才算同步；盘前、午休、收盘后快照统一标“静态（最近收盘/快照 __:__）”；快照完整可静态复盘，行情缺失只写“持仓记录”。
+周期：短期1–5个交易日、中期2周–3个月、长期6个月以上；只用上面已给字段判定，不加新数据：短看价与均价/MA5、量比（价≥均价且≥MA5且量比≥1＝偏多；价&lt;均价且&lt;MA5＝偏空）；中看MA20方向与价在其上下、20日分位（MA20向上且价在其上＝偏多；MA20向下，或价在其下且20日分位&lt;30%＝偏空）；长看MA60方向、250日分位与距高（MA60向上且250日分位&lt;70%＝偏多；MA60向下，或距高&gt;20%且250日分位&lt;20%＝偏空）；其余写震荡。三档不一致时后两档写震荡并注明“仅短线”，且不给加仓。该标签并在①行内，不单独占行，每档只写偏多/震荡/偏空四个字以内。
 结论：买入/卖出/加仓/减仓/观望。买入须趋势（价在MA20上方且MA20向上）＋位置（分位&lt;70%）＋量能（量比≥1且额达标）三项中至少两项成立，加仓另需回踩不破MA20且量能未恶化；卖出/减仓用于有效跌破MA20、放量下跌、溢价过高、利空未消化或趋势转弱；观望写等待信号、区间与“跌破__转减仓”。每只必须给失效价（跌破__转观望/减仓、站上__转加仓/减仓）。价位符合涨跌停与报价单位；>3%偏离写原因，>5%先核对串号。
 红线：不索账号、验证码、身份证、银行卡；不代下单、不给开户链接；不写必涨/保本/翻倍；末尾固定“仅供参考，不构成投资建议，市场有风险，决策与盈亏由我自行承担”。
 每只一组；不加表头、不堆计算、不复述规则、不写总结；不输出取数来源、未纳入标的排查或整体备注；行情不足时只给“观望 + 缺什么字段”。持仓≥2只时，末尾允许且仅允许一行组合数据（不算总结）：合计市值__元｜最大单只占__%｜相关性/集中度提示__。
-① 名称（6位代码）｜日期：____｜数据时间：__:__（盘中最新/静态最近收盘）｜结论：买入/卖出/加仓/减仓/观望
+① 名称（6位代码）｜日期：____｜数据时间：__:__（盘中最新/静态最近收盘）｜结论：买入/卖出/加仓/减仓/观望｜周期：短__·中__·长__
 行情：昨收__｜今开__｜最新__｜涨跌__%｜均价__｜高__｜低__｜额__
 位置：30/60/250日__%/__%/__%分位｜MA5/20/60：__｜距高__%、低__%｜趋势__｜量能（量比__）__｜决策因素__
 价位：支撑__、__｜压力__、__｜执行__（买/卖/加/减的价与数量，ETF价3位、股票价2位）
@@ -2351,7 +2352,7 @@ if(seen[code])return;
 seen[code]=1;
 out.push({code:code,full:(code[0]==='6'||code[0]==='5'||code[0]==='9'?'sh':'sz')+code});
 });
-return out.slice(0,10);
+return out.slice(0,CODE_MAX);
 }
 function aiStatus(t){if(aiFetchStatus)aiFetchStatus.textContent=t}
 var AI_BUILD='v5 · 12-17 16:55';
@@ -2403,10 +2404,10 @@ if(_k.length)raw+='\n\n'+_k.join('\n');
 if(aiRawBox)aiRawBox.value=raw;
 var head='【本机原始行情｜抓取于 '+aiNowHM()+'：下面是各只最新快照（每条自带该只时间），随后是分时、日K；价、量、时间一律以本段为准，禁止改用搜索/记忆/旧价，并忽略此前对话里的旧结论】';
 var note='【数据时间＝该只 SNAP 的“时间”，逐只照抄，不得写当前钟点、不得沿用别只时间、不得留“—”；本段列出的每只都要单独输出】';
-var text=QT.FIRST+'\n'+head+'\n'+note+'\n'+raw+'\n\n'+QT.tailLine(codes)+'\n\n'+getAiCopyText();
+var text=QT.FIRST+'\n'+head+'\n'+note+'\n'+raw+'\n\n'+QT.tailLine(codes)+QT.dropText()+'\n\n'+getAiCopyText();
 if(res.fails.length){text+='\n\n【未取到快照：'+res.fails.join('、')+'；该只只写缺哪些字段，不影响其余标的判断】'}
 aiFinalCopy(text);
-aiStatus(res.fails.length?'部分标的未取到快照，已在文本中标出。':'已复制｜'+res.list+'（分时、日K 已附）');
+aiStatus(res.fails.length?'部分标的未取到快照，已在文本中标出。'+QT.dropNote():'已复制｜'+res.list+'（分时、日K 已附）'+QT.dropNote());
 }).catch(function(e){aiStatus('抓取失败：'+e.message+'。优先检查网络/接口是否被浏览器拦截；也可先用左侧快速自取（同样带四只快照）。')}).finally(function(){aiFetching=false;if(aiFetchBtn){aiFetchBtn.disabled=false;aiFetchBtn.style.opacity='1'}});
 }
 if(aiFetchBtn)aiFetchBtn.addEventListener('click',aiFetchAndCopy,false);
@@ -2424,10 +2425,10 @@ aiStatus('正在取 '+codes.length+' 只快照 …');
 QT.snapsText(codes).then(function(res){
 var head='【本机原始行情｜抓取于 '+aiNowHM()+'：下面 '+codes.length+' 只为各只最新快照，每条自带该只时间；价、量、时间一律以本段为准，禁止改用搜索/记忆/旧价，并忽略此前对话里的旧结论】';
 var note='【数据时间＝该只 SNAP 的“时间”，逐只照抄，不得写当前钟点、不得留“—”；本段列出的每只都要单独输出】';
-var text=QT.FIRST+'\n'+head+'\n'+note+'\n'+QT.numLines(res.lines)+'\n\n'+QT.tailLine(codes)+'\n\n'+getAiCopyText();
+var text=QT.FIRST+'\n'+head+'\n'+note+'\n'+QT.numLines(res.lines)+'\n\n'+QT.tailLine(codes)+QT.dropText()+'\n\n'+getAiCopyText();
 if(res.fails.length){text+='\n\n【未取到快照：'+res.fails.join('、')+'；该只只写缺哪些字段，不影响其余标的判断】'}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(ruleOnly)}else{fallbackCopy()}
-aiStatus(res.fails.length?'部分标的未取到快照，已在文本中标出。':'已复制｜'+res.list);
+aiStatus(res.fails.length?'部分标的未取到快照，已在文本中标出。'+QT.dropNote():'已复制｜'+res.list+QT.dropNote());
 },ruleOnly);
 },false);
 aiCmdText.addEventListener('click',function(e){e.stopPropagation()},false);
@@ -2601,6 +2602,7 @@ var pre=c.substr(0,3),i;
 for(i=0;i<CODE_PREFIX.length;i++){if(CODE_PREFIX[i]===pre)return true}
 return false;
 }
+var CODE_MAX=12;/* 单次取数上限：12 只（快照一条请求，稳妥补数约 20 秒，AI 一次读得完） */
 function codesFromText(text){
 if(!text)return[];
 var t=String(text).replace(/[，,；;、|/\\]+/g,'\n').replace(/[ \t\u00a0]+/g,'\n');
@@ -2611,10 +2613,14 @@ if(c.length!==6)continue;
 if(!isCode(c)||seen[c])continue;
 seen[c]=1;
 out.push({code:c,full:(c[0]==='6'||c[0]==='5'||c[0]==='9'?'sh':'sz')+c});
-if(out.length>=10)break;
+if(out.length>200)break;
 }
-return out;
+dropped=out.slice(CODE_MAX);
+return out.slice(0,CODE_MAX);
 }
+var dropped=[];
+function dropText(){if(!dropped.length)return'';return '\n\n【超出单次上限（最多 '+CODE_MAX+' 只），以下 '+dropped.length+' 只未纳入，请分批处理：'+dropped.map(function(c){return c.code}).join('、')+'】'}
+function dropNote(){if(!dropped.length)return'';return '｜另有 '+dropped.length+' 只超出上限未纳入：'+dropped.map(function(c){return c.code}).join('、')}
 function snapsText(codes){
 var fails=[],S=[],E=[];
 return snaps(codes).then(function(map){
@@ -2627,7 +2633,7 @@ if(!f)fails.push(c.code);
 return{lines:S,fails:fails,list:E.join('｜')};
 });
 }
-return{run:run,snapsText:snapsText,codesFromText:codesFromText,numLines:numLines,tailLine:tailLine,FIRST:FIRST,keepOk:keepOk};
+return{run:run,snapsText:snapsText,codesFromText:codesFromText,numLines:numLines,tailLine:tailLine,FIRST:FIRST,keepOk:keepOk,dropText:dropText,dropNote:dropNote,CODE_MAX:CODE_MAX};
 })();
 </script>
 <script>
@@ -2742,7 +2748,7 @@ if(seen[code])return;
 seen[code]=1;
 out.push({code:code,full:(code[0]==='6'||code[0]==='5'||code[0]==='9'?'sh':'sz')+code});
 });
-return out.slice(0,10);
+return out.slice(0,CODE_MAX);
 }
 function anStatus(t){if(anFetchStatus)anFetchStatus.textContent=t}
 var AN_BUILD='v5 · 12-17 16:55';
@@ -2806,10 +2812,10 @@ if(_k.length)raw+='\n\n'+_k.join('\n');
 if(anRawBox)anRawBox.value=raw;
 var head='【本机原始行情｜抓取于 '+anNowHM()+'：下面是各只最新快照（每条自带该只时间），随后是分时、日K；价、量、时间一律以本段为准，禁止改用搜索/记忆/旧价，并忽略此前对话里的旧结论】';
 var note='【数据时间＝该只 SNAP 的“时间”，逐只照抄，不得写当前钟点、不得沿用别只时间、不得留“—”；本段列出的每只都要单独输出】';
-var text=QT.FIRST+'\n'+head+'\n'+note+'\n'+raw+'\n\n'+QT.tailLine(codes)+'\n\n'+getAnCopyText();
+var text=QT.FIRST+'\n'+head+'\n'+note+'\n'+raw+'\n\n'+QT.tailLine(codes)+QT.dropText()+'\n\n'+getAnCopyText();
 if(res.fails.length){text+='\n\n【未取到快照：'+res.fails.join('、')+'；该只只写缺哪些字段，不影响其余标的判断】'}
 anFinalCopy(text);
-anStatus(res.fails.length?'部分标的未取到快照，已在文本中标出。':'已复制｜'+res.list+'（分时、日K 已附）');
+anStatus(res.fails.length?'部分标的未取到快照，已在文本中标出。'+QT.dropNote():'已复制｜'+res.list+'（分时、日K 已附）'+QT.dropNote());
 }).catch(function(e){anStatus('抓取失败：'+e.message+'。优先检查网络/接口是否被浏览器拦截；也可先用左侧快速自取（同样带四只快照）。')}).finally(function(){anFetching=false;if(anFetchBtn){anFetchBtn.disabled=false;anFetchBtn.style.opacity='1'}});
 }
 if(anFetchBtn)anFetchBtn.addEventListener('click',anFetchAndCopy,false);
@@ -2831,10 +2837,10 @@ if(anCopyBtn&&anCmdText){
     QT.snapsText(codes).then(function(res){
       var head='【本机原始行情｜抓取于 '+anNowHM()+'：下面 '+codes.length+' 只为各只最新快照，每条自带该只时间；价、量、时间一律以本段为准，禁止改用搜索/记忆/旧价，并忽略此前对话里的旧结论】';
       var note='【数据时间＝该只 SNAP 的“时间”，逐只照抄，不得写当前钟点、不得留“—”；本段列出的每只都要单独输出】';
-      var text=QT.FIRST+'\n'+head+'\n'+note+'\n'+QT.numLines(res.lines)+'\n\n'+QT.tailLine(codes)+'\n\n'+getAnCopyText();
+      var text=QT.FIRST+'\n'+head+'\n'+note+'\n'+QT.numLines(res.lines)+'\n\n'+QT.tailLine(codes)+QT.dropText()+'\n\n'+getAnCopyText();
       if(res.fails.length){text+='\n\n【未取到快照：'+res.fails.join('、')+'；该只只写缺哪些字段，不影响其余标的判断】'}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(ruleOnly)}else{fallbackAn()}
-      anStatus(res.fails.length?'部分标的未取到快照，已在文本中标出。':'已复制｜'+res.list);
+      anStatus(res.fails.length?'部分标的未取到快照，已在文本中标出。'+QT.dropNote():'已复制｜'+res.list+QT.dropNote());
     },ruleOnly);
   },false);
   anCmdText.addEventListener('click',function(e){e.stopPropagation()},false);
